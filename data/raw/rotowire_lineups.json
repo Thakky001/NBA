@@ -24,12 +24,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Goga Bitadze",
+        "name": "Wendell Carter",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Wendell Carter",
+        "name": "Goga Bitadze",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -66,7 +66,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -93,12 +93,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Goga Bitadze",
+        "name": "Wendell Carter",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Wendell Carter",
+        "name": "Goga Bitadze",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -135,7 +135,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -199,7 +199,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -263,7 +263,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -271,8 +271,8 @@
     "opponent": "Charlotte Hornets",
     "opponent_abbr": "CHA",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Mikel Brown",
@@ -312,7 +312,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -320,8 +320,8 @@
     "opponent": "Charlotte Hornets",
     "opponent_abbr": "CHA",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Mikel Brown",
@@ -361,7 +361,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Charlotte Hornets": {
     "team": "Charlotte Hornets",
@@ -369,8 +369,8 @@
     "opponent": "Brooklyn Nets",
     "opponent_abbr": "BKN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Coby White",
@@ -378,9 +378,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Grayson Allen",
+        "name": "Sion James",
         "position": "SG",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Brandon Miller",
@@ -400,11 +400,6 @@
     ],
     "injuries": [
       {
-        "name": "Grayson Allen",
-        "position": "G",
-        "status": "Likely To Play"
-      },
-      {
         "name": "Kon Knueppel",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -415,7 +410,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "CHA": {
     "team": "Charlotte Hornets",
@@ -423,8 +418,8 @@
     "opponent": "Brooklyn Nets",
     "opponent_abbr": "BKN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Coby White",
@@ -432,9 +427,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Grayson Allen",
+        "name": "Sion James",
         "position": "SG",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Brandon Miller",
@@ -454,11 +449,6 @@
     ],
     "injuries": [
       {
-        "name": "Grayson Allen",
-        "position": "G",
-        "status": "Likely To Play"
-      },
-      {
         "name": "Kon Knueppel",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -469,7 +459,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -533,7 +523,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -597,7 +587,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -661,7 +651,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -725,7 +715,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -764,11 +754,6 @@
     ],
     "injuries": [
       {
-        "name": "Jaylin Williams",
-        "position": "C",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Chet Holmgren",
         "position": "C",
         "status": "Very Unlikely To Play"
@@ -797,9 +782,14 @@
         "name": "Jalen Williams",
         "position": "F",
         "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Jaylin Williams",
+        "position": "C",
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -838,11 +828,6 @@
     ],
     "injuries": [
       {
-        "name": "Jaylin Williams",
-        "position": "C",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Chet Holmgren",
         "position": "C",
         "status": "Very Unlikely To Play"
@@ -871,9 +856,14 @@
         "name": "Jalen Williams",
         "position": "F",
         "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Jaylin Williams",
+        "position": "C",
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Milwaukee Bucks": {
     "team": "Milwaukee Bucks",
@@ -932,7 +922,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "MIL": {
     "team": "Milwaukee Bucks",
@@ -991,7 +981,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -1065,7 +1055,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -1139,7 +1129,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -1183,7 +1173,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -1227,6 +1217,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-28 21:45:58"
+    "scraped_at": "2026-11-28 22:46:09"
   }
 }
