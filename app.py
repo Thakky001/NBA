@@ -189,7 +189,10 @@ except (ImportError, KeyError, AttributeError):
                 return None
 
 # Resilient import for prediction_tracker with auto-reload
+import importlib
 try:
+    import analysis.prediction_tracker
+    importlib.reload(analysis.prediction_tracker)
     from analysis.prediction_tracker import (
         load_ledger,
         grade_finished_games,
@@ -198,10 +201,8 @@ try:
         ensure_published_columns,
         MODEL_VERSION,
     )
-except (ImportError, AttributeError):
+except Exception:
     try:
-        import analysis.prediction_tracker
-        importlib.reload(analysis.prediction_tracker)
         from analysis.prediction_tracker import (
             load_ledger,
             grade_finished_games,
@@ -217,6 +218,52 @@ except (ImportError, AttributeError):
         def ensure_published_columns(df, *a, **k): return df
         MODEL_VERSION = 'nba-baseline-v3'
         def get_available_ledger_dates(*a, **k): return []
+
+def safe_calculate_track_record(
+    ledger_df: pd.DataFrame,
+    published_only: bool = False,
+    v3_only: bool = False,
+    clash_filter: str = 'all'
+) -> Dict[str, Any]:
+    """Resilient wrapper for calculate_track_record that handles stale or mismatching function signatures."""
+    try:
+        res = calculate_track_record(
+            ledger_df,
+            published_only=published_only,
+            v3_only=v3_only,
+            clash_filter=clash_filter
+        )
+    except TypeError:
+        try:
+            res = calculate_track_record(
+                ledger_df,
+                published_only=published_only,
+                v3_only=v3_only
+            )
+        except TypeError:
+            try:
+                res = calculate_track_record(ledger_df)
+            except Exception:
+                res = {}
+        except Exception:
+            res = {}
+    except Exception:
+        res = {}
+
+    base_kpi = {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0}
+    if not isinstance(res, dict):
+        res = {}
+    for key in (
+        'overall', 'strong', 'lean', 'over_under', 'spread',
+        'strong_spread', 'strong_ou', 'lean_spread', 'lean_ou', 'verdict'
+    ):
+        if key not in res or not isinstance(res[key], dict):
+            res[key] = dict(base_kpi)
+        else:
+            for sub_k, sub_def in base_kpi.items():
+                if sub_k not in res[key]:
+                    res[key][sub_k] = sub_def
+    return res
 from config import parse_spread, calculate_home_spread, resolve_team_info, normalize_team_name, t_rec, DATA_DIR, RAW_DIR
 from analysis.publication import resolve_analysis
 
@@ -3546,7 +3593,7 @@ def render_track_record_tab():
     )
 
     # Headline stats: v3, selected source + clash slice
-    stats = calculate_track_record(
+    stats = safe_calculate_track_record(
         v3_df,
         published_only=(stat_source == "published"),
         clash_filter=clash_view
@@ -3643,7 +3690,7 @@ def render_track_record_tab():
             st.caption(
                 "ℹ️ สถิติด้านล่างนี้เป็นบันทึกคำทำนายของโมเดลรุ่นเก่า (v2) ในอดีต (คำนวณจาก Raw Model ทั้งหมด ไม่ได้ผ่านการคัดกรองเฉพาะไม้ที่ส่งจริงสู่ผู้ใช้ จึงแยกไว้สำหรับอ้างอิงงานวิจัยเท่านั้น)"
             )
-            leg_stats = calculate_track_record(legacy_df, published_only=False)
+            leg_stats = safe_calculate_track_record(legacy_df, published_only=False)
             leg_col1, leg_col2, leg_col3, leg_col4 = st.columns(4)
             with leg_col1:
                 leg_wr = leg_stats['overall']['win_rate']
@@ -3701,7 +3748,7 @@ def render_track_record_tab():
     # Daily performance recap banner when a specific date is selected (Spread & O/U separated)
     if filter_date != "ทั้งหมด (All Dates)":
         daily_ledger = v3_df[v3_df['date'] == filter_date]
-        d_stats = calculate_track_record(
+        d_stats = safe_calculate_track_record(
             daily_ledger,
             published_only=(stat_source == "published"),
             clash_filter=clash_view

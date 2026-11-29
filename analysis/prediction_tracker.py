@@ -811,7 +811,9 @@ def calculate_track_record(
     ledger_df: pd.DataFrame,
     published_only: bool = False,
     v3_only: bool = False,
-    clash_filter: str = 'all'
+    clash_filter: str = 'all',
+    *args,
+    **kwargs
 ) -> Dict[str, Any]:
     """Compute comprehensive performance metrics and win rates from ledger.
 
@@ -823,6 +825,12 @@ def calculate_track_record(
         clash_filter: 'all' (default), 'exclude' (only picks whose market did NOT
             conflict with line movement) or 'only' (only clash picks).
     """
+    if 'clash_filter' in kwargs:
+        clash_filter = kwargs['clash_filter']
+    if 'published_only' in kwargs:
+        published_only = kwargs['published_only']
+    if 'v3_only' in kwargs:
+        v3_only = kwargs['v3_only']
     if clash_filter not in ('all', 'exclude', 'only'):
         clash_filter = 'all'
 
