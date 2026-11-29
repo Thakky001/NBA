@@ -194,7 +194,6 @@ try:
         load_ledger,
         grade_finished_games,
         calculate_track_record,
-        record_slate_predictions,
         get_available_ledger_dates,
         ensure_published_columns,
         MODEL_VERSION,
@@ -207,7 +206,6 @@ except (ImportError, AttributeError):
             load_ledger,
             grade_finished_games,
             calculate_track_record,
-            record_slate_predictions,
             get_available_ledger_dates,
             ensure_published_columns,
             MODEL_VERSION,
@@ -216,11 +214,11 @@ except (ImportError, AttributeError):
         def load_ledger(): return pd.DataFrame()
         def grade_finished_games(*a, **k): return 0
         def calculate_track_record(*a, **k): return {}
-        def record_slate_predictions(*a, **k): return 0
         def ensure_published_columns(df, *a, **k): return df
         MODEL_VERSION = 'nba-baseline-v3'
         def get_available_ledger_dates(*a, **k): return []
 from config import parse_spread, calculate_home_spread, resolve_team_info, normalize_team_name, t_rec, DATA_DIR, RAW_DIR
+from analysis.publication import resolve_analysis
 
 def t_dir(direction, factor_type):
     if factor_type == 'ou':
@@ -2349,37 +2347,32 @@ def _render_spread_analysis_card(home, away, sp_val, open_spread, sp_res, rec_te
         proj_leader = home if margin > 0 else away
         live_banner_html = f'''<div class="live-pace-banner"><span>⚡ <strong>Live Proj Margin:</strong> {proj_leader} +{abs(margin):.1f} PTS</span><span style="color:#94A3B8;">({away} {live_proj.get("proj_away",0):.0f} - {live_proj.get("proj_home",0):.0f} {home})</span></div>'''
 
-    # 4. Market Flow & Line Movement Context
+    # 4. Market Flow & Line Movement Context (Policy B: clash is a warning)
     lm_sp = sp_res.get('line_movement') or {}
     sp_verdict = lm_sp.get('verdict')
-    is_clash_sp = is_clash_sp or (sp_verdict == 'MOVE_CONFLICT')
-    is_pass_verdict = is_clash_sp or (sp_verdict in ['CAPITAL_PRESERVATION', 'PASS', 'MOVE_CONFLICT']) or (sp_res.get('recommendation') == 'NEUTRAL')
+    is_clash_sp = is_clash_sp or (sp_verdict in ['CAPITAL_PRESERVATION', 'PASS', 'MOVE_CONFLICT'])
+    is_pass_verdict = (sp_res.get('recommendation') == 'NEUTRAL')
 
-    # Hero Pick Box (Synchronized with final verdict to prevent contradictory cards)
+    # Hero Pick Box (pick stays visible; clash adds a caution badge, never hides it)
     is_strong = ('STRONG' in sp_res.get('recommendation', '') or 'มั่นใจมาก' in rec_text) and not is_pass_verdict
     is_lean = ('LEAN' in sp_res.get('recommendation', '') or 'น่าสนใจ' in rec_text) and not is_pass_verdict
     
     raw_clean_rec = rec_text.replace('(มั่นใจมาก)', '').replace('(น่าสนใจ)', '').replace('🔥', '').replace('🏠', '').replace('✈️', '').replace('🎯', '').strip()
     
-    if is_clash_sp:
-        conf_badge = '<span class="confidence-pill caution">⚠️ สัญญาณขัดแย้ง</span>'
-        box_class = "hero-pick-box clash"
-        fill_class = "custom-prob-fill clash"
-        clean_rec = "ข้าม (PASS) — สัญญาณขัดแย้งกับตลาด"
-    elif is_pass_verdict:
-        conf_badge = '<span class="confidence-pill neutral">⚖️ รอดู / สูสี</span>'
+    if is_pass_verdict:
+        conf_badge = '<span class="confidence-pill neutral">⚖️ ไม่มีไม้ / NEUTRAL</span>'
         box_class = "hero-pick-box"
         fill_class = "custom-prob-fill"
-        clean_rec = "ข้าม (PASS) — แนะนำรักษาเงินทุน"
+        clean_rec = "ไม่มีไม้ (NEUTRAL)"
     elif is_strong:
-        conf_badge = '<span class="confidence-pill high">🔥 มั่นใจมาก</span>'
-        box_class = "hero-pick-box"
-        fill_class = "custom-prob-fill"
+        conf_badge = '<span class="confidence-pill caution">⚠️ ตลาดสวนทาง</span>' if is_clash_sp else '<span class="confidence-pill high">🔥 มั่นใจมาก</span>'
+        box_class = "hero-pick-box clash" if is_clash_sp else "hero-pick-box"
+        fill_class = "custom-prob-fill clash" if is_clash_sp else "custom-prob-fill"
         clean_rec = raw_clean_rec
     elif is_lean:
-        conf_badge = '<span class="confidence-pill medium">⚡ น่าสนใจ</span>'
-        box_class = "hero-pick-box"
-        fill_class = "custom-prob-fill"
+        conf_badge = '<span class="confidence-pill caution">⚠️ ตลาดสวนทาง</span>' if is_clash_sp else '<span class="confidence-pill medium">⚡ น่าสนใจ</span>'
+        box_class = "hero-pick-box clash" if is_clash_sp else "hero-pick-box"
+        fill_class = "custom-prob-fill clash" if is_clash_sp else "custom-prob-fill"
         clean_rec = raw_clean_rec
     else:
         conf_badge = '<span class="confidence-pill neutral">⚖️ รอดู / สูสี</span>'
@@ -2407,9 +2400,12 @@ def _render_spread_analysis_card(home, away, sp_val, open_spread, sp_res, rec_te
             compare_html = f'''<div class="market-compare-grid"><div class="market-compare-col"><span style="color:#94A3B8;">📊 ฝั่งโมเดล:</span><br><strong style="color:#F1F5F9;">{clean_rec}</strong> <span style="color:#38BDF8;">({prob_pct})</span></div><div class="market-compare-col"><span style="color:#94A3B8;">🌊 ฝั่งกระแสเงิน:</span><br><strong style="color:#F1F5F9;">ดัน{m_dir}</strong> <span style="color:#FBBF24;">({m_prob:.1%}{diff_str})</span></div></div>'''
 
         verdict_html = ""
-        if is_clash_sp or is_pass_verdict or lm_sp.get('verdict') in ['CAPITAL_PRESERVATION', 'PASS']:
-            detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail or "สัญญาณขัดแย้งกับตลาด แนะนำรักษาเงินทุน"}</span>'
-            verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">🎯 ฟันธง:</span> <strong class="verdict-title">ข้าม (PASS) / งดวางเงิน</strong>{detail_sub}</div>'''
+        if is_pass_verdict:
+            detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail or "โมเดลไม่มีฝั่งที่ได้เปรียบ"}</span>'
+            verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">🎯 ฟันธง:</span> <strong class="verdict-title">ไม่มีไม้ (NEUTRAL)</strong>{detail_sub}</div>'''
+        elif is_clash_sp:
+            detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail or "ตลาดสวนทาง — ส่งเป็น paper tracking"}</span>'
+            verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">⚠️ เตือน:</span> <strong class="verdict-title">ตลาดสวนทาง (Paper tracking)</strong>{detail_sub}</div>'''
         elif lm_sp.get('verdict') == 'CONFIRMED_ALIGNED' or v_title:
             detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail}</span>' if v_detail else ""
             verdict_html = f'''<div class="verdict-banner confirm"><span class="verdict-badge">🎯 ฟันธง:</span> <strong class="verdict-title">{v_title}</strong>{detail_sub}</div>'''
@@ -2493,37 +2489,32 @@ def _render_ou_analysis_card(ou_val, open_total, ou_res, rec_text, t_edge, win_p
     if is_live and live_proj:
         live_banner_html = f'''<div class="live-pace-banner"><span>⚡ <strong>Live Projected Total:</strong> {live_proj.get("proj_total", 0):.1f} PTS</span><span style="color:#94A3B8;">(Pace: {live_proj.get("scoring_rate", 0):.2f} pts/m)</span></div>'''
 
-    # 4. Market Flow & Line Movement Context
+    # 4. Market Flow & Line Movement Context (Policy B: clash is a warning)
     lm_ou = ou_res.get('line_movement') or {}
     ou_verdict = lm_ou.get('verdict')
-    is_clash_ou = is_clash_ou or (ou_verdict == 'MOVE_CONFLICT')
-    is_pass_ou_verdict = is_clash_ou or (ou_verdict in ['CAPITAL_PRESERVATION', 'PASS', 'MOVE_CONFLICT']) or (ou_res.get('recommendation') == 'NEUTRAL')
+    is_clash_ou = is_clash_ou or (ou_verdict in ['CAPITAL_PRESERVATION', 'PASS', 'MOVE_CONFLICT'])
+    is_pass_ou_verdict = (ou_res.get('recommendation') == 'NEUTRAL')
 
-    # Hero Pick Box (Synchronized with final verdict to prevent contradictory cards)
+    # Hero Pick Box (pick stays visible; clash adds a caution badge, never hides it)
     is_strong = ('STRONG' in ou_res.get('recommendation', '') or 'มั่นใจมาก' in rec_text) and not is_pass_ou_verdict
     is_lean = ('LEAN' in ou_res.get('recommendation', '') or 'น่าสนใจ' in rec_text) and not is_pass_ou_verdict
 
     raw_clean_rec = rec_text.replace('(มั่นใจมาก)', '').replace('(น่าสนใจ)', '').replace('🔥', '').replace('📈', '').replace('📉', '').replace('🎯', '').strip()
 
-    if is_clash_ou:
-        conf_badge = '<span class="confidence-pill caution">⚠️ สัญญาณขัดแย้ง</span>'
-        box_class = "hero-pick-box clash"
-        fill_class = "custom-prob-fill clash"
-        clean_rec = "ข้าม (PASS) — สัญญาณขัดแย้งกับตลาด"
-    elif is_pass_ou_verdict:
-        conf_badge = '<span class="confidence-pill neutral">⚖️ รอดู / สูสี</span>'
+    if is_pass_ou_verdict:
+        conf_badge = '<span class="confidence-pill neutral">⚖️ ไม่มีไม้ / NEUTRAL</span>'
         box_class = "hero-pick-box"
         fill_class = "custom-prob-fill"
-        clean_rec = "ข้าม (PASS) — แนะนำรักษาเงินทุน"
+        clean_rec = "ไม่มีไม้ (NEUTRAL)"
     elif is_strong:
-        conf_badge = '<span class="confidence-pill high">🔥 มั่นใจมาก</span>'
-        box_class = "hero-pick-box"
-        fill_class = "custom-prob-fill"
+        conf_badge = '<span class="confidence-pill caution">⚠️ ตลาดสวนทาง</span>' if is_clash_ou else '<span class="confidence-pill high">🔥 มั่นใจมาก</span>'
+        box_class = "hero-pick-box clash" if is_clash_ou else "hero-pick-box"
+        fill_class = "custom-prob-fill clash" if is_clash_ou else "custom-prob-fill"
         clean_rec = raw_clean_rec
     elif is_lean:
-        conf_badge = '<span class="confidence-pill medium">⚡ น่าสนใจ</span>'
-        box_class = "hero-pick-box"
-        fill_class = "custom-prob-fill"
+        conf_badge = '<span class="confidence-pill caution">⚠️ ตลาดสวนทาง</span>' if is_clash_ou else '<span class="confidence-pill medium">⚡ น่าสนใจ</span>'
+        box_class = "hero-pick-box clash" if is_clash_ou else "hero-pick-box"
+        fill_class = "custom-prob-fill clash" if is_clash_ou else "custom-prob-fill"
         clean_rec = raw_clean_rec
     else:
         conf_badge = '<span class="confidence-pill neutral">⚖️ รอดู / สูสี</span>'
@@ -2552,9 +2543,12 @@ def _render_ou_analysis_card(ou_val, open_total, ou_res, rec_text, t_edge, win_p
             compare_html = f'''<div class="market-compare-grid"><div class="market-compare-col"><span style="color:#94A3B8;">📊 ฝั่งโมเดล:</span><br><strong style="color:#F1F5F9;">{clean_rec}</strong> <span style="color:#38BDF8;">({prob_pct})</span></div><div class="market-compare-col"><span style="color:#94A3B8;">🌊 ฝั่งกระแสเงิน:</span><br><strong style="color:#F1F5F9;">ดัน{m_dir}</strong> <span style="color:#FBBF24;">({m_prob:.1%}{diff_str})</span></div></div>'''
 
         verdict_html = ""
-        if is_clash_ou or is_pass_ou_verdict or lm_ou.get('verdict') in ['CAPITAL_PRESERVATION', 'PASS']:
-            detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail or "สัญญาณขัดแย้งกับตลาด แนะนำรักษาเงินทุน"}</span>'
-            verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">🎯 ฟันธง:</span> <strong class="verdict-title">ข้าม (PASS) / งดวางเงิน</strong>{detail_sub}</div>'''
+        if is_pass_ou_verdict:
+            detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail or "โมเดลไม่มีฝั่งที่ได้เปรียบ"}</span>'
+            verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">🎯 ฟันธง:</span> <strong class="verdict-title">ไม่มีไม้ (NEUTRAL)</strong>{detail_sub}</div>'''
+        elif is_clash_ou:
+            detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail or "ตลาดสวนทาง — ส่งเป็น paper tracking"}</span>'
+            verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">⚠️ เตือน:</span> <strong class="verdict-title">ตลาดสวนทาง (Paper tracking)</strong>{detail_sub}</div>'''
         elif lm_ou.get('verdict') == 'CONFIRMED_ALIGNED' or v_title:
             detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail}</span>' if v_detail else ""
             verdict_html = f'''<div class="verdict-banner confirm"><span class="verdict-badge">🎯 ฟันธง:</span> <strong class="verdict-title">{v_title}</strong>{detail_sub}</div>'''
@@ -3118,7 +3112,9 @@ def render_game_slate(selected_date, is_live_refresh):
                         game.get('period'), game.get('clock'), h_score, a_score,
                         pregame_total=ou_val, pregame_spread=sp_val
                     ) if is_live else None
-                
+
+                    pub_gate = resolve_analysis(analysis) if analysis else {}
+
                     col1, col2 = st.columns(2)
                 
                     # Spread Column (Primary on mobile & desktop)
@@ -3162,7 +3158,7 @@ def render_game_slate(selected_date, is_live_refresh):
                                 is_bet_live_sp = sp_res.get('recommendation') != 'NEUTRAL' and ev_val is not None
                                 rec_tag = ""
 
-                            is_clash_sp = sp_res.get('is_market_clash', False) and not is_live
+                            is_clash_sp = bool(pub_gate.get('spread', {}).get('clash')) and not is_live
 
                             # Render the modern, structured Spread Analysis Card
                             render_html(_render_spread_analysis_card(
@@ -3261,7 +3257,7 @@ def render_game_slate(selected_date, is_live_refresh):
                                 is_bet_live = ou_res.get('recommendation') != 'NEUTRAL' and ev_val is not None
                                 rec_tag = ""
 
-                            is_clash_ou = ou_res.get('is_market_clash', False) and not is_live
+                            is_clash_ou = bool(pub_gate.get('over_under', {}).get('clash')) and not is_live
 
                             # Render the modern, structured Over/Under Analysis Card
                             render_html(_render_ou_analysis_card(
@@ -3516,12 +3512,45 @@ def render_track_record_tab():
         return
 
     ledger_df = ensure_published_columns(raw_ledger, derive=True)
-    v3_mask = ledger_df.get('model_version', '') == MODEL_VERSION
+    if 'model_version' in ledger_df.columns:
+        v3_mask = ledger_df['model_version'].astype(str) == MODEL_VERSION
+    else:
+        v3_mask = pd.Series(False, index=ledger_df.index)
     v3_df = ledger_df[v3_mask]
     legacy_df = ledger_df[~v3_mask]
 
-    # Headline stats: v3 published only
-    stats = calculate_track_record(v3_df, published_only=True)
+    # Policy B: publish every model pick (clash is a warning, not a block).
+    # Let the user slice stats by data source and by the clash flag.
+    stat_source = st.radio(
+        "📚 แหล่งข้อมูลสถิติ",
+        options=["published", "raw"],
+        format_func=lambda v: {
+            "published": "ไม้ที่ส่งจริง (Published)",
+            "raw": "โมเดลดิบทั้งหมด (Raw model)"
+        }[v],
+        horizontal=True,
+        index=0,
+        key="track_stat_source",
+    )
+    clash_view = st.radio(
+        "🎯 มุมมองตลาด",
+        options=["all", "exclude", "only"],
+        format_func=lambda v: {
+            "all": "ทั้งหมด (All)",
+            "exclude": "ตัดไม้ที่ตลาดสวนทาง (Non-clash)",
+            "only": "เฉพาะไม้ที่ตลาดสวนทาง (Clash)"
+        }[v],
+        horizontal=True,
+        index=0,
+        key="track_clash_view",
+    )
+
+    # Headline stats: v3, selected source + clash slice
+    stats = calculate_track_record(
+        v3_df,
+        published_only=(stat_source == "published"),
+        clash_filter=clash_view
+    )
 
     # 4 Main KPI Cards
     col1, col2, col3, col4 = st.columns(4)
@@ -3558,15 +3587,18 @@ def render_track_record_tab():
             delta_color=d_color
         )
 
+    source_label = "ไม้ที่ส่งจริงสู่ผู้ใช้ (Published)" if stat_source == "published" else "โมเดลดิบทั้งหมด (Raw model)"
     st.warning(
-        f"⚠️ **ข้อมูลสถิติของโมเดลปัจจุบัน ({MODEL_VERSION}) อ้างอิงเฉพาะไม้ที่ส่งจริงสู่ผู้ใช้ (Published Only: n = {stats['overall']['bets']} ไม้)** "
-        f"— เนื่องจากอยู่ในช่วง Early Season / ขนาดตัวอย่างเริ่มต้น ค่า Win Rate และ ROI อาจมีความผันผวนสูงตามธรรมชาติของตัวเลขสถิติ"
+        f"⚠️ **สถิติ v3 • {source_label} • n = {stats['overall']['bets']} ไม้** "
+        f"— Policy B ส่งทุกไม้ STRONG/LEAN และติดป้าย ⚠️ เมื่อตลาดสวนทาง "
+        f"โดยเก็บ clash flag ไว้แยก สลับมุมมองด้านบนเพื่อเทียบ "
+        f"All / Non-clash / Clash ได้จากชุดข้อมูลเดียวกัน"
     )
 
     st.markdown("---")
 
     # Detailed Category Breakdown in expander (2 rows: Strong vs Lean + Verdict summary)
-    with st.expander(f"📊 ดูรายละเอียดแยกตามหมวดหมู่ ({MODEL_VERSION} Published Breakdown)", expanded=True):
+    with st.expander(f"📊 ดูรายละเอียดแยกตามหมวดหมู่ ({MODEL_VERSION} • {source_label})", expanded=True):
         st.markdown("#### 🔥 ไม้เน้น (Strong Picks - โมเดลมั่นใจสูง)")
         b_r1_c1, b_r1_c2 = st.columns(2)
         with b_r1_c1:
@@ -3668,8 +3700,12 @@ def render_track_record_tab():
 
     # Daily performance recap banner when a specific date is selected (Spread & O/U separated)
     if filter_date != "ทั้งหมด (All Dates)":
-        daily_ledger = ledger_df[ledger_df['date'] == filter_date]
-        d_stats = calculate_track_record(daily_ledger)
+        daily_ledger = v3_df[v3_df['date'] == filter_date]
+        d_stats = calculate_track_record(
+            daily_ledger,
+            published_only=(stat_source == "published"),
+            clash_filter=clash_view
+        )
         render_html(_render_daily_recap_card(filter_date, daily_ledger, d_stats))
 
     filtered_df = ledger_df.copy()
@@ -3681,18 +3717,30 @@ def render_track_record_tab():
     elif filter_status == "รอผล (PENDING)":
         filtered_df = filtered_df[filtered_df['status'] == 'PENDING']
 
+    # Tier filters follow the published recommendation for v3 rows (what users
+    # actually saw) and fall back to the raw model rec for legacy rows.
+    def _display_rec(frame, prefix):
+        pub = frame[f'{prefix}_published_recommendation'].astype(object)
+        raw = frame[f'{prefix}_recommendation'].astype(object)
+        is_v3_row = frame['model_version'].astype(str) == MODEL_VERSION if 'model_version' in frame.columns else pd.Series(False, index=frame.index)
+        use_pub = is_v3_row & pub.notna()
+        return pub.where(use_pub, raw).fillna('').astype(str)
+
+    sp_display = _display_rec(filtered_df, 'sp')
+    ou_display = _display_rec(filtered_df, 'ou')
+
     if filter_tier == "🔥 มั่นใจแต้มต่อ (Strong Spread)":
-        filtered_df = filtered_df[filtered_df['sp_recommendation'].astype(str).str.contains('STRONG', na=False)]
+        filtered_df = filtered_df[sp_display.str.contains('STRONG', na=False)]
     elif filter_tier == "🔥 มั่นใจสูงต่ำ (Strong O/U)":
-        filtered_df = filtered_df[filtered_df['ou_recommendation'].astype(str).str.contains('STRONG', na=False)]
+        filtered_df = filtered_df[ou_display.str.contains('STRONG', na=False)]
     elif filter_tier == "✈️ น่าสนใจแต้มต่อ (Lean Spread)":
-        filtered_df = filtered_df[filtered_df['sp_recommendation'].astype(str).str.contains('LEAN', na=False)]
+        filtered_df = filtered_df[sp_display.str.contains('LEAN', na=False)]
     elif filter_tier == "📈 น่าสนใจสูงต่ำ (Lean O/U)":
-        filtered_df = filtered_df[filtered_df['ou_recommendation'].astype(str).str.contains('LEAN', na=False)]
+        filtered_df = filtered_df[ou_display.str.contains('LEAN', na=False)]
     elif filter_tier == "เฉพาะไม้เน้นทั้งหมด (Strong All)":
         filtered_df = filtered_df[
-            filtered_df['ou_recommendation'].astype(str).str.contains('STRONG', na=False) |
-            filtered_df['sp_recommendation'].astype(str).str.contains('STRONG', na=False)
+            ou_display.str.contains('STRONG', na=False) |
+            sp_display.str.contains('STRONG', na=False)
         ]
 
     # Helper badge formatter
@@ -3748,6 +3796,13 @@ def render_track_record_tab():
         ou_line = f"O/U {row.get('total_line')}" if pd.notna(row.get('total_line')) else "-"
         sp_line = f"{row.get('spread_line'):+g}" if pd.notna(row.get('spread_line')) else "-"
 
+        clash_bits = []
+        if str(row.get('sp_clash_flag', '')).strip().lower() in ('true', '1', '1.0'):
+            clash_bits.append('SP')
+        if str(row.get('ou_clash_flag', '')).strip().lower() in ('true', '1', '1.0'):
+            clash_bits.append('O/U')
+        clash_text = f"⚠️ {', '.join(clash_bits)} สวนทาง" if clash_bits else "-"
+
         display_rows.append({
             "วันที่": row.get('date', '-'),
             "คู่แข่งขัน": f"{row.get('away_team', '')} @ {row.get('home_team', '')}",
@@ -3757,6 +3812,7 @@ def render_track_record_tab():
             "กระแสเงิน O/U": t_verdict(row.get('ou_verdict')),
             "คำทำนาย แต้มต่อ": f"{t_rec(sp_rec, spread_line=row.get('spread_line'))} [{format_badge(sp_res_val)}]",
             "กระแสเงิน แต้มต่อ": t_verdict(row.get('sp_verdict')),
+            "Clash": clash_text,
             "เวอร์ชัน": str(row.get('model_version', 'v2')),
             "สถานะ": "✅ จบแล้ว" if row.get('status') == 'GRADED' else "⏳ รอผล"
         })

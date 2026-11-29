@@ -83,11 +83,13 @@ LEDGER_COLUMNS = [
     'gate_version',
     'data_quality_flags',
     # Publication layer (what users actually received)
+    'sp_clash_flag',
     'sp_model_is_actionable',
     'sp_is_published',
     'sp_publish_reason',
     'sp_published_recommendation',
     'sp_published_result',
+    'ou_clash_flag',
     'ou_model_is_actionable',
     'ou_is_published',
     'ou_publish_reason',
@@ -99,16 +101,18 @@ LEDGER_COLUMNS = [
 
 
 PUBLISHED_COLUMNS = [
-    'sp_model_is_actionable', 'sp_is_published', 'sp_publish_reason',
-    'sp_published_recommendation', 'sp_published_result',
-    'ou_model_is_actionable', 'ou_is_published', 'ou_publish_reason',
-    'ou_published_recommendation', 'ou_published_result',
+    'sp_clash_flag',
+    'sp_model_is_actionable', 'sp_is_published', 'sp_is_actionable',
+    'sp_publish_reason', 'sp_published_recommendation', 'sp_published_result',
+    'ou_clash_flag',
+    'ou_model_is_actionable', 'ou_is_published', 'ou_is_actionable',
+    'ou_publish_reason', 'ou_published_recommendation', 'ou_published_result',
     'published_at', 'record_source'
 ]
 
 BOOL_COLUMNS = [
-    'sp_model_is_actionable', 'sp_is_published',
-    'ou_model_is_actionable', 'ou_is_published'
+    'sp_clash_flag', 'sp_model_is_actionable', 'sp_is_published',
+    'ou_clash_flag', 'ou_model_is_actionable', 'ou_is_published'
 ]
 
 
@@ -192,13 +196,25 @@ def _as_bool(value: Any, default: bool = False) -> bool:
 
 
 def _row_gate(row: Any, prefix: str) -> Dict[str, Any]:
-    """Read stored publication fields, deriving them only when absent."""
+    """Read stored publication fields, deriving them only when absent.
+
+    A stored ``PASS`` is a legacy suppression marker (the pick was blocked only
+    because the market clashed). Policy B treats those as real picks, so they
+    are re-resolved from the raw recommendation instead of staying PASS.
+    """
     stored_rec = row.get(f'{prefix}_published_recommendation')
-    if not _is_blank(stored_rec):
+    if not _is_blank(stored_rec) and str(stored_rec).strip().upper() != 'PASS':
+        stored_clash = row.get(f'{prefix}_clash_flag')
+        if _is_blank(stored_clash):
+            derived = resolve_row(row, prefix)
+            clash = bool(derived.get('clash'))
+        else:
+            clash = _as_bool(stored_clash)
         return {
             'is_published': _as_bool(row.get(f'{prefix}_is_published')),
             'published_recommendation': str(stored_rec),
             'publish_reason': None if _is_blank(row.get(f'{prefix}_publish_reason')) else str(row.get(f'{prefix}_publish_reason')),
+            'clash': clash,
         }
     return resolve_row(row, prefix)
 
@@ -206,10 +222,10 @@ def _row_gate(row: Any, prefix: str) -> Dict[str, Any]:
 def ensure_published_columns(df: pd.DataFrame, derive: bool = True) -> pd.DataFrame:
     """Return a ledger copy with publication columns populated.
 
-    Missing columns are added. When ``derive`` is True, rows written before the
-    publication layer existed get their published recommendation/reason,
-    effective ``is_actionable`` and published result derived from the raw
-    recommendation/verdict and final score. Raw columns are never modified.
+    Missing columns are added. When ``derive`` is True, missing/legacy-PASS
+    publication fields are resolved under Policy B (every STRONG/LEAN pick is
+    published; a clash is a warning), and published results are graded from the
+    final score. Raw columns are never modified.
     """
     if df is None:
         return pd.DataFrame(columns=LEDGER_COLUMNS)
@@ -231,6 +247,7 @@ def ensure_published_columns(df: pd.DataFrame, derive: bool = True) -> pd.DataFr
                 model_act = _as_bool(model_act_raw)
             effective_act = bool(model_act) and bool(gate['is_published'])
 
+            out.at[idx, f'{prefix}_clash_flag'] = bool(gate.get('clash', False))
             out.at[idx, f'{prefix}_is_published'] = bool(gate['is_published'])
             out.at[idx, f'{prefix}_published_recommendation'] = gate['published_recommendation']
             out.at[idx, f'{prefix}_publish_reason'] = gate['publish_reason']
@@ -240,22 +257,27 @@ def ensure_published_columns(df: pd.DataFrame, derive: bool = True) -> pd.DataFr
                 if _is_blank(row.get(f'{prefix}_suppressed_reason')):
                     out.at[idx, f'{prefix}_suppressed_reason'] = gate['publish_reason']
 
-            if status == 'GRADED' and _is_blank(row.get(f'{prefix}_published_result')):
-                if gate['is_published']:
-                    if prefix == 'sp':
-                        out.at[idx, 'sp_published_result'] = grade_spread_pick(
-                            gate['published_recommendation'],
-                            row.get('spread_line'),
-                            row.get('actual_margin')
-                        )
+            if status == 'GRADED':
+                needs_result = _is_blank(row.get(f'{prefix}_published_result'))
+                # Legacy PASS rows carry a stale SKIPPED; regrade now published.
+                if not needs_result and gate['is_published'] and str(row.get(f'{prefix}_published_result')).strip().upper() == 'SKIPPED':
+                    needs_result = True
+                if needs_result:
+                    if gate['is_published']:
+                        if prefix == 'sp':
+                            out.at[idx, 'sp_published_result'] = grade_spread_pick(
+                                gate['published_recommendation'],
+                                row.get('spread_line'),
+                                row.get('actual_margin')
+                            )
+                        else:
+                            out.at[idx, 'ou_published_result'] = grade_over_under_pick(
+                                gate['published_recommendation'],
+                                row.get('total_line'),
+                                row.get('actual_total')
+                            )
                     else:
-                        out.at[idx, 'ou_published_result'] = grade_over_under_pick(
-                            gate['published_recommendation'],
-                            row.get('total_line'),
-                            row.get('actual_total')
-                        )
-                else:
-                    out.at[idx, f'{prefix}_published_result'] = 'SKIPPED'
+                        out.at[idx, f'{prefix}_published_result'] = 'SKIPPED'
     return out
 
 
@@ -599,11 +621,13 @@ def record_slate_predictions(
             'gate_version': sp_decision.get('gate_version') or ou_decision.get('gate_version') or 'gate-v2.1',
             'data_quality_flags': json.dumps(dq_summary),
             # Publication layer fields
+            'sp_clash_flag': bool(sp_gate.get('clash')),
             'sp_model_is_actionable': sp_model_actionable,
             'sp_is_published': bool(sp_gate['is_published']),
             'sp_publish_reason': sp_gate['publish_reason'],
             'sp_published_recommendation': sp_gate['published_recommendation'],
             'sp_published_result': None,
+            'ou_clash_flag': bool(ou_gate.get('clash')),
             'ou_model_is_actionable': ou_model_actionable,
             'ou_is_published': bool(ou_gate['is_published']),
             'ou_publish_reason': ou_gate['publish_reason'],
@@ -656,9 +680,24 @@ def grade_finished_games(scoreboard_df: pd.DataFrame) -> int:
     if not final_games:
         return 0
 
-    for col in ['ou_result', 'sp_result', 'verdict_result', 'status', 'sp_published_result', 'ou_published_result']:
+    for col in ['ou_result', 'sp_result', 'verdict_result', 'status',
+                'sp_published_result', 'ou_published_result',
+                'sp_published_recommendation', 'ou_published_recommendation',
+                'sp_publish_reason', 'ou_publish_reason',
+                'published_at', 'record_source']:
         if col in ledger_df.columns:
             ledger_df[col] = ledger_df[col].astype(object)
+
+    core_pub_cols = [
+        'sp_clash_flag', 'sp_is_published', 'sp_published_recommendation',
+        'ou_clash_flag', 'ou_is_published', 'ou_published_recommendation',
+        'sp_published_result', 'ou_published_result'
+    ]
+    graded_rows = ledger_df[ledger_df['status'] == 'GRADED'] if 'status' in ledger_df.columns else ledger_df.iloc[0:0]
+    missing_publication = any(
+        col not in ledger_df.columns or graded_rows[col].isna().any()
+        for col in core_pub_cols
+    )
 
     graded_count = 0
     for idx, row in ledger_df.iterrows():
@@ -701,9 +740,13 @@ def grade_finished_games(scoreboard_df: pd.DataFrame) -> int:
             ledger_df.at[idx, 'status'] = 'GRADED'
             graded_count += 1
 
-    if graded_count > 0:
+    if graded_count > 0 or missing_publication:
+        ledger_df = ensure_published_columns(ledger_df, derive=True)
         save_ledger(ledger_df)
-        logger.info(f"Graded {graded_count} finished predictions in ledger.")
+        if graded_count > 0:
+            logger.info(f"Graded {graded_count} finished predictions in ledger.")
+        if missing_publication:
+            logger.info("Filled publication columns for existing ledger rows.")
 
     return graded_count
 
@@ -767,7 +810,8 @@ def grade_verdict_pick(verdict: Any, recommendation: Any, total_line: Any, actua
 def calculate_track_record(
     ledger_df: pd.DataFrame,
     published_only: bool = False,
-    v3_only: bool = False
+    v3_only: bool = False,
+    clash_filter: str = 'all'
 ) -> Dict[str, Any]:
     """Compute comprehensive performance metrics and win rates from ledger.
 
@@ -776,7 +820,12 @@ def calculate_track_record(
         published_only: If True, computes metrics strictly on published picks
             (sp_is_published / ou_is_published with sp_published_result / ou_published_result).
         v3_only: If True, filters strictly to model_version == 'nba-baseline-v3'.
+        clash_filter: 'all' (default), 'exclude' (only picks whose market did NOT
+            conflict with line movement) or 'only' (only clash picks).
     """
+    if clash_filter not in ('all', 'exclude', 'only'):
+        clash_filter = 'all'
+
     empty_stats = {
         'total_predictions': 0,
         'graded_games': 0,
@@ -798,11 +847,12 @@ def calculate_track_record(
 
     df_calc = ledger_df.copy()
     if v3_only:
-        df_calc = df_calc[df_calc.get('model_version', '') == MODEL_VERSION]
+        if 'model_version' in df_calc.columns:
+            df_calc = df_calc[df_calc['model_version'].astype(str) == MODEL_VERSION]
         if df_calc.empty:
             return empty_stats
 
-    if published_only:
+    if published_only or clash_filter != 'all':
         df_calc = ensure_published_columns(df_calc, derive=True)
 
     def _calc_subset(results: List[str]) -> Dict[str, Any]:
@@ -860,6 +910,19 @@ def calculate_track_record(
             v_r = row.get('verdict_result')
             ou_rec = str(row.get('ou_recommendation', ''))
             sp_rec = str(row.get('sp_recommendation', ''))
+
+        sp_clash = _as_bool(row.get('sp_clash_flag'))
+        ou_clash = _as_bool(row.get('ou_clash_flag'))
+        if clash_filter == 'exclude':
+            if sp_clash:
+                sp_r = 'SKIPPED'
+            if ou_clash:
+                ou_r = 'SKIPPED'
+        elif clash_filter == 'only':
+            if not sp_clash:
+                sp_r = 'SKIPPED'
+            if not ou_clash:
+                ou_r = 'SKIPPED'
 
         if ou_r in ['WIN', 'LOSS', 'PUSH']:
             ou_results.append(ou_r)

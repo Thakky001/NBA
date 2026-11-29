@@ -119,7 +119,7 @@ class TestTelegramAlerts(unittest.TestCase):
         self.assertIn("Kelly", card)
 
     def test_format_game_card_market_clash_filter(self):
-        """When is_market_clash is True, format_game_card suppresses picks and outputs PASS."""
+        """Policy B: a market clash is a warning label, not a PASS gate."""
         mock_analysis = {
             'is_market_clash': True,
             'spread': {
@@ -145,12 +145,13 @@ class TestTelegramAlerts(unittest.TestCase):
             'thai_time': '07:30',
         }
         card = format_game_card(mock_analysis, mock_game_info)
-        self.assertIn('ข้าม (PASS - สัญญาณขัดแย้งกับกระแสเงินตลาด)', card)
-        self.assertNotIn('ต่อ Boston Celtics', card)
-        self.assertNotIn('สูง (มั่นใจมาก)', card)
+        self.assertIn('ต่อ Boston Celtics', card)
+        self.assertIn('สูง (มั่นใจมาก)', card)
+        self.assertIn('ตลาดสวนทาง', card)
+        self.assertNotIn('ข้าม (PASS', card)
 
     def test_format_game_card_capital_preservation_filter(self):
-        """When line_movement verdict is CAPITAL_PRESERVATION, picks are suppressed."""
+        """Policy B: CAPITAL_PRESERVATION also sends the pick with a warning."""
         mock_analysis = {
             'is_market_clash': False,
             'line_movement': {
@@ -173,8 +174,38 @@ class TestTelegramAlerts(unittest.TestCase):
             'thai_time': '10:00',
         }
         card = format_game_card(mock_analysis, mock_game_info)
-        self.assertIn('ข้าม (PASS - สัญญาณขัดแย้งกับกระแสเงินตลาด)', card)
-        self.assertNotIn('ต่อ Los Angeles Lakers', card)
+        self.assertIn('ต่อ Los Angeles Lakers', card)
+        self.assertIn('ตลาดสวนทาง', card)
+        self.assertNotIn('ข้าม (PASS', card)
+
+    def test_format_game_card_move_conflict_still_sends_pick(self):
+        """A per-market MOVE_CONFLICT must not hide a STRONG pick under Policy B."""
+        mock_analysis = {
+            'spread': {
+                'recommendation': 'STRONG AWAY',
+                'cover_edge': 3.5,
+                'win_prob': 0.61,
+                'line_movement': {'verdict': 'MOVE_CONFLICT'},
+                'features': {'spread_line': -2.5}
+            },
+            'over_under': {
+                'recommendation': 'LEAN OVER',
+                'total_edge': 3.0,
+                'win_prob': 0.53,
+                'line_movement': {'verdict': 'MOVE_CONFLICT'},
+                'features': {'over_under_line': 210.5}
+            }
+        }
+        mock_game_info = {
+            'home_team': 'Orlando Magic',
+            'away_team': 'Detroit Pistons',
+            'thai_time': '06:35',
+        }
+        card = format_game_card(mock_analysis, mock_game_info)
+        self.assertIn('Detroit Pistons (+2.5)', card)
+        self.assertIn('สูง (น่าสนใจ)', card)
+        self.assertIn('ตลาดสวนทาง', card)
+        self.assertNotIn('ข้าม (PASS', card)
 
     def test_alerted_ledger_roundtrip(self):
         """Marking games as alerted persists and is_game_already_alerted checks accurately."""

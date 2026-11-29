@@ -1,17 +1,17 @@
-# Graph Report - NBA  (2026-11-25)
+# Graph Report - NBA  (2026-11-29)
 
 ## Corpus Check
-- 385 files · ~678,362 words
+- 386 files · ~680,912 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: .csv 17, .ico 3, .parquet 3)
 
 ## Summary
-- 3586 nodes · 6198 edges · 340 communities (196 shown, 144 thin omitted)
+- 3589 nodes · 6229 edges · 339 communities (195 shown, 144 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 245 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `409d649b`
+- Built from commit: `7d72e384`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,16 +25,16 @@
 - sanitizers/index.mjs
 - OverUnderResidualModel
 - SDVCollector
-- run_alerts.py
+- pandas
 - React View Transitions
 - Commands
 - ai-application.md
 - React View Transitions
-- run_alerts.py
+- TelegramNotifier
 - vercel.mjs
 - Vercel CLI with Tokens
 - .fetch_draft_history
-- pandas
+- app.py
 - verify-claim.mjs
 - collect-signals.mjs
 - RotoWireCollector
@@ -85,7 +85,7 @@
 - vercel-optimize/SKILL.md
 - PlayerRatingEngine
 - test_publication.py
-- test_ou_replay.py
+- reprice
 - Pipeline
 - React Best Practices
 - Sections
@@ -102,7 +102,7 @@
 - Vercel Optimize
 - Implementation Workflow
 - Implementation Workflow
-- app.py
+- render_game_slate
 - decide_pick
 - impact-label.mjs
 - display-labels.mjs
@@ -113,7 +113,7 @@
 - Verification
 - 1. Eliminating Waterfalls
 - 2. Bundle Size Optimization
-- investigation-brief.mjs
+- normalize_team_name
 - detect_framework
 - detect_framework
 - Sections
@@ -134,7 +134,7 @@
 - Ponytail
 - external-api-slow.mjs
 - platform-bot-protection.mjs
-- lib/reconcile-candidates.mjs
+- investigation-brief.mjs
 - usage-spike-triage.mjs
 - astro-edge-middleware-scope.md
 - astro-output-mode-and-isr.md
@@ -182,7 +182,7 @@
 - TrendAnalyzer
 - verify-and-regen.mjs
 - large-static-asset.mjs
-- prepare-investigation-brief.mjs
+- snapshot_archive.py
 - Support Topics
 - async-cheap-condition-before-await.md
 - Prefer Statically Analyzable Paths
@@ -306,10 +306,10 @@
 - ui-scrollview-content-inset.md
 - ui-styling.md
 - ou_rating_ablation.py
-- pandas
+- ou_replay.py
 - DataMerger
 - GameReporter
-- missing-cache-headers.mjs
+- merge-signals.mjs
 - renderCostBreakdown
 - grade-recommendation.mjs
 - PlayerRatingEngine
@@ -323,29 +323,29 @@
 - middleware-heavy.mjs
 - betting_math.py
 - scoring.md
-- decide
+- withRouteShapeWarnings
 - TestFeatureEngineering
-- replay
+- hard-gates.mjs
 - team-ids.md
 - validate_params.sh
 - OddsCollector
 - count-correct.mjs
-- verifyNextCacheComponentsRouteChainFile
-- implied_market_weight
+- uncached-route.mjs
+- DailySlate
 - DataFrame
-- closing_line_value
-- dynamic_early_season_market_weight
+- Semaphore
+- framework-support.mjs
 - TestInjurySnapshotRefresh
 - cost-coverage.mjs
+- TestPonytailAuditFixes
 - elo_expected_probability
 - renderDataGaps
 - middleware-broad-matcher.mjs
 - cache-components-suspense-dedupe.mjs
 - use-cache-date-stamp.mjs
-- queries.mjs
+- cwv-poor.mjs
 - unoptimized-image.mjs
-- TestPublicationLedgerIntegration
-- build-minutes-monorepo-fanout.md
+- .load_all_games
 - observability-events-attribution.mjs
 
 ## God Nodes (most connected - your core abstractions)
@@ -369,13 +369,13 @@
   reports/system_status_2026-11-20.md → analysis/betting_math.py
 - `Evidence To Check` --references--> `fetch()`  [INFERRED]
   .agents/skills/vercel-optimize/references/support-topics/nextjs-version-cache-semantics.md → scripts/backfill_closing_lines.py
-- `Evidence To Check` --references--> `build()`  [INFERRED]
-  .agents/skills/vercel-optimize/references/support-topics/build-minutes-monorepo-fanout.md → scripts/backfill_ratings.py
+- `CRITICAL: Before Any Analysis` --references--> `devig()`  [INFERRED]
+  .agents/skills/betting/SKILL.md → analysis/betting_math.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (340 total, 144 thin omitted)
+## Communities (339 total, 144 thin omitted)
 
 ### Community 0 - "lib/render-report.mjs"
 Cohesion: 0.15
@@ -409,9 +409,9 @@ Nodes (8): OverUnderResidualModel, parse_streak_val(), SpreadResidualModel, buil
 Cohesion: 0.09
 Nodes (3): SDVCollector, _fetch(), TestSDVCollector
 
-### Community 9 - "run_alerts.py"
-Cohesion: 0.08
-Nodes (11): AdvancedStatsCollector, match_team(), calculate_home_spread(), normalize_team_name(), parse_spread(), resolve_team_info(), translate_recommendation(), _parse_spread() (+3 more)
+### Community 9 - "pandas"
+Cohesion: 0.07
+Nodes (14): calculate_max_drawdown(), _num(), run_replay_backtest(), _slice_lines(), ensure_dirs(), DataMerger, _load_prev_season_eff(), is_game_already_alerted() (+6 more)
 
 ### Community 10 - "React View Transitions"
 Cohesion: 0.06
@@ -429,33 +429,33 @@ Nodes (25): AI application, Cross-references, Frequent gotchas, Priority pattern
 Cohesion: 0.06
 Nodes (31): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+23 more)
 
-### Community 14 - "run_alerts.py"
-Cohesion: 0.06
-Nodes (14): compute_game_analysis(), get_historical_residuals(), record_slate_predictions(), TelegramNotifier, format_game_card(), _clean_inj(), _get_player_surname(), is_game_already_alerted() (+6 more)
+### Community 14 - "TelegramNotifier"
+Cohesion: 0.09
+Nodes (3): TelegramNotifier, main(), TestTelegramAlerts
 
 ### Community 15 - "vercel.mjs"
 Cohesion: 0.11
-Nodes (28): isDailyQuotaExceeded(), aggregateServicesByName(), baselineStack(), categorizeError(), checkAuth(), checkCliVersion(), checkObservabilityPlusConfiguration(), classifyObservabilityPlusConfiguration() (+20 more)
+Nodes (27): aggregateServicesByName(), baselineStack(), checkAuth(), checkCliVersion(), classifyObservabilityPlusConfiguration(), detectNextCacheComponents(), detectStack(), exec (+19 more)
 
 ### Community 16 - "Vercel CLI with Tokens"
 Cohesion: 0.07
 Nodes (28): A) `VERCEL_TOKEN` is already set in the environment, About `.vercel/` Directory, Authentication error, B) Token is in a `.env` file under `VERCEL_TOKEN`, Build failure, C) Token is in a `.env` file under a different name, Check project state first, CLI not installed (+20 more)
 
 ### Community 17 - ".fetch_draft_history"
-Cohesion: 0.09
-Nodes (3): Commands that DO NOT exist — never call these, _fetch(), TestGameLogsFallback
+Cohesion: 0.10
+Nodes (3): AdvancedStatsCollector, _fetch(), TestGameLogsFallback
 
-### Community 18 - "pandas"
-Cohesion: 0.08
-Nodes (15): _as_bool(), backfill_season_history(), calculate_daily_performance_report(), calculate_track_record(), ensure_published_columns(), get_available_ledger_dates(), grade_finished_games(), grade_over_under_pick() (+7 more)
+### Community 18 - "app.py"
+Cohesion: 0.05
+Nodes (27): _as_bool(), backfill_season_history(), calculate_daily_performance_report(), calculate_track_record(), compute_game_analysis(), ensure_published_columns(), get_available_ledger_dates(), get_historical_residuals() (+19 more)
 
 ### Community 19 - "verify-claim.mjs"
-Cohesion: 0.13
-Nodes (36): findRecContradictions(), cacheInvalidationFileCache, cleanHeaderValue(), extractHeaderValues(), hasEmptyCacheDirective(), hasHeaderValue(), recText(), routeErrorFixBroadlyCatchesNotFound() (+28 more)
+Cohesion: 0.11
+Nodes (41): findRecContradictions(), cacheInvalidationFileCache, cleanHeaderValue(), extractHeaderValues(), formatPct(), functionStatusForRoute(), hasEmptyCacheDirective(), hasHeaderValue() (+33 more)
 
 ### Community 20 - "collect-signals.mjs"
-Cohesion: 0.21
-Nodes (21): getAccountPlan(), getContract(), getMetricsSchema(), getProjectConfig(), getTeamInfo(), getUsage(), hasObservabilityPlus(), queryMetric() (+13 more)
+Cohesion: 0.18
+Nodes (24): defaultNormalize(), normalizerFor(), QUERIES, TIME_WINDOW, checkObservabilityPlusConfiguration(), getContract(), getMetricsSchema(), getProjectConfig() (+16 more)
 
 ### Community 22 - "TrendAnalyzer"
 Cohesion: 0.15
@@ -466,8 +466,8 @@ Cohesion: 0.17
 Nodes (20): compareVersion(), HERE, isKnownUrl(), LIBRARY_PATH, libraryForStack(), loadLibrary(), lookupSkillRule(), lookupUrl() (+12 more)
 
 ### Community 24 - "verifyNextCacheComponentsRouteChainFile"
-Cohesion: 0.20
-Nodes (10): asArray(), firstAccessiblePath(), firstDynamicRouteChainReason(), normalizeProjectRootDirectory(), pathSuffixMatches(), readNextRouteChainFiles(), recommendationFilesFromRec(), repoPaths() (+2 more)
+Cohesion: 0.15
+Nodes (15): asArray(), firstAccessiblePath(), firstDynamicRouteChainReason(), isCatchAllPlaceholder(), isDynamicPlaceholder(), layoutAppliesToCandidateRoute(), normalizeProjectRootDirectory(), normalizeRouteForLayoutMatch() (+7 more)
 
 ### Community 25 - "support-topics.mjs"
 Cohesion: 0.13
@@ -482,12 +482,12 @@ Cohesion: 0.17
 Nodes (15): buildScriptHasMigrationSideEffect(), compilePattern(), parseJsonLike(), readClaimFile(), readOptionalJsonFile(), recSeparatesTurboBuildSideEffects(), siblingPackageJson(), snippetFoundElsewhere() (+7 more)
 
 ### Community 28 - "scripts/deep-dive.mjs"
-Cohesion: 0.15
-Nodes (18): escapeODataString(), mergeIntoEvidence(), odataEq(), SCANNER_KINDS, simplify(), SPEC_GENERATORS, specsForCandidate(), TIME_WINDOW (+10 more)
+Cohesion: 0.16
+Nodes (18): escapeODataString(), mergeIntoEvidence(), odataEq(), SCANNER_KINDS, simplify(), SPEC_GENERATORS, specsForCandidate(), getTeamInfo() (+10 more)
 
 ### Community 29 - "route-normalize.mjs"
-Cohesion: 0.05
-Nodes (66): byRoute(), gate(), metadata, ratioOverThreshold(), round2(), sumRows(), applyHardGates(), FLAGS_ENDPOINT (+58 more)
+Cohesion: 0.21
+Nodes (18): candidateKey(), canonicalizeBranchPrefix(), canonicalizeRoute(), decodeSegmentToken(), dedupeCandidates(), firstRouteSegment(), isBase64FlagState(), isDynamicPlaceholder() (+10 more)
 
 ### Community 30 - "Step 2: Choose a Deploy Method"
 Cohesion: 0.10
@@ -498,8 +498,8 @@ Cohesion: 0.09
 Nodes (19): Betting Analysis — API Reference, Commands, Key Concepts, Odds Formats, Arbitrage Detection, Betting Analysis, Compare ESPN vs Polymarket/Kalshi, CRITICAL: Before Any Analysis (+11 more)
 
 ### Community 32 - "throttle.mjs"
-Cohesion: 0.12
-Nodes (12): getMetricSemaphore, getMetricThrottle(), isRateLimited(), parsePositiveIntEnv(), resolveConcurrency(), resolveRateLimit(), retryOnRateLimit(), Semaphore (+4 more)
+Cohesion: 0.14
+Nodes (12): getMetricSemaphore, getMetricThrottle(), isDailyQuotaExceeded(), isRateLimited(), parsePositiveIntEnv(), resolveConcurrency(), resolveRateLimit(), retryOnRateLimit() (+4 more)
 
 ### Community 33 - "Rules"
 Cohesion: 0.10
@@ -526,8 +526,8 @@ Cohesion: 0.11
 Nodes (18): Backdrop-Blur Workaround, CSS Animation Recipes, Directional Navigation, Fade, Floating Element Isolation (popovers, menus, tooltips, control clusters), Interactivity During Transitions, No Root Cross-Fade (Live Root), Persistent Element Isolation (+10 more)
 
 ### Community 39 - "numpy"
-Cohesion: 0.15
-Nodes (13): load_closes(), main(), _mean_ci(), period_table(), permutation_pvalue(), shadow_rows(), summarize(), verdict() (+5 more)
+Cohesion: 0.12
+Nodes (14): closing_line_value(), main(), _mean_ci(), period_table(), permutation_pvalue(), shadow_rows(), summarize(), verdict() (+6 more)
 
 ### Community 40 - "React Composition Patterns"
 Cohesion: 0.12
@@ -558,8 +558,8 @@ Cohesion: 0.13
 Nodes (13): Common changes, Contributing to `vercel-optimize`, Output contracts, Rules, Contributing, Install, License, Requirements (+5 more)
 
 ### Community 48 - "Data collection"
-Cohesion: 0.11
-Nodes (20): classifyFrameworkSupport(), CORE_SUPPORTED_FRAMEWORKS, frameworkLabel(), LABELS, LIMITED_FRAMEWORKS, normalizeFramework(), inferPlan(), Data collection (+12 more)
+Cohesion: 0.13
+Nodes (15): normalizeColdStart(), normalizeSummary(), Data collection, Error states and fallbacks, Per-signal source matrix, Real JSON shapes, Table of contents, The `signals.json` shape (+7 more)
 
 ### Community 49 - "Recommendations"
 Cohesion: 0.13
@@ -602,8 +602,8 @@ Cohesion: 0.14
 Nodes (14): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Isolate Elements from Parent Animations, Layout Displacement Morph, Patterns and Guidelines (+6 more)
 
 ### Community 59 - "evaluate_slice"
-Cohesion: 0.06
-Nodes (23): betting_roi(), bootstrap_mean_interval(), calibration_bins(), probability_metrics(), regression_metrics(), walk_forward_splits(), calculate_max_drawdown(), compute_go_live_checks() (+15 more)
+Cohesion: 0.10
+Nodes (13): betting_roi(), bootstrap_mean_interval(), calibration_bins(), probability_metrics(), regression_metrics(), walk_forward_splits(), compute_go_live_checks(), evaluate_slice() (+5 more)
 
 ### Community 60 - "Doctrine"
 Cohesion: 0.17
@@ -634,12 +634,12 @@ Cohesion: 0.27
 Nodes (4): Install, Procedure, Requirements, vercel-optimize
 
 ### Community 68 - "test_publication.py"
-Cohesion: 0.13
+Cohesion: 0.11
 Nodes (8): analysis_global_clash(), is_pick_recommendation(), market_verdict(), resolve_analysis(), resolve_market(), resolve_row(), _text(), TestPublicationGate
 
-### Community 69 - "test_ou_replay.py"
-Cohesion: 0.09
-Nodes (10): early_season_shrinkage(), oliver_raw_total(), raw_projection(), reprice(), summarize(), TestCommandLine, TestEarlySeasonShrinkage, TestOliverRawTotal (+2 more)
+### Community 69 - "reprice"
+Cohesion: 0.27
+Nodes (3): raw_projection(), reprice(), TestRepricing
 
 ### Community 70 - "Pipeline"
 Cohesion: 0.20
@@ -693,13 +693,13 @@ Nodes (8): Implementation Workflow, Step 1: Audit the App, Step 2: Add CSS Recip
 Cohesion: 0.25
 Nodes (8): Implementation Workflow, Step 1: Audit the App, Step 2: Add CSS Recipes, Step 3: Isolate Persistent Elements, Step 4: Add Directional Page Transitions, Step 5: Add Suspense Reveals, Step 6: Add Shared Element Transitions, Step 7: Verify Each Navigation Path
 
-### Community 86 - "app.py"
-Cohesion: 0.05
-Nodes (25): calculate_live_pace_projection(), calculate_track_record(), check_slate_status(), ensure_published_columns(), format_and_sort_starters(), get_available_ledger_dates(), get_cached_analysis(), get_cached_line_movement() (+17 more)
+### Community 86 - "render_game_slate"
+Cohesion: 0.08
+Nodes (15): calculate_live_pace_projection(), check_slate_status(), format_and_sort_starters(), get_cached_analysis(), get_cached_line_movement(), get_espn_position_map(), get_player_stats_and_injuries_map(), get_smart_scoreboard() (+7 more)
 
 ### Community 87 - "decide_pick"
-Cohesion: 0.15
-Nodes (3): decide_pick(), _flags(), TestStrictSampleGate
+Cohesion: 0.11
+Nodes (5): decide(), decide_pick(), TestGate, _flags(), TestStrictSampleGate
 
 ### Community 88 - "impact-label.mjs"
 Cohesion: 0.38
@@ -737,9 +737,9 @@ Nodes (7): 1.1 Check Cheap Conditions Before Async Flags, 1.2 Defer Await Until 
 Cohesion: 0.29
 Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 Defer Non-Critical Third-Party Libraries, 2.4 Dynamic Imports for Heavy Components, 2.5 Prefer Statically Analyzable Paths, 2.6 Preload Based on User Intent, 2. Bundle Size Optimization
 
-### Community 97 - "investigation-brief.mjs"
-Cohesion: 0.19
-Nodes (23): absoluteBriefPath(), briefRoots(), buildBrief(), cachePolicyGuidance(), capBriefFiles(), closestAncestorLayoutFiles(), isCatchAllPlaceholder(), isDynamicPlaceholder() (+15 more)
+### Community 97 - "normalize_team_name"
+Cohesion: 0.13
+Nodes (10): match_team(), calculate_home_spread(), normalize_team_name(), parse_spread(), resolve_team_info(), translate_recommendation(), _parse_spread(), format_game_card() (+2 more)
 
 ### Community 100 - "Sections"
 Cohesion: 0.33
@@ -813,9 +813,9 @@ Nodes (4): extractCallCounts(), extractExternalApis(), gate(), metadata
 Cohesion: 0.60
 Nodes (4): computeBotShare(), gate(), metadata, totalRequestsFromSignals()
 
-### Community 118 - "lib/reconcile-candidates.mjs"
-Cohesion: 0.26
-Nodes (24): arrayAt(), deploymentRegressionDecision(), dropWithObservation(), formatInteger(), formatMs(), formatPct(), isrOverrevalidationDecision(), numberAt() (+16 more)
+### Community 118 - "investigation-brief.mjs"
+Cohesion: 0.08
+Nodes (62): absoluteBriefPath(), briefRoots(), buildBrief(), cachePolicyGuidance(), capBriefFiles(), citationSubset(), closestAncestorLayoutFiles(), inferFrameworkPlaybook() (+54 more)
 
 ### Community 119 - "usage-spike-triage.mjs"
 Cohesion: 0.60
@@ -838,8 +838,8 @@ Cohesion: 0.40
 Nodes (4): Do Not Recommend When, Evidence To Check, Investigation Brief, Verification
 
 ### Community 124 - "backfill_ratings.py"
-Cohesion: 0.25
-Nodes (8): build(), _load_games(), main(), ratings_as_of(), _with_opponent(), _games(), _paired(), TestRatingsAsOf
+Cohesion: 0.16
+Nodes (12): Do Not Recommend When, Evidence To Check, Investigation Brief, Verification, build(), _load_games(), main(), ratings_as_of() (+4 more)
 
 ### Community 125 - "cache-components-static-shell-boundaries.md"
 Cohesion: 0.40
@@ -898,8 +898,8 @@ Cohesion: 0.40
 Nodes (4): Do Not Recommend When, Evidence To Check, Investigation Brief, Verification
 
 ### Community 139 - "NBA Data"
-Cohesion: 0.12
-Nodes (10): Choosing the Season, CRITICAL: Before Any Query, Error Handling, Examples, NBA Data, Quick Start, Setup, Shaping Long NBA Stats Results (+2 more)
+Cohesion: 0.10
+Nodes (12): Choosing the Season, Commands, Commands that DO NOT exist — never call these, CRITICAL: Before Any Query, Error Handling, NBA Data, Quick Start, Setup (+4 more)
 
 ### Community 140 - "next-font-cls-self-hosting.md"
 Cohesion: 0.40
@@ -998,12 +998,12 @@ Cohesion: 0.27
 Nodes (12): summarizeClaimResults(), applyQualityFloor(), deriveProjectFacts(), deriveRootFromSignals(), detectRepoRoot(), fileResolvesAt(), pickProbeFile(), resolveRepoRoot() (+4 more)
 
 ### Community 165 - "large-static-asset.mjs"
-Cohesion: 0.36
+Cohesion: 0.27
 Nodes (7): formatBytes(), metadata, scan(), shouldSkip(), SKIP_EXTENSIONS, SKIP_PATH_PREFIXES, walk()
 
-### Community 166 - "prepare-investigation-brief.mjs"
-Cohesion: 0.24
-Nodes (15): citationSubset(), inferFrameworkPlaybook(), inferPlaybook(), candidateRefFor(), buildFanoutPlan(), buildManifest(), candidateFamilyKey(), HERE (+7 more)
+### Community 166 - "snapshot_archive.py"
+Cohesion: 0.17
+Nodes (6): archive_daily_snapshot(), _as_date_str(), has_snapshot(), snapshot_coverage(), snapshot_dir(), TestSnapshotArchive
 
 ### Community 167 - "Support Topics"
 Cohesion: 0.50
@@ -1041,17 +1041,13 @@ Nodes (11): buildBudgetSummary(), buildChatPreview(), buildExactChatMessage(), b
 Cohesion: 0.27
 Nodes (5): main(), _metrics(), _num(), _raw_from_pit(), _raw_from_snapshot()
 
-### Community 293 - "pandas"
-Cohesion: 0.09
-Nodes (13): format_summary(), games_played_as_of(), load_ratings_pit(), load_replay_frame(), load_team_game_log(), main(), _parse_json(), _parse_odds() (+5 more)
+### Community 293 - "ou_replay.py"
+Cohesion: 0.04
+Nodes (32): dynamic_early_season_market_weight(), early_season_shrinkage(), format_summary(), games_played_as_of(), implied_market_weight(), load_closes(), load_ratings_pit(), load_replay_frame() (+24 more)
 
-### Community 294 - "DataMerger"
-Cohesion: 0.09
-Nodes (3): get_analyzer(), DataMerger, TestDataMerger
-
-### Community 296 - "missing-cache-headers.mjs"
-Cohesion: 0.67
-Nodes (3): isApplicable(), metadata, scan()
+### Community 296 - "merge-signals.mjs"
+Cohesion: 0.23
+Nodes (16): annotateCodebaseScan(), annotateFinding(), assertObject(), bestRouteSummary(), buildRouteMetricIndex(), exists(), formatRouteSignal(), hasTraffic() (+8 more)
 
 ### Community 297 - "renderCostBreakdown"
 Cohesion: 0.18
@@ -1061,17 +1057,21 @@ Nodes (13): costRoundsToCents(), escape(), formatBytes(), formatGatedTargets(), 
 Cohesion: 0.39
 Nodes (11): grade(), gradeRecommendation(), isAccountScope(), roundTo(), scoreActionability(), scoreEvidence(), scoreEvidenceAccount(), scoreGrounding() (+3 more)
 
+### Community 299 - "PlayerRatingEngine"
+Cohesion: 0.16
+Nodes (3): RotoWireCollector, _load_cached_draft_history(), PlayerRatingEngine
+
 ### Community 300 - "scanner-driven.mjs"
 Cohesion: 0.36
 Nodes (8): candidateForGroup(), gate(), groupFindings(), metadata, observedCacheHitRate(), questionFor(), SCANNER_GATES, uniqueStrings()
 
 ### Community 301 - "ESPNCollector"
-Cohesion: 0.12
-Nodes (10): ensure_dirs(), cmd_matchup(), cmd_refresh(), cmd_standings(), cmd_teams(), cmd_today(), _load_advanced_stats(), _load_game_history() (+2 more)
+Cohesion: 0.15
+Nodes (10): ESPNCollector, cmd_matchup(), cmd_refresh(), cmd_roster(), cmd_standings(), cmd_teams(), cmd_today(), _load_advanced_stats() (+2 more)
 
 ### Community 302 - "gates/index.mjs"
-Cohesion: 0.12
-Nodes (18): GATE_VERSION, gates, MAX_CODE_CANDIDATES, metadata, scanners, metadata, HERE, main() (+10 more)
+Cohesion: 0.11
+Nodes (21): GATE_VERSION, gates, MAX_CODE_CANDIDATES, metadata, scanners, isApplicable(), metadata, scan() (+13 more)
 
 ### Community 303 - "verifyNextCacheLifetimeFreshnessSupported"
 Cohesion: 0.19
@@ -1101,29 +1101,25 @@ Nodes (19): calculate_brier_score(), calculate_clv(), calculate_cover_probabilit
 Cohesion: 0.20
 Nodes (9): Discountable vs non-discountable SKUs, Impact framing — the magnitude rule, `impactLabel` schema, Playbook selection matrix, Quality floor and prune rules, Sort order and platform-rec cap, Step 4 — Score and report, Table of contents (+1 more)
 
-### Community 314 - "replay"
-Cohesion: 0.46
-Nodes (3): replay(), _frame(), TestReplay
+### Community 312 - "withRouteShapeWarnings"
+Cohesion: 0.29
+Nodes (9): extractErrors(), extractFromStatusRows(), gate(), metadata, extractErrorRatesByRoute(), extractFunctionRoutes(), gate(), metadata (+1 more)
+
+### Community 314 - "hard-gates.mjs"
+Cohesion: 0.33
+Nodes (9): applyHardGates(), FLAGS_ENDPOINT, flagsEndpointReason(), isFlagsEndpointCandidate(), isWorkflowRuntimeEndpointCandidate(), normalizeRoute(), VERCEL_FLAGS_PACKAGES, WORKFLOW_ENDPOINT_PREFIXES (+1 more)
 
 ### Community 318 - "count-correct.mjs"
 Cohesion: 0.27
 Nodes (8): apply(), COUNT_CLAIM_TYPES, metadata, rewriteCount(), apply(), metadata, STRIP_DIRECTIVES, escapeRegex()
 
-### Community 319 - "verifyNextCacheComponentsRouteChainFile"
-Cohesion: 0.22
-Nodes (10): formatPct(), functionStatusForRoute(), isCatchAllPlaceholder(), isDynamicPlaceholder(), layoutAppliesToCandidateRoute(), normalizeRouteForLayoutMatch(), numberValue(), routeFromCandidateRef() (+2 more)
+### Community 319 - "uncached-route.mjs"
+Cohesion: 0.24
+Nodes (8): Candidate, CandidateScope, GateMetadata, Signals, extractCacheHitRates(), extractMethodShares(), gate(), metadata
 
-### Community 320 - "implied_market_weight"
-Cohesion: 0.29
-Nodes (3): implied_market_weight(), rating_edge_delta(), TestMarketWeightRecovery
-
-### Community 321 - "DataFrame"
-Cohesion: 0.12
-Nodes (4): Commands, ESPNCollector, fetch_calendar(), cmd_roster()
-
-### Community 323 - "dynamic_early_season_market_weight"
-Cohesion: 0.18
-Nodes (5): dynamic_early_season_market_weight(), ratings_for(), variant_fn(), fn(), TestRatingsFor
+### Community 323 - "framework-support.mjs"
+Cohesion: 0.43
+Nodes (6): classifyFrameworkSupport(), CORE_SUPPORTED_FRAMEWORKS, frameworkLabel(), LABELS, LIMITED_FRAMEWORKS, normalizeFramework()
 
 ### Community 325 - "cost-coverage.mjs"
 Cohesion: 0.47
@@ -1145,17 +1141,17 @@ Nodes (6): countMatches(), findRepeated(), metadata, record(), scan(), truncate(
 Cohesion: 0.48
 Nodes (6): classifySubtype(), collectRanges(), findMatchingParen(), isInsideAnyRange(), metadata, scan()
 
-### Community 334 - "queries.mjs"
-Cohesion: 0.53
-Nodes (5): defaultNormalize(), normalizeColdStart(), normalizerFor(), QUERIES, normalizeSummary()
+### Community 334 - "cwv-poor.mjs"
+Cohesion: 0.48
+Nodes (6): byRoute(), gate(), metadata, ratioOverThreshold(), round2(), sumRows()
 
 ### Community 335 - "unoptimized-image.mjs"
 Cohesion: 0.53
 Nodes (5): isJsxLike(), isNextConfig(), metadata, scan(), snippet()
 
-### Community 337 - "build-minutes-monorepo-fanout.md"
-Cohesion: 0.40
-Nodes (4): Do Not Recommend When, Evidence To Check, Investigation Brief, Verification
+### Community 336 - ".load_all_games"
+Cohesion: 0.29
+Nodes (3): get_analyzer(), get_espn_collector(), get_odds_collector()
 
 ### Community 339 - "observability-events-attribution.mjs"
 Cohesion: 0.67
@@ -1167,7 +1163,7 @@ Nodes (3): gate(), metadata, sumBilled()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `fetch()` connect `fetch` to `nextjs-version-cache-semantics.md`, `run_alerts.py`?**
+- **Why does `fetch()` connect `fetch` to `nextjs-version-cache-semantics.md`, `pandas`?**
   _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `FeatureEngineer` (e.g. with `get_analyzer()` and `PlayerRatingEngine`) actually correct?**
   _`FeatureEngineer` has 6 INFERRED edges - model-reasoned connections that need verification._

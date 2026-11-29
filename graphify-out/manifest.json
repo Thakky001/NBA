@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "app.py": {
-    "mtime": 1795583067.4700994,
-    "seen": 1795583111.4512784,
-    "ast_hash": "fa6f5b257b0f3f7a1578950c520aaf6d",
+    "mtime": 1795959930.32879,
+    "seen": 1795960803.1369035,
+    "ast_hash": "1d445ce3296616deb57c3d9813ff8e99",
     "semantic_hash": ""
   },
   "collectors/__init__.py": {
@@ -2088,15 +2088,15 @@
     "semantic_hash": ""
   },
   "run_alerts.py": {
-    "mtime": 1795583041.783653,
-    "seen": 1795583111.4513235,
-    "ast_hash": "38c58e7047dff90d36e797ae14bd1053",
+    "mtime": 1795959552.7579508,
+    "seen": 1795960803.1369877,
+    "ast_hash": "e51fbb8c9aa2aad65bf1177b0ec4fe6b",
     "semantic_hash": ""
   },
   "tests/test_telegram_alerts.py": {
-    "mtime": 1793969058.614816,
-    "seen": 1793969343.9244576,
-    "ast_hash": "49d2820e4abdde95ac62f6f124132885",
+    "mtime": 1795959779.9682746,
+    "seen": 1795960803.1370955,
+    "ast_hash": "aa460e07943eee778474d27e4fc3feb9",
     "semantic_hash": ""
   },
   ".github/workflows/daily_nba_refresh.yml": {
@@ -2106,9 +2106,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/nba_alerts.yml": {
-    "mtime": 1795583056.9159722,
-    "seen": 1795583111.4518,
-    "ast_hash": "43c1f687cfdbc199bb0d8a5a26ef5f82",
+    "mtime": 1795583393.3715672,
+    "seen": 1795960803.1378725,
+    "ast_hash": "60cd6dd570adec381d1520bcba08c0b0",
     "semantic_hash": ""
   },
   ".devcontainer/devcontainer.json": {
@@ -2118,15 +2118,15 @@
     "semantic_hash": ""
   },
   "data/raw/alerted_games.json": {
-    "mtime": 1795580213.5933826,
-    "seen": 1795582724.6978745,
-    "ast_hash": "f4c4314c7c0499d3197770bbae91fe3e",
+    "mtime": 1795958969.155121,
+    "seen": 1795960803.136936,
+    "ast_hash": "7ccbafd36c8fd5cf7b3c54637c9d66c1",
     "semantic_hash": ""
   },
   "analysis/prediction_tracker.py": {
-    "mtime": 1795582346.4051843,
-    "seen": 1795582724.6978583,
-    "ast_hash": "2c03d6470210bf26077e182841db1888",
+    "mtime": 1795960383.5070827,
+    "seen": 1795960803.1368814,
+    "ast_hash": "a4872530d36370eba43825d846e31431",
     "semantic_hash": ""
   },
   "tests/test_prediction_tracker.py": {
@@ -2178,9 +2178,9 @@
     "semantic_hash": ""
   },
   "data/raw/rotowire_lineups.json": {
-    "mtime": 1795580213.5993924,
-    "seen": 1795582724.697876,
-    "ast_hash": "8ac81f402f8a353a577bd99cf6e7a769",
+    "mtime": 1795960190.6175258,
+    "seen": 1795960803.1369412,
+    "ast_hash": "b5337b365a63015e51a1298c1e8c53d7",
     "semantic_hash": ""
   },
   "tests/test_rotowire_collector.py": {
@@ -2502,15 +2502,21 @@
     "semantic_hash": ""
   },
   "analysis/publication.py": {
-    "mtime": 1795582243.9488263,
-    "seen": 1795582724.6978612,
-    "ast_hash": "910c490dbb68cb9b8b38956cfeb24bc8",
+    "mtime": 1795960372.5780723,
+    "seen": 1795960803.1368878,
+    "ast_hash": "4edcccf46c373174a1052dc7b56ac9c6",
     "semantic_hash": ""
   },
   "tests/test_publication.py": {
-    "mtime": 1795582683.1158676,
-    "seen": 1795582724.697915,
-    "ast_hash": "87987652c84f7dab465e75ad388cd866",
+    "mtime": 1795960433.841036,
+    "seen": 1795960803.1370673,
+    "ast_hash": "9e00464b426d720850ed94270eb48925",
+    "semantic_hash": ""
+  },
+  "scripts/backfill_published_ledger.py": {
+    "mtime": 1795960389.5830429,
+    "seen": 1795960803.136995,
+    "ast_hash": "3a47ea6d1873333982a27e1707faa1ea",
     "semantic_hash": ""
   }
 }

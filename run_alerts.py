@@ -43,6 +43,7 @@ from processing.data_merger import DataMerger
 from processing.feature_engineering import FeatureEngineer
 from processing.snapshot_archive import archive_daily_snapshot
 from analysis.trend_analyzer import TrendAnalyzer
+from analysis.publication import resolve_analysis
 from analysis.prediction_tracker import (
     grade_finished_games,
     record_slate_predictions,
@@ -212,25 +213,20 @@ def format_game_card(analysis: Dict[str, Any], game_info: Dict[str, Any], odds_d
     sp_rec = sp_res.get('recommendation', 'NEUTRAL')
     ou_rec = ou_res.get('recommendation', 'NEUTRAL')
 
-    # Market Clash / PASS Strict Filter: Suppress picks where market line flow conflicts with model
-    CLASH_VERDICTS = {'CAPITAL_PRESERVATION', 'PASS', 'MOVE_CONFLICT'}
-    sp_lm = sp_res.get('line_movement') or {}
-    ou_lm = ou_res.get('line_movement') or {}
-    sp_v = sp_lm.get('verdict')
-    ou_v = ou_lm.get('verdict')
-
-    global_clash = analysis.get('is_market_clash', False) or (analysis.get('line_movement', {}).get('verdict') in CLASH_VERDICTS)
-    sp_clash = global_clash or sp_res.get('is_market_clash', False) or (sp_v in CLASH_VERDICTS)
-    ou_clash = global_clash or ou_res.get('is_market_clash', False) or (ou_v in CLASH_VERDICTS)
+    # Policy B: publish every STRONG/LEAN pick; a market clash is a warning
+    # label, not a blocker. NEUTRAL markets have no side and are not picks.
+    publication = resolve_analysis(analysis)
+    sp_gate = publication['spread']
+    ou_gate = publication['over_under']
 
     picks = []
-    if ('STRONG' in sp_rec or 'LEAN' in sp_rec) and not sp_clash:
-        picks.append((sp_res, 'Spread'))
-    if ('STRONG' in ou_rec or 'LEAN' in ou_rec) and not ou_clash:
-        picks.append((ou_res, 'Total'))
+    if sp_gate['is_published']:
+        picks.append((sp_res, 'Spread', sp_gate))
+    if ou_gate['is_published']:
+        picks.append((ou_res, 'Total', ou_gate))
 
     if picks:
-        for res, p_type in picks:
+        for res, p_type, gate in picks:
             rec = res.get('recommendation', '')
             edge = res.get('cover_edge') if p_type == 'Spread' else res.get('total_edge', 0.0)
             win_p = res.get('win_prob', 0.5)
@@ -260,6 +256,8 @@ def format_game_card(analysis: Dict[str, Any], game_info: Dict[str, Any], odds_d
             ]
             if is_confirmed:
                 stat_items.append("🌊 ตลาดหนุน")
+            if gate.get('clash'):
+                stat_items.append("⚠️ ตลาดสวนทาง (paper tracking)")
             if ai_adj is not None and ai_adj != 0.0:
                 stat_items.append(f"🤖 AI: <code>{ai_adj:+.1f}</code>")
             if ev is not None and ev > 0:
@@ -269,10 +267,8 @@ def format_game_card(analysis: Dict[str, Any], game_info: Dict[str, Any], odds_d
                 stat_items.append(ev_str)
 
             card_lines.append(f"📈 {' | '.join(stat_items)}")
-    elif global_clash or sp_v == 'MOVE_CONFLICT' or ou_v == 'MOVE_CONFLICT' or (sp_res.get('is_market_clash') and ('STRONG' in sp_rec or 'LEAN' in sp_rec)) or (ou_res.get('is_market_clash') and ('STRONG' in ou_rec or 'LEAN' in ou_rec)):
-        card_lines.append("⚖️ <b>คำแนะนำ:</b> ข้าม (PASS - สัญญาณขัดแย้งกับกระแสเงินตลาด)")
-    elif sp_clash or ou_clash:
-        card_lines.append("⚖️ <b>คำแนะนำ:</b> ข้าม (PASS - แนะนำรักษาเงินทุน สถิติสูสีไม่มี Edge คุ้มเสี่ยง)")
+    elif publication['global_clash'] or sp_gate.get('clash') or ou_gate.get('clash'):
+        card_lines.append("⚖️ <b>คำแนะนำ:</b> ไม่มีไม้ (NEUTRAL) — ตลาดสวนทางแต่โมเดลไม่มีฝั่ง")
     else:
         card_lines.append("⚖️ <b>คำแนะนำ:</b> เรตราคาเปิดมาสมดุล (NEUTRAL)")
 

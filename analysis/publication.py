@@ -6,16 +6,21 @@ Separates two questions that used to be conflated in the ledger:
 2. What did we actually send to users?  (published fields - used for display,
    grading and public statistics)
 
-Every surface (Telegram card, web card, ledger writer) must call the helpers in
-this module so that a pick is never shown as a bet in one place while being
-silently skipped in another.
+Policy (B): every STRONG/LEAN recommendation is published, even when the
+line-movement verdict conflicts with the model. A clash is recorded as a
+warning flag so statistics can be sliced afterwards (all / non-clash / clash).
+NEUTRAL recommendations are not picks and are never published.
+
+``block_on_clash=True`` reproduces the legacy gate that was in force before
+this policy change. It is used only to reconstruct what historical rows were
+actually sent, never for new alerts.
 """
 
 from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-#: Line-movement verdicts that make a model pick un-publishable.
+#: Line-movement verdicts that used to block a pick (legacy) and now only warn.
 CLASH_VERDICTS = frozenset({'CAPITAL_PRESERVATION', 'PASS', 'MOVE_CONFLICT'})
 
 _PICK_WORDS = ('STRONG', 'LEAN')
@@ -57,18 +62,20 @@ def analysis_global_clash(analysis: Optional[Dict[str, Any]]) -> bool:
 def resolve_market(
     market_res: Optional[Dict[str, Any]],
     global_clash: bool = False,
-    verdict: Optional[str] = None
+    verdict: Optional[str] = None,
+    block_on_clash: bool = False
 ) -> Dict[str, Any]:
     """Decide whether one market pick was published.
 
     Returns a dict with:
         is_published: bool
-        published_recommendation: the recommendation users saw ('PASS' when
-            suppressed by a market clash, 'NEUTRAL' when the model had no pick)
+        published_recommendation: recommendation users saw ('PASS' only when a
+            legacy gate blocked the pick, 'NEUTRAL' when the model had no pick)
         publish_reason: None when published, otherwise a stable reason code
+        clash: bool - the market conflicts with line movement (warning label)
         verdict: the line-movement verdict used for the decision
         model_recommendation: the raw model recommendation
-        is_market_clash: bool
+        is_market_clash: alias of ``clash``
     """
     market_res = market_res or {}
     rec = _text(market_res.get('recommendation')) or 'NEUTRAL'
@@ -85,16 +92,18 @@ def resolve_market(
             'is_published': False,
             'published_recommendation': 'NEUTRAL',
             'publish_reason': 'NEUTRAL',
+            'clash': clash,
             'verdict': v or None,
             'model_recommendation': rec,
             'is_market_clash': clash,
         }
 
-    if clash:
+    if clash and block_on_clash:
         return {
             'is_published': False,
             'published_recommendation': 'PASS',
             'publish_reason': f'MARKET_CLASH_{verdict_upper or "CONFLICT"}',
+            'clash': True,
             'verdict': v or None,
             'model_recommendation': rec,
             'is_market_clash': True,
@@ -104,27 +113,32 @@ def resolve_market(
         'is_published': True,
         'published_recommendation': rec,
         'publish_reason': None,
+        'clash': clash,
         'verdict': v or None,
         'model_recommendation': rec,
-        'is_market_clash': False,
+        'is_market_clash': clash,
     }
 
 
-def resolve_analysis(analysis: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+def resolve_analysis(
+    analysis: Optional[Dict[str, Any]],
+    block_on_clash: bool = False
+) -> Dict[str, Any]:
     """Resolve publication for both markets of an analysis object."""
     analysis = analysis or {}
     global_clash = analysis_global_clash(analysis)
     return {
         'global_clash': global_clash,
-        'spread': resolve_market(analysis.get('spread') or {}, global_clash),
-        'over_under': resolve_market(analysis.get('over_under') or {}, global_clash),
+        'spread': resolve_market(analysis.get('spread') or {}, global_clash, block_on_clash=block_on_clash),
+        'over_under': resolve_market(analysis.get('over_under') or {}, global_clash, block_on_clash=block_on_clash),
     }
 
 
-def resolve_row(row: Any, prefix: str) -> Dict[str, Any]:
+def resolve_row(row: Any, prefix: str, block_on_clash: bool = False) -> Dict[str, Any]:
     """Derive publication fields from an existing ledger row.
 
-    Used to backfill/display rows written before published columns existed.
+    Derivation follows Policy B by default. Pass ``block_on_clash=True`` only
+    to reconstruct the old gate (used by regression tests).
     """
     rec = _text(row.get(f'{prefix}_recommendation')) or 'NEUTRAL'
     verdict = _text(row.get(f'{prefix}_verdict'))
@@ -132,4 +146,5 @@ def resolve_row(row: Any, prefix: str) -> Dict[str, Any]:
         {'recommendation': rec},
         global_clash=verdict.upper() in CLASH_VERDICTS,
         verdict=verdict or None,
+        block_on_clash=block_on_clash,
     )
