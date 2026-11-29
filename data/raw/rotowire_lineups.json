@@ -24,7 +24,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Giannis Antetokounmpo",
+        "name": "Bobby Portis",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -34,8 +34,14 @@
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-11-29 20:16:09"
+    "injuries": [
+      {
+        "name": "Giannis Antetokounmpo",
+        "position": "F",
+        "status": "Very Likely To Play"
+      }
+    ],
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -62,7 +68,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Giannis Antetokounmpo",
+        "name": "Bobby Portis",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -72,8 +78,14 @@
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-11-29 20:16:09"
+    "injuries": [
+      {
+        "name": "Giannis Antetokounmpo",
+        "position": "F",
+        "status": "Very Likely To Play"
+      }
+    ],
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -122,7 +134,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -171,7 +183,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Boston Celtics": {
     "team": "Boston Celtics",
@@ -179,8 +191,8 @@
     "opponent": "San Antonio Spurs",
     "opponent_abbr": "SAS",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -215,7 +227,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -223,8 +235,8 @@
     "opponent": "San Antonio Spurs",
     "opponent_abbr": "SAS",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -259,7 +271,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "San Antonio Spurs": {
     "team": "San Antonio Spurs",
@@ -267,8 +279,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "De'Aaron Fox",
@@ -308,7 +320,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -316,8 +328,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "De'Aaron Fox",
@@ -357,7 +369,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Los Angeles Lakers": {
     "team": "Los Angeles Lakers",
@@ -365,8 +377,8 @@
     "opponent": "Memphis Grizzlies",
     "opponent_abbr": "MEM",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Luka Doncic",
@@ -395,7 +407,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "LAL": {
     "team": "Los Angeles Lakers",
@@ -403,8 +415,8 @@
     "opponent": "Memphis Grizzlies",
     "opponent_abbr": "MEM",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Luka Doncic",
@@ -433,7 +445,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Memphis Grizzlies": {
     "team": "Memphis Grizzlies",
@@ -441,8 +453,8 @@
     "opponent": "Los Angeles Lakers",
     "opponent_abbr": "LAL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Ty Jerome",
@@ -465,7 +477,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Isaiah Stewart",
+        "name": "Lawson Lovering",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -497,7 +509,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "MEM": {
     "team": "Memphis Grizzlies",
@@ -505,8 +517,8 @@
     "opponent": "Los Angeles Lakers",
     "opponent_abbr": "LAL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Ty Jerome",
@@ -529,7 +541,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Isaiah Stewart",
+        "name": "Lawson Lovering",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -561,7 +573,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Phoenix Suns": {
     "team": "Phoenix Suns",
@@ -605,7 +617,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -649,7 +661,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -708,7 +720,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -767,7 +779,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -836,7 +848,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -905,7 +917,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -969,7 +981,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -1033,7 +1045,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -1097,7 +1109,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -1161,7 +1173,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -1225,7 +1237,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -1289,7 +1301,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "New Orleans Pelicans": {
     "team": "New Orleans Pelicans",
@@ -1338,7 +1350,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -1387,7 +1399,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Portland Trail Blazers": {
     "team": "Portland Trail Blazers",
@@ -1456,7 +1468,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -1525,7 +1537,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -1563,7 +1575,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -1601,7 +1613,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -1665,7 +1677,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -1729,7 +1741,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -1783,7 +1795,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -1837,7 +1849,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -1901,7 +1913,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -1965,7 +1977,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -2029,7 +2041,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -2093,7 +2105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "Sacramento Kings": {
     "team": "Sacramento Kings",
@@ -2147,7 +2159,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   },
   "SAC": {
     "team": "Sacramento Kings",
@@ -2201,6 +2213,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-11-29 20:16:09"
+    "scraped_at": "2026-11-29 20:46:09"
   }
 }
