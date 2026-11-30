@@ -69,7 +69,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 3032979,Dennis Schroder,17,Guard,"6' 1""",175 lbs,33,14.0,,30,Charlotte Hornets
 5281370,Hannes Steinbach,22,Forward,"6' 10""",248 lbs,20,0.0,Washington,30,Charlotte Hornets
 4395651,Coby White,3,Guard,"6' 4""",195 lbs,26,8.0,North Carolina,30,Charlotte Hornets
-4066218,Grant Williams,2,Forward,"6' 7""",236 lbs,27,8.0,Tennessee,30,Charlotte Hornets
+4066218,Grant Williams,2,Forward,"6' 7""",236 lbs,28,8.0,Tennessee,30,Charlotte Hornets
 5105555,Tobe Awaka,19,Forward,"6' 8""",255 lbs,22,0.0,Arizona,4,Chicago Bulls
 4711294,Matas Buzelis,14,Forward,"6' 8""",209 lbs,22,3.0,,4,Chicago Bulls
 4278067,Nic Claxton,9,Center,"6' 11""",215 lbs,27,8.0,Georgia,4,Chicago Bulls
@@ -281,7 +281,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4601025,Pelle Larsson,9,Guard,"6' 5""",215 lbs,25,3.0,Arizona,14,Miami Heat
 4278053,Davion Mitchell,2,Guard,"6' 0""",210 lbs,28,6.0,Baylor,14,Miami Heat
 3064482,Bobby Portis,95,Forward,"6' 9""",250 lbs,31,12.0,Arkansas,14,Miami Heat
-4278076,Nick Richards,8,Center,"6' 11""",245 lbs,28,7.0,Kentucky,14,Miami Heat
+4278076,Nick Richards,8,Center,"6' 11""",245 lbs,29,7.0,Kentucky,14,Miami Heat
 4066993,Dru Smith,12,Guard,"6' 2""",200 lbs,28,5.0,Missouri,14,Miami Heat
 6475,Klay Thompson,11,Guard,"6' 5""",220 lbs,36,16.0,Washington State,14,Miami Heat
 3059319,Andrew Wiggins,22,Forward,"6' 7""",210 lbs,31,13.0,Kansas,14,Miami Heat
