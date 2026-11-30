@@ -357,13 +357,20 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910048,2026-11-29T01:00Z,STATUS_FINAL,4,0.0,Final,2,Chicago Bulls,4,108,Indiana Pacers,11,107,,,,,United Center
 401910049,2026-11-29T01:00Z,STATUS_FINAL,4,0.0,Final,2,Milwaukee Bucks,15,119,Oklahoma City Thunder,25,111,,,,,Fiserv Forum
 401910050,2026-11-29T01:30Z,STATUS_FINAL,4,0.0,Final,2,Houston Rockets,10,131,Philadelphia 76ers,20,93,,,,,Toyota Center (Houston)
-401910054,2026-11-29T20:30Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 3:30 PM EST",2,Cleveland Cavaliers,5,0,Miami Heat,14,0,MIA -1.5,240.5,,,Rocket Arena
-401910051,2026-11-29T21:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 4:00 PM EST",2,Memphis Grizzlies,29,0,Los Angeles Lakers,13,0,LAL -4.5,230.5,,,FedExForum
-401910052,2026-11-29T21:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 4:00 PM EST",2,San Antonio Spurs,24,0,Boston Celtics,2,0,SA -4.5,214.5,,,Frost Bank Center
-401910053,2026-11-29T22:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 5:00 PM EST",2,Utah Jazz,26,0,Phoenix Suns,21,0,PHX -4.5,221.5,,,Delta Center
-401910055,2026-11-29T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 6:00 PM EST",2,Detroit Pistons,8,0,Orlando Magic,19,0,DET -4.5,205.5,,,Little Caesars Arena
-401910056,2026-11-29T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 6:00 PM EST",2,New York Knicks,18,0,Atlanta Hawks,1,0,NY -5.5,217.5,,,Madison Square Garden
-401910057,2026-11-29T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 6:00 PM EST",2,Toronto Raptors,28,0,Denver Nuggets,7,0,DEN -2.5,223.5,,,Scotiabank Arena
-401910058,2026-11-29T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 6:00 PM EST",2,Portland Trail Blazers,22,0,New Orleans Pelicans,3,0,POR -9.5,229.5,,,Moda Center
-401910059,2026-11-30T01:30Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 8:30 PM EST",2,Golden State Warriors,9,0,LA Clippers,12,0,GS -3.5,214.5,,,Chase Center
-401910060,2026-11-30T02:00Z,STATUS_SCHEDULED,0,0.0,"Sun, November 29th at 9:00 PM EST",2,Sacramento Kings,23,0,Minnesota Timberwolves,16,0,MIN -8.5,220.5,,,Golden 1 Center
+401910054,2026-11-29T20:30Z,STATUS_FINAL,4,0.0,Final,2,Cleveland Cavaliers,5,119,Miami Heat,14,124,,,,,Rocket Arena
+401910051,2026-11-29T21:00Z,STATUS_FINAL,4,0.0,Final,2,Memphis Grizzlies,29,95,Los Angeles Lakers,13,103,,,,,FedExForum
+401910052,2026-11-29T21:00Z,STATUS_FINAL,4,0.0,Final,2,San Antonio Spurs,24,126,Boston Celtics,2,105,,,,,Frost Bank Center
+401910053,2026-11-29T22:00Z,STATUS_FINAL,4,0.0,Final,2,Utah Jazz,26,112,Phoenix Suns,21,105,,,,,Delta Center
+401910055,2026-11-29T23:00Z,STATUS_FINAL,4,0.0,Final,2,Detroit Pistons,8,101,Orlando Magic,19,108,,,,,Little Caesars Arena
+401910056,2026-11-29T23:00Z,STATUS_FINAL,4,0.0,Final,2,New York Knicks,18,108,Atlanta Hawks,1,132,,,,,Madison Square Garden
+401910057,2026-11-29T23:00Z,STATUS_FINAL,4,0.0,Final,2,Toronto Raptors,28,118,Denver Nuggets,7,105,,,,,Scotiabank Arena
+401910058,2026-11-29T23:00Z,STATUS_FINAL,4,0.0,Final,2,Portland Trail Blazers,22,112,New Orleans Pelicans,3,109,,,,,Moda Center
+401910059,2026-11-30T01:30Z,STATUS_FINAL,4,0.0,Final,2,Golden State Warriors,9,105,LA Clippers,12,103,,,,,Chase Center
+401910060,2026-11-30T02:00Z,STATUS_IN_PROGRESS,3,1:31,1:31 - 3rd Quarter,2,Sacramento Kings,23,66,Minnesota Timberwolves,16,80,,,,,Golden 1 Center
+401910061,2026-12-01T00:00Z,STATUS_SCHEDULED,0,0.0,"Mon, November 30th at 7:00 PM EST",2,Charlotte Hornets,30,0,Washington Wizards,27,0,CHA -2.5,214.5,,,Spectrum Center
+401910062,2026-12-01T00:00Z,STATUS_SCHEDULED,0,0.0,"Mon, November 30th at 7:00 PM EST",2,Detroit Pistons,8,0,Denver Nuggets,7,0,,,,,Little Caesars Arena
+401910063,2026-12-01T00:30Z,STATUS_SCHEDULED,0,0.0,"Mon, November 30th at 7:30 PM EST",2,Brooklyn Nets,17,0,Oklahoma City Thunder,25,0,OKC -8.5,225.5,,,Barclays Center
+401910064,2026-12-01T00:30Z,STATUS_SCHEDULED,0,0.0,"Mon, November 30th at 7:30 PM EST",2,Houston Rockets,10,0,Los Angeles Lakers,13,0,HOU -7.5,223.5,,,Toyota Center (Houston)
+401910065,2026-12-01T01:00Z,STATUS_SCHEDULED,0,0.0,"Mon, November 30th at 8:00 PM EST",2,Dallas Mavericks,6,0,Boston Celtics,2,0,,,,,American Airlines Center
+401910066,2026-12-01T01:00Z,STATUS_SCHEDULED,0,0.0,"Mon, November 30th at 8:00 PM EST",2,Milwaukee Bucks,15,0,San Antonio Spurs,24,0,,,,,Fiserv Forum
+401910067,2026-12-01T03:00Z,STATUS_SCHEDULED,0,0.0,"Mon, November 30th at 10:00 PM EST",2,Sacramento Kings,23,0,New Orleans Pelicans,3,0,,,,,Golden 1 Center
