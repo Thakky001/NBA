@@ -497,7 +497,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4684682,Jonas Aidoo,13,Center,"6' 11""",240 lbs,23,0.0,Arkansas,26,Utah Jazz
 4873138,Ace Bailey,19,Guard,"6' 9""",200 lbs,20,2.0,Rutgers,26,Utah Jazz
 4277919,Mo Bamba,44,Center,"7' 0""",231 lbs,28,9.0,Texas,26,Utah Jazz
-4065673,Tony Bradley,13,Center,"6' 10""",248 lbs,28,9.0,North Carolina,26,Utah Jazz
 4683736,Kobe Bufkin,0,Guard,"6' 4""",195 lbs,23,4.0,Michigan,26,Utah Jazz
 4683766,Isaiah Collier,8,Guard,"6' 4""",210 lbs,22,3.0,USC,26,Utah Jazz
 4684793,Kyle Filipowski,2,Forward,"6' 11""",250 lbs,23,3.0,Duke,26,Utah Jazz
@@ -512,6 +511,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4065663,Josh Okogie,21,Guard,"6' 4""",213 lbs,28,9.0,Georgia Tech,26,Utah Jazz
 5041955,Darryn Peterson,22,Guard,"6' 5""",199 lbs,19,0.0,Kansas,26,Utah Jazz
 5105839,Brice Sensabaugh,28,Forward,"6' 6""",235 lbs,23,4.0,Ohio State,26,Utah Jazz
+4432174,Cam Thomas,24,Guard,"6' 3""",210 lbs,25,6.0,LSU,26,Utah Jazz
 4278129,Deandre Ayton,8,Center,"7' 0""",252 lbs,28,9.0,Arizona,27,Washington Wizards
 4432187,Reece Beekman,26,Guard,"6' 3""",190 lbs,25,2.0,Virginia,27,Washington Wizards
 4845374,Bub Carrington,7,Guard,"6' 4""",190 lbs,21,3.0,Pittsburgh,27,Washington Wizards
