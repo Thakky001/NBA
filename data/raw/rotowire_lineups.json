@@ -46,7 +46,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -95,7 +95,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -149,7 +149,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -203,7 +203,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Memphis Grizzlies": {
     "team": "Memphis Grizzlies",
@@ -267,7 +267,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "MEM": {
     "team": "Memphis Grizzlies",
@@ -331,7 +331,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -385,7 +385,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -439,7 +439,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -447,8 +447,8 @@
     "opponent": "Miami Heat",
     "opponent_abbr": "MIA",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Kingston Flemings",
@@ -503,7 +503,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -511,8 +511,8 @@
     "opponent": "Miami Heat",
     "opponent_abbr": "MIA",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Kingston Flemings",
@@ -567,7 +567,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Miami Heat": {
     "team": "Miami Heat",
@@ -575,8 +575,8 @@
     "opponent": "Atlanta Hawks",
     "opponent_abbr": "ATL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Davion Mitchell",
@@ -605,7 +605,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -613,8 +613,8 @@
     "opponent": "Atlanta Hawks",
     "opponent_abbr": "ATL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Davion Mitchell",
@@ -643,7 +643,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -697,7 +697,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -751,7 +751,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -805,7 +805,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -859,7 +859,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -913,7 +913,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -967,7 +967,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -1016,7 +1016,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -1065,7 +1065,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -1119,7 +1119,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -1173,7 +1173,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Phoenix Suns": {
     "team": "Phoenix Suns",
@@ -1217,7 +1217,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -1261,7 +1261,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -1315,7 +1315,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -1369,7 +1369,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -1443,7 +1443,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -1517,7 +1517,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -1576,7 +1576,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -1635,7 +1635,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "Portland Trail Blazers": {
     "team": "Portland Trail Blazers",
@@ -1709,7 +1709,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -1783,6 +1783,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-01 23:46:06"
+    "scraped_at": "2026-12-02 00:16:10"
   }
 }
