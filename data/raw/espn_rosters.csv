@@ -103,7 +103,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5023693,Tyrese Proctor,24,Guard,"6' 4""",185 lbs,22,2.0,Duke,5,Cleveland Cavaliers
 5041951,Meleek Thomas,15,Guard,"6' 3""",190 lbs,20,0.0,Arkansas,5,Cleveland Cavaliers
 5106268,Nae'Qwan Tomlin,35,Forward,"6' 8""",210 lbs,25,3.0,Memphis,5,Cleveland Cavaliers
-4683747,Jaylon Tyson,20,Guard,"6' 6""",215 lbs,23,3.0,California,5,Cleveland Cavaliers
+4683747,Jaylon Tyson,20,Guard,"6' 6""",215 lbs,24,3.0,California,5,Cleveland Cavaliers
 5106261,Ernest Udeh Jr.,88,Center,"6' 9""",266 lbs,22,0.0,Miami,5,Cleveland Cavaliers
 4576087,Peyton Watson,8,Guard,"6' 8""",200 lbs,24,5.0,UCLA,5,Cleveland Cavaliers
 4593125,Santi Aldama,34,Forward,"7' 0""",215 lbs,25,6.0,Loyola Maryland,6,Dallas Mavericks
@@ -171,7 +171,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4066436,De'Anthony Melton,8,Guard,"6' 2""",200 lbs,28,9.0,USC,9,Golden State Warriors
 4432171,Moses Moody,4,Guard,"6' 5""",211 lbs,24,6.0,Arkansas,9,Golden State Warriors
 2990969,Georges Niang,32,Forward,"6' 6""",230 lbs,33,11.0,Iowa State,9,Golden State Warriors
-3134903,Gary Payton II,0,Guard,"6' 2""",195 lbs,33,11.0,Oregon State,9,Golden State Warriors
+3134903,Gary Payton II,0,Guard,"6' 2""",195 lbs,34,11.0,Oregon State,9,Golden State Warriors
 4709138,Brandin Podziemski,2,Guard,"6' 4""",205 lbs,23,4.0,Santa Clara,9,Golden State Warriors
 3102531,Kristaps Porzingis,7,Center,"7' 2""",240 lbs,31,12.0,,9,Golden State Warriors
 4897262,Will Richard,3,Guard,"6' 3""",206 lbs,23,2.0,Florida,9,Golden State Warriors
@@ -323,7 +323,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4397136,Saddiq Bey,41,Forward,"6' 8""",215 lbs,27,6.0,Villanova,3,New Orleans Pelicans
 4712862,Malik Dia,8,Forward,"6' 9""",250 lbs,22,0.0,Ole Miss,3,New Orleans Pelicans
 5144091,Jeremiah Fears,0,Guard,"6' 3""",190 lbs,20,2.0,Oklahoma,3,New Orleans Pelicans
-5170947,AJ Johnson,14,Guard,"6' 5""",160 lbs,21,3.0,,3,New Orleans Pelicans
+5170947,AJ Johnson,14,Guard,"6' 5""",160 lbs,22,3.0,,3,New Orleans Pelicans
 4277813,Herbert Jones,2,Forward,"6' 7""",206 lbs,28,6.0,Alabama,3,New Orleans Pelicans
 3442,DeAndre Jordan,6,Center,"6' 11""",265 lbs,38,19.0,Texas A&M,3,New Orleans Pelicans
 4683634,Bennedict Mathurin,24,Guard,"6' 5""",210 lbs,24,5.0,Arizona,3,New Orleans Pelicans
@@ -372,7 +372,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4683692,Cason Wallace,22,Guard,"6' 3""",195 lbs,23,4.0,Kentucky,25,Oklahoma City Thunder
 4593803,Jalen Williams,8,Guard,"6' 5""",211 lbs,25,5.0,Santa Clara,25,Oklahoma City Thunder
 4432823,Jaylin Williams,6,Forward,"6' 9""",240 lbs,24,5.0,Arkansas,25,Oklahoma City Thunder
-3133626,Kenrich Williams,34,Guard,"6' 7""",210 lbs,31,9.0,TCU,25,Oklahoma City Thunder
+3133626,Kenrich Williams,34,Guard,"6' 7""",210 lbs,32,9.0,TCU,25,Oklahoma City Thunder
 4432573,Paolo Banchero,5,Forward,"6' 10""",250 lbs,24,5.0,Duke,19,Orlando Magic
 4066320,Desmond Bane,3,Guard,"6' 6""",215 lbs,28,7.0,TCU,19,Orlando Magic
 4348700,Goga Bitadze,35,Center,"6' 11""",250 lbs,27,8.0,,19,Orlando Magic
