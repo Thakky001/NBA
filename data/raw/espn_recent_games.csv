@@ -373,11 +373,22 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910065,2026-12-01T01:00Z,STATUS_FINAL,4,0.0,Final,2,Dallas Mavericks,6,101,Boston Celtics,2,125,,,,,American Airlines Center
 401910066,2026-12-01T01:00Z,STATUS_FINAL,4,0.0,Final,2,Milwaukee Bucks,15,132,San Antonio Spurs,24,125,,,,,Fiserv Forum
 401910067,2026-12-01T03:00Z,STATUS_FINAL,4,0.0,Final,2,Sacramento Kings,23,105,New Orleans Pelicans,3,113,,,,,Golden 1 Center
-401910068,2026-12-02T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 7:00 PM EST",2,Cleveland Cavaliers,5,0,Indiana Pacers,11,0,CLE -3.5,238.5,,,Rocket Arena
-401910069,2026-12-02T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 7:00 PM EST",2,Philadelphia 76ers,20,0,Memphis Grizzlies,29,0,PHI -5.5,226.5,,,Xfinity Mobile Arena
-401910070,2026-12-02T00:30Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 7:30 PM EST",2,Miami Heat,14,0,Atlanta Hawks,1,0,MIA -2.5,235.5,,,Kaseya Center
-401910071,2026-12-02T01:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 8:00 PM EST",2,Chicago Bulls,4,0,New York Knicks,18,0,NY -8.5,221.5,,,United Center
-401910072,2026-12-02T01:30Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 8:30 PM EST",2,Houston Rockets,10,0,Toronto Raptors,28,0,HOU -6.5,217.5,,,Toyota Center (Houston)
-401910073,2026-12-02T02:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 9:00 PM EST",2,Phoenix Suns,21,0,LA Clippers,12,0,PHX -6.5,221.5,,,Mortgage Matchup Center
-401910075,2026-12-02T03:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 10:00 PM EST",2,Golden State Warriors,9,0,Utah Jazz,26,0,GS -3.5,215.5,,,Chase Center
-401910074,2026-12-02T04:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 11:00 PM EST",2,Portland Trail Blazers,22,0,Minnesota Timberwolves,16,0,POR -2.5,219.5,,,Moda Center
+401910068,2026-12-02T00:00Z,STATUS_FINAL,4,0.0,Final,2,Cleveland Cavaliers,5,107,Indiana Pacers,11,124,,,,,Rocket Arena
+401910069,2026-12-02T00:00Z,STATUS_FINAL,4,0.0,Final,2,Philadelphia 76ers,20,103,Memphis Grizzlies,29,97,,,,,Xfinity Mobile Arena
+401910070,2026-12-02T00:30Z,STATUS_FINAL,4,0.0,Final,2,Miami Heat,14,105,Atlanta Hawks,1,100,,,,,Kaseya Center
+401910071,2026-12-02T01:00Z,STATUS_IN_PROGRESS,4,2:40,2:40 - 4th Quarter,2,Chicago Bulls,4,114,New York Knicks,18,113,,,,,United Center
+401910072,2026-12-02T01:30Z,STATUS_END_PERIOD,3,0.0,End of 3rd Quarter,2,Houston Rockets,10,90,Toronto Raptors,28,83,,,,,Toyota Center (Houston)
+401910073,2026-12-02T02:00Z,STATUS_HALFTIME,2,0.0,Halftime,2,Phoenix Suns,21,44,LA Clippers,12,55,,,,,Mortgage Matchup Center
+401910075,2026-12-02T03:00Z,STATUS_IN_PROGRESS,1,7:34,7:34 - 1st Quarter,2,Golden State Warriors,9,16,Utah Jazz,26,8,,,,,Chase Center
+401910074,2026-12-02T04:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 1st at 11:00 PM EST",2,Portland Trail Blazers,22,0,Minnesota Timberwolves,16,0,POR -4.5,219.5,,,Moda Center
+401910076,2026-12-03T00:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 7:00 PM EST",2,Detroit Pistons,8,0,Memphis Grizzlies,29,0,,,,,Little Caesars Arena
+401910077,2026-12-03T00:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 7:00 PM EST",2,Philadelphia 76ers,20,0,Denver Nuggets,7,0,,,,,Xfinity Mobile Arena
+401910078,2026-12-03T00:30Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 7:30 PM EST",2,Boston Celtics,2,0,Charlotte Hornets,30,0,BOS -13.5,205.5,,,TD Garden
+401910079,2026-12-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 8:00 PM EST",2,Dallas Mavericks,6,0,Orlando Magic,19,0,DAL -1.5,219.5,,,American Airlines Center
+401910080,2026-12-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 8:00 PM EST",2,Milwaukee Bucks,15,0,New York Knicks,18,0,,,,,Fiserv Forum
+401910081,2026-12-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 8:00 PM EST",2,New Orleans Pelicans,3,0,Los Angeles Lakers,13,0,,,,,Smoothie King Center
+401910082,2026-12-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 8:00 PM EST",2,Oklahoma City Thunder,25,0,Brooklyn Nets,17,0,OKC -11.5,222.5,,,Paycom Center
+401910085,2026-12-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 8:00 PM EST",2,Atlanta Hawks,1,0,Indiana Pacers,11,0,,,,,State Farm Arena
+401910088,2026-12-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 8:00 PM EST",2,San Antonio Spurs,24,0,Toronto Raptors,28,0,,,,,Frost Bank Center
+401910083,2026-12-03T02:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 9:00 PM EST",2,Phoenix Suns,21,0,Sacramento Kings,23,0,,,,,Mortgage Matchup Center
+401910084,2026-12-03T03:30Z,STATUS_SCHEDULED,0,0.0,"Wed, December 2nd at 10:30 PM EST",2,LA Clippers,12,0,Minnesota Timberwolves,16,0,,,,,Intuit Dome
