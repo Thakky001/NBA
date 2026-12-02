@@ -36,6 +36,11 @@
     ],
     "injuries": [
       {
+        "name": "Tyrese Haliburton",
+        "position": "G",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Johnny Furphy",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -46,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -85,6 +90,11 @@
     ],
     "injuries": [
       {
+        "name": "Tyrese Haliburton",
+        "position": "G",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Johnny Furphy",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -95,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -149,7 +159,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -203,7 +213,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Memphis Grizzlies": {
     "team": "Memphis Grizzlies",
@@ -267,7 +277,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "MEM": {
     "team": "Memphis Grizzlies",
@@ -331,7 +341,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -385,7 +395,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -439,7 +449,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -503,7 +513,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -567,7 +577,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Miami Heat": {
     "team": "Miami Heat",
@@ -605,7 +615,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -643,7 +653,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -697,7 +707,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -751,7 +761,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -805,7 +815,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -859,7 +869,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -908,7 +918,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -957,7 +967,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -1006,7 +1016,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -1055,7 +1065,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -1109,7 +1119,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -1163,7 +1173,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Phoenix Suns": {
     "team": "Phoenix Suns",
@@ -1207,7 +1217,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -1251,7 +1261,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -1275,7 +1285,7 @@
       {
         "name": "Josh Green",
         "position": "SF",
-        "status": "Very Likely To Play"
+        "status": "Very Unlikely To Play"
       },
       {
         "name": "Ace Bailey",
@@ -1289,6 +1299,11 @@
       }
     ],
     "injuries": [
+      {
+        "name": "Josh Green",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
       {
         "name": "Jaren Jackson",
         "position": "F",
@@ -1305,7 +1320,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -1329,7 +1344,7 @@
       {
         "name": "Josh Green",
         "position": "SF",
-        "status": "Very Likely To Play"
+        "status": "Very Unlikely To Play"
       },
       {
         "name": "Ace Bailey",
@@ -1343,6 +1358,11 @@
       }
     ],
     "injuries": [
+      {
+        "name": "Josh Green",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
       {
         "name": "Jaren Jackson",
         "position": "F",
@@ -1359,7 +1379,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -1418,7 +1438,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -1477,7 +1497,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -1485,8 +1505,8 @@
     "opponent": "Portland Trail Blazers",
     "opponent_abbr": "POR",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Terrence Shannon",
@@ -1536,7 +1556,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -1544,8 +1564,8 @@
     "opponent": "Portland Trail Blazers",
     "opponent_abbr": "POR",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Terrence Shannon",
@@ -1595,7 +1615,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "Portland Trail Blazers": {
     "team": "Portland Trail Blazers",
@@ -1603,8 +1623,8 @@
     "opponent": "Minnesota Timberwolves",
     "opponent_abbr": "MIN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Ja Morant",
@@ -1664,7 +1684,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -1672,8 +1692,8 @@
     "opponent": "Minnesota Timberwolves",
     "opponent_abbr": "MIN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Ja Morant",
@@ -1733,6 +1753,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-02 02:46:06"
+    "scraped_at": "2026-12-02 03:46:11"
   }
 }
