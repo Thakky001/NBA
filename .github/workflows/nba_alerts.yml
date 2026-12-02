@@ -5,6 +5,10 @@ on:
     # Run at :15 and :45 of every hour during NBA hours (17:00 - 05:00 UTC = 00:00 - 12:00 Thai Time)
     - cron: '15,45 17-23 * * *'
     - cron: '15,45 0-5 * * *'
+    # Post-slate grading runs: catch games that finish after the last alert cycle
+    # 06:45 UTC = 13:45 Thai, 08:15 UTC = 15:15 Thai
+    - cron: '45 6 * * *'
+    - cron: '15 8 * * *'
   workflow_dispatch: # Allows manual trigger anytime from GitHub Web UI
 
 permissions:
