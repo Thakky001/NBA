@@ -323,6 +323,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4397136,Saddiq Bey,41,Forward,"6' 8""",215 lbs,27,6.0,Villanova,3,New Orleans Pelicans
 4712862,Malik Dia,8,Forward,"6' 9""",250 lbs,22,0.0,Ole Miss,3,New Orleans Pelicans
 5144091,Jeremiah Fears,0,Guard,"6' 3""",190 lbs,20,2.0,Oklahoma,3,New Orleans Pelicans
+4437244,Jalen Green,,Guard,"6' 4""",186 lbs,24,6.0,,3,New Orleans Pelicans
 5170947,AJ Johnson,14,Guard,"6' 5""",160 lbs,22,3.0,,3,New Orleans Pelicans
 4277813,Herbert Jones,2,Forward,"6' 7""",206 lbs,28,6.0,Alabama,3,New Orleans Pelicans
 3442,DeAndre Jordan,6,Center,"6' 11""",265 lbs,38,19.0,Texas A&M,3,New Orleans Pelicans
@@ -331,7 +332,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4576086,Bryce McGowens,11,Guard,"6' 6""",190 lbs,24,5.0,Nebraska,3,New Orleans Pelicans
 5061589,Yves Missi,21,Center,"6' 11""",235 lbs,22,3.0,Baylor,3,New Orleans Pelicans
 4397688,Trey Murphy III,25,Forward,"6' 8""",206 lbs,26,6.0,Virginia,3,New Orleans Pelicans
-3907497,Dejounte Murray,5,Guard,"6' 4""",180 lbs,30,10.0,Washington,3,New Orleans Pelicans
 4703115,Jaron Pierre Jr.,10,Guard,"6' 6""",210 lbs,24,0.0,SMU,3,New Orleans Pelicans
 4277956,Jordan Poole,3,Guard,"6' 4""",194 lbs,27,8.0,Michigan,3,New Orleans Pelicans
 4869780,Derik Queen,22,Center,"6' 9""",250 lbs,21,2.0,Maryland,3,New Orleans Pelicans
@@ -416,10 +416,10 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5105977,Rasheer Fleming,20,Forward,"6' 9""",240 lbs,22,2.0,Saint Joseph's,21,Phoenix Suns
 4278585,Collin Gillespie,12,Guard,"6' 1""",195 lbs,27,4.0,Villanova,21,Phoenix Suns
 4278402,Jordan Goodwin,23,Guard,"6' 3""",215 lbs,28,6.0,Saint Louis,21,Phoenix Suns
-4437244,Jalen Green,4,Guard,"6' 4""",186 lbs,24,6.0,,21,Phoenix Suns
 4601023,Oso Ighodaro,11,Forward,"6' 11""",235 lbs,24,3.0,Marquette,21,Phoenix Suns
 3913174,Luke Kennard,8,Guard,"6' 5""",206 lbs,30,10.0,Duke,21,Phoenix Suns
 5203685,Khaman Maluach,10,Center,"7' 2""",250 lbs,20,2.0,Duke,21,Phoenix Suns
+3907497,Dejounte Murray,,Guard,"6' 4""",180 lbs,30,10.0,Washington,21,Phoenix Suns
 5041953,Koa Peat,18,Forward,"6' 8""",245 lbs,19,0.0,Arizona,21,Phoenix Suns
 4066268,Duop Reath,26,Center,"6' 9""",245 lbs,30,4.0,LSU,21,Phoenix Suns
 4592714,Pat Spencer,61,Guard,"6' 2""",205 lbs,30,4.0,Northwestern,21,Phoenix Suns
