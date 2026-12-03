@@ -391,6 +391,6 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910088,2026-12-03T01:00Z,STATUS_FINAL,4,12:00,Final,2,San Antonio Spurs,24,120,Toronto Raptors,28,109,,,,,Frost Bank Center
 401910083,2026-12-03T02:00Z,STATUS_FINAL,4,12:00,Final,2,Phoenix Suns,21,116,Sacramento Kings,23,101,,,,,Mortgage Matchup Center
 401910084,2026-12-03T03:30Z,STATUS_FINAL,4,12:00,Final,2,LA Clippers,12,122,Minnesota Timberwolves,16,124,,,,,Intuit Dome
-401910086,2026-12-04T00:30Z,STATUS_SCHEDULED,0,0.0,"Thu, December 3rd at 7:30 PM EST",2,Miami Heat,14,0,Washington Wizards,27,0,MIA -10.5,230.5,,,Kaseya Center
-401910087,2026-12-04T01:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 3rd at 8:00 PM EST",2,Chicago Bulls,4,0,Cleveland Cavaliers,5,0,CLE -3.5,237.5,,,United Center
-401910089,2026-12-04T03:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 3rd at 10:00 PM EST",2,Portland Trail Blazers,22,0,Utah Jazz,26,0,POR -10.5,224.5,,,Moda Center
+401910086,2026-12-04T00:30Z,STATUS_SCHEDULED,0,0.0,"Thu, December 3rd at 7:30 PM EST",2,Miami Heat,14,0,Washington Wizards,27,0,MIA -10.5,231.5,,,Kaseya Center
+401910087,2026-12-04T01:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 3rd at 8:00 PM EST",2,Chicago Bulls,4,0,Cleveland Cavaliers,5,0,CLE -4.5,235.5,,,United Center
+401910089,2026-12-04T03:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 3rd at 10:00 PM EST",2,Portland Trail Blazers,22,0,Utah Jazz,26,0,POR -10.5,225.5,,,Moda Center
