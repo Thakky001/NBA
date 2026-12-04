@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "Miami Heat": {
     "team": "Miami Heat",
@@ -143,7 +143,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -181,7 +181,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -189,13 +189,13 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "James Harden",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Donovan Mitchell",
@@ -220,11 +220,6 @@
     ],
     "injuries": [
       {
-        "name": "James Harden",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Evan Mobley",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -235,7 +230,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -243,13 +238,13 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "James Harden",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Donovan Mitchell",
@@ -274,11 +269,6 @@
     ],
     "injuries": [
       {
-        "name": "James Harden",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Evan Mobley",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -289,7 +279,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -297,8 +287,8 @@
     "opponent": "Cleveland Cavaliers",
     "opponent_abbr": "CLE",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
@@ -338,7 +328,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -346,8 +336,8 @@
     "opponent": "Cleveland Cavaliers",
     "opponent_abbr": "CLE",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
@@ -387,7 +377,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -446,7 +436,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -505,7 +495,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "Portland Trail Blazers": {
     "team": "Portland Trail Blazers",
@@ -569,7 +559,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -633,6 +623,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:16:16"
+    "scraped_at": "2026-12-04 00:46:20"
   }
 }
