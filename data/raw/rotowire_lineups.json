@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "Miami Heat": {
     "team": "Miami Heat",
@@ -142,8 +142,14 @@
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-12-04 00:46:20"
+    "injuries": [
+      {
+        "name": "Pelle Larsson",
+        "position": "F",
+        "status": "Very Likely To Play"
+      }
+    ],
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -180,8 +186,14 @@
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-12-04 00:46:20"
+    "injuries": [
+      {
+        "name": "Pelle Larsson",
+        "position": "F",
+        "status": "Very Likely To Play"
+      }
+    ],
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -230,7 +242,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -279,7 +291,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -328,7 +340,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -377,7 +389,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -385,8 +397,8 @@
     "opponent": "Portland Trail Blazers",
     "opponent_abbr": "POR",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Keyonte George",
@@ -436,7 +448,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -444,8 +456,8 @@
     "opponent": "Portland Trail Blazers",
     "opponent_abbr": "POR",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Keyonte George",
@@ -495,7 +507,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "Portland Trail Blazers": {
     "team": "Portland Trail Blazers",
@@ -559,7 +571,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -623,6 +635,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-04 00:46:20"
+    "scraped_at": "2026-12-04 02:45:59"
   }
 }
