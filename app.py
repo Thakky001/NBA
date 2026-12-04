@@ -3599,8 +3599,10 @@ def render_track_record_tab():
         clash_filter=clash_view
     )
 
-    # 4 Main KPI Cards
-    col1, col2, col3, col4 = st.columns(4)
+    # Main KPI Cards: flat -110 baseline stays the full-sample headline;
+    # real-odds ROI sits beside it with its coverage so a small subset is
+    # never mistaken for the whole record.
+    col1, col2, col3, col4, col5 = st.columns(5)
     with col1:
         wr = stats['overall']['win_rate']
         st.metric(
@@ -3623,15 +3625,27 @@ def render_track_record_tab():
             value=f"{ou_wr:.0f}% / {sp_wr:.0f}%",
             delta=f"สูง-ต่ำ {stats['over_under']['wins']}W | แต้มต่อ {stats['spread']['wins']}W"
         )
+    ov_stats = stats['overall']
     with col4:
-        roi = stats['overall']['roi_pct']
-        units = stats['overall']['net_units']
-        d_color = "normal" if roi >= 0 else "inverse"
+        flat_roi = ov_stats.get('roi_pct', 0.0)
         st.metric(
-            label="💰 ผลตอบแทนจำลอง (Flat ROI)",
-            value=f"{roi:+.1f}%",
-            delta=f"{units:+.2f} Units",
-            delta_color=d_color
+            label="💰 ผลตอบแทน (Flat -110)",
+            value=f"{flat_roi:+.1f}%",
+            delta=f"{ov_stats.get('net_units', 0.0):+.2f} Units",
+            delta_color="normal" if flat_roi >= 0 else "inverse"
+        )
+    with col5:
+        odds_bets = ov_stats.get('odds_bets', 0)
+        coverage = ov_stats.get('odds_coverage_pct', 0.0)
+        real_roi = ov_stats.get('roi_pct_real', 0.0)
+        st.metric(
+            label="🎟️ ผลตอบแทนตามราคาจริง",
+            value=f"{real_roi:+.1f}%" if odds_bets else "—",
+            delta=(
+                f"{ov_stats.get('net_units_real', 0.0):+.2f} Units • {coverage:.0f}% coverage"
+                if odds_bets else "ยังไม่มีข้อมูลราคา"
+            ),
+            delta_color="normal" if real_roi >= 0 else "inverse"
         )
 
     source_label = "ไม้ที่ส่งจริงสู่ผู้ใช้ (Published)" if stat_source == "published" else "โมเดลดิบทั้งหมด (Raw model)"
@@ -3642,10 +3656,23 @@ def render_track_record_tab():
         f"All / Non-clash / Clash ได้จากชุดข้อมูลเดียวกัน"
     )
 
+    st.caption(
+        f"Flat -110 baseline: {ov_stats.get('roi_pct', 0.0):+.1f}% "
+        f"({ov_stats.get('net_units', 0.0):+.2f} Units) • "
+        f"Real-odds coverage: {ov_stats.get('odds_coverage_pct', 0.0):.0f}% "
+        f"({ov_stats.get('odds_bets', 0)}/{ov_stats.get('bets', 0)} ไม้)"
+    )
+    if ov_stats.get('odds_bets', 0) > 0 and ov_stats.get('odds_coverage_pct', 0.0) < 50.0:
+        st.caption(
+            "⚠️ Real-odds coverage ต่ำกว่า 50% — ตัวเลขราคาจริงคิดจาก subset "
+            "อาจยังไม่เป็นตัวแทนของทั้งชุด"
+        )
+
     st.markdown("---")
 
     # Detailed Category Breakdown in expander (2 rows: Strong vs Lean + Verdict summary)
     with st.expander(f"📊 ดูรายละเอียดแยกตามหมวดหมู่ ({MODEL_VERSION} • {source_label})", expanded=True):
+        st.caption("ตัวเลขในหมวดย่อยเป็น Flat -110 baseline • ตัวเลขราคาจริงและ coverage อยู่ที่การ์ดด้านบน")
         st.markdown("#### 🔥 ไม้เน้น (Strong Picks - โมเดลมั่นใจสูง)")
         b_r1_c1, b_r1_c2 = st.columns(2)
         with b_r1_c1:

@@ -162,15 +162,22 @@ def load_ledger() -> pd.DataFrame:
     return df
 
 
-def save_ledger(df: pd.DataFrame) -> None:
-    """Save predictions ledger to disk safely."""
+def save_ledger(df: pd.DataFrame) -> bool:
+    """Save predictions ledger to disk safely.
+
+    Returns True when the file was written. Callers that publish picks must
+    check this: a silent write failure used to mark games as alerted while the
+    ledger row was lost for good.
+    """
     try:
         os.makedirs(os.path.dirname(LEDGER_PATH), exist_ok=True)
         # Reorder columns to standard schema
         cols = [c for c in LEDGER_COLUMNS if c in df.columns]
         df[cols].to_csv(LEDGER_PATH, index=False, encoding='utf-8')
+        return True
     except Exception as exc:
         logger.error(f"Failed to save predictions ledger to {LEDGER_PATH}: {exc}")
+        return False
 
 
 def _is_blank(value: Any) -> bool:
@@ -295,8 +302,32 @@ def get_historical_residuals(
     if not prior.empty and {'forecast_as_of', 'model_version', 'status', 'actual_margin', 'actual_total', 'projected_margin', 'projected_total'}.issubset(prior.columns):
         prior_df = prior.copy()
         prior_df['forecast_as_of'] = pd.to_datetime(prior_df['forecast_as_of'], utc=True, errors='coerce')
-        cutoff = pd.Timestamp(as_of) if as_of else pd.Timestamp.now(timezone.utc)
-        eligible = prior_df[(prior_df['model_version'] == MODEL_VERSION) & (prior_df['status'] == 'GRADED') & (prior_df['forecast_as_of'] < cutoff)]
+        if as_of:
+            cutoff = pd.Timestamp(as_of)
+            cutoff = cutoff.tz_localize('UTC') if cutoff.tzinfo is None else cutoff.tz_convert('UTC')
+        else:
+            cutoff = pd.Timestamp.now(timezone.utc)
+
+        # Walk-forward safety: a row may be forecast before the cutoff but only
+        # resolved afterwards (game still in progress), which would leak the
+        # future into a replay. Prefer the observed ``result_available_at``;
+        # legacy rows have no timestamp, so treat the result as known one day
+        # after the slate date (conservative end-of-day fallback).
+        if 'result_available_at' in prior_df.columns:
+            resolved_at = pd.to_datetime(prior_df['result_available_at'], utc=True, errors='coerce')
+        else:
+            resolved_at = pd.Series(pd.NaT, index=prior_df.index)
+        fallback = pd.to_datetime(prior_df['date'], errors='coerce') + pd.Timedelta(days=1)
+        resolved_at = resolved_at.fillna(fallback.dt.tz_localize('UTC') if fallback.dt.tz is None else fallback)
+
+        mask = (
+            (prior_df['model_version'] == MODEL_VERSION)
+            & (prior_df['status'] == 'GRADED')
+            & (prior_df['forecast_as_of'] < cutoff)
+            & resolved_at.notna()
+            & (resolved_at < cutoff)
+        )
+        eligible = prior_df[mask]
         for _, prior_row in eligible.iterrows():
             if pd.notna(prior_row['actual_margin']) and pd.notna(prior_row['projected_margin']):
                 margin_residuals.append(float(prior_row['actual_margin']) - float(prior_row['projected_margin']))
@@ -647,7 +678,10 @@ def record_slate_predictions(
     if new_rows:
         new_df = pd.DataFrame(new_rows)
         ledger_df = pd.concat([ledger_df, new_df], ignore_index=True)
-        save_ledger(ledger_df)
+        if not save_ledger(ledger_df):
+            raise RuntimeError(
+                f"Failed to persist {len(new_rows)} prediction(s) to {LEDGER_PATH}"
+            )
         logger.info(f"Recorded {len(new_rows)} new predictions to ledger.")
 
     return (len(new_rows), analyses_by_gid) if return_analyses else len(new_rows)
@@ -819,6 +853,83 @@ def grade_verdict_pick(verdict: Any, recommendation: Any, total_line: Any, actua
     return 'SKIPPED'
 
 
+def _parse_odds_pair(raw: Any) -> Optional[Tuple[float, float]]:
+    """Parse a stored ``[side_a, side_b]`` odds pair from JSON or a list."""
+    if _is_blank(raw):
+        return None
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except (TypeError, ValueError):
+            return None
+    if not isinstance(raw, (list, tuple)) or len(raw) != 2:
+        return None
+    pair = []
+    for value in raw:
+        if _is_blank(value):
+            return None
+        try:
+            odds = float(str(value).strip())
+        except (TypeError, ValueError):
+            return None
+        if odds == 0:
+            return None
+        pair.append(odds)
+    return pair[0], pair[1]
+
+
+def _is_decimal_odds_pair(pair: Tuple[float, float]) -> bool:
+    """True for a decimal-odds pair (e.g. 1.91/2.10), False for American."""
+    return all(1.0 < abs(v) <= 20.0 for v in pair)
+
+
+def _odds_profit_per_unit(odds: float, decimal: bool = False) -> Optional[float]:
+    """Profit on a 1-unit stake at the given price."""
+    if decimal:
+        return odds - 1.0 if odds > 1.0 else None
+    if odds < 0:
+        return 100.0 / abs(odds)
+    if odds > 0:
+        return odds / 100.0
+    return None
+
+
+def _pick_side_from_row(row: Any, prefix: str, published: bool = False) -> Optional[str]:
+    """Read the picked side, falling back to the stored recommendation text."""
+    raw_side = row.get(f'{prefix}_pick_side')
+    if isinstance(raw_side, str):
+        candidate = raw_side.strip().upper()
+        valid = ('HOME', 'AWAY') if prefix == 'sp' else ('OVER', 'UNDER')
+        if candidate in valid:
+            return candidate
+
+    rec_key = f'{prefix}_published_recommendation' if published else f'{prefix}_recommendation'
+    rec = row.get(rec_key)
+    if _is_blank(rec):
+        return None
+    text = str(rec).upper()
+    for token in (('HOME', 'AWAY') if prefix == 'sp' else ('OVER', 'UNDER')):
+        if token in text:
+            return token
+    return None
+
+
+def _pick_profit_per_unit(row: Any, prefix: str, side: Optional[str] = None,
+                          published: bool = False) -> Optional[float]:
+    """Return profit per 1-unit stake for the picked side, or None if unknown."""
+    pair = _parse_odds_pair(row.get('spread_odds' if prefix == 'sp' else 'total_odds'))
+    if pair is None:
+        return None
+    side = side or _pick_side_from_row(row, prefix, published=published)
+    if prefix == 'sp':
+        idx = {'HOME': 0, 'AWAY': 1}.get(side)
+    else:
+        idx = {'OVER': 0, 'UNDER': 1}.get(side)
+    if idx is None:
+        return None
+    return _odds_profit_per_unit(pair[idx], _is_decimal_odds_pair(pair))
+
+
 def calculate_track_record(
     ledger_df: pd.DataFrame,
     published_only: bool = False,
@@ -828,6 +939,11 @@ def calculate_track_record(
     **kwargs
 ) -> Dict[str, Any]:
     """Compute comprehensive performance metrics and win rates from ledger.
+
+    ``net_units``/``roi_pct`` are the flat -110 baseline. The ``*_real``
+    fields use the stored pick-side price (``spread_odds``/``total_odds`` plus
+    ``*_pick_side`` or the recommendation) and are only defined for bets with
+    usable odds; ``odds_bets``/``odds_coverage_pct`` report that coverage.
 
     Args:
         ledger_df: Ledger DataFrame.
@@ -846,21 +962,24 @@ def calculate_track_record(
     if clash_filter not in ('all', 'exclude', 'only'):
         clash_filter = 'all'
 
+    def _empty_subset() -> Dict[str, Any]:
+        return {
+            'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0,
+            'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0,
+            'net_units_real': 0.0, 'roi_pct_real': 0.0,
+            'odds_bets': 0, 'odds_decided': 0, 'odds_coverage_pct': 0.0,
+        }
+
     empty_stats = {
         'total_predictions': 0,
         'graded_games': 0,
         'pending_games': 0,
-        'overall': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'strong': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'lean': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'over_under': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'spread': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'strong_spread': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'strong_ou': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'lean_spread': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'lean_ou': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
-        'verdict': {'bets': 0, 'wins': 0, 'losses': 0, 'pushes': 0, 'win_rate': 0.0, 'net_units': 0.0, 'roi_pct': 0.0},
     }
+    for key in (
+        'overall', 'strong', 'lean', 'over_under', 'spread',
+        'strong_spread', 'strong_ou', 'lean_spread', 'lean_ou', 'verdict',
+    ):
+        empty_stats[key] = _empty_subset()
 
     if ledger_df is None or ledger_df.empty:
         return empty_stats
@@ -875,18 +994,36 @@ def calculate_track_record(
     if published_only or clash_filter != 'all':
         df_calc = ensure_published_columns(df_calc, derive=True)
 
-    def _calc_subset(results: List[str]) -> Dict[str, Any]:
-        valid = [r for r in results if r in ['WIN', 'LOSS', 'PUSH']]
-        w = valid.count('WIN')
-        l = valid.count('LOSS')
-        p = valid.count('PUSH')
+    def _calc_subset(records: List[Tuple[str, Optional[float]]]) -> Dict[str, Any]:
+        valid = [(r, p) for r, p in records if r in ('WIN', 'LOSS', 'PUSH')]
+        w = sum(1 for r, _ in valid if r == 'WIN')
+        l = sum(1 for r, _ in valid if r == 'LOSS')
+        p = sum(1 for r, _ in valid if r == 'PUSH')
         decided = w + l
         wr = round(w / decided * 100.0, 1) if decided > 0 else 0.0
-        # Standard -110 juice flat betting: risking 1.10 units to win 1.0 unit (or risk 1.0 to win 0.909)
-        # Net units: w * 0.9091 - l * 1.0
+        # Flat -110 baseline: risk 1.0 to win 0.9091.
         net = round(w * 0.9091 - l * 1.0, 2)
         total_risked = decided * 1.0
         roi = round(net / total_risked * 100.0, 1) if total_risked > 0 else 0.0
+
+        # Real-odds view: only bets whose pick-side price is known.
+        real_pnl = 0.0
+        real_decided = 0
+        odds_bets = 0
+        for r, profit in valid:
+            if profit is None:
+                continue
+            odds_bets += 1
+            if r == 'WIN':
+                real_pnl += profit
+                real_decided += 1
+            elif r == 'LOSS':
+                real_pnl -= 1.0
+                real_decided += 1
+        real_net = round(real_pnl, 2)
+        real_roi = round(real_pnl / real_decided * 100.0, 1) if real_decided > 0 else 0.0
+        coverage = round(odds_bets / len(valid) * 100.0, 1) if valid else 0.0
+
         return {
             'bets': decided + p,
             'wins': w,
@@ -894,7 +1031,12 @@ def calculate_track_record(
             'pushes': p,
             'win_rate': wr,
             'net_units': net,
-            'roi_pct': roi
+            'roi_pct': roi,
+            'net_units_real': real_net,
+            'roi_pct_real': real_roi,
+            'odds_bets': odds_bets,
+            'odds_decided': real_decided,
+            'odds_coverage_pct': coverage,
         }
 
     graded = df_calc[df_calc['status'] == 'GRADED']
@@ -944,28 +1086,31 @@ def calculate_track_record(
             if not ou_clash:
                 ou_r = 'SKIPPED'
 
+        sp_profit = _pick_profit_per_unit(row, 'sp', published=published_only)
+        ou_profit = _pick_profit_per_unit(row, 'ou', published=published_only)
+
         if ou_r in ['WIN', 'LOSS', 'PUSH']:
-            ou_results.append(ou_r)
-            all_results.append(ou_r)
+            ou_results.append((ou_r, ou_profit))
+            all_results.append((ou_r, ou_profit))
             if 'STRONG' in ou_rec:
-                strong_results.append(ou_r)
-                strong_ou_results.append(ou_r)
+                strong_results.append((ou_r, ou_profit))
+                strong_ou_results.append((ou_r, ou_profit))
             elif 'LEAN' in ou_rec:
-                lean_results.append(ou_r)
-                lean_ou_results.append(ou_r)
+                lean_results.append((ou_r, ou_profit))
+                lean_ou_results.append((ou_r, ou_profit))
 
         if sp_r in ['WIN', 'LOSS', 'PUSH']:
-            sp_results.append(sp_r)
-            all_results.append(sp_r)
+            sp_results.append((sp_r, sp_profit))
+            all_results.append((sp_r, sp_profit))
             if 'STRONG' in sp_rec:
-                strong_results.append(sp_r)
-                strong_sp_results.append(sp_r)
+                strong_results.append((sp_r, sp_profit))
+                strong_sp_results.append((sp_r, sp_profit))
             elif 'LEAN' in sp_rec:
-                lean_results.append(sp_r)
-                lean_sp_results.append(sp_r)
+                lean_results.append((sp_r, sp_profit))
+                lean_sp_results.append((sp_r, sp_profit))
 
         if v_r in ['WIN', 'LOSS', 'PUSH']:
-            verdict_results.append(v_r)
+            verdict_results.append((v_r, ou_profit))
 
     return {
         'total_predictions': len(df_calc),
@@ -1136,19 +1281,30 @@ def calculate_daily_performance_report(ledger_df: Optional[pd.DataFrame] = None)
     latest_dt = graded['dt'].max()
 
     def _eval_period(period_df: pd.DataFrame) -> Dict[str, Any]:
-        results = []
-        pnl_units = 0.0
+        records = []
         for _, r in period_df.iterrows():
-            for res_col in ['sp_result', 'ou_result']:
+            for prefix, res_col in (('sp', 'sp_result'), ('ou', 'ou_result')):
                 val = r.get(res_col)
                 if val in ('WIN', 'LOSS', 'PUSH'):
-                    results.append(val)
-                    if val == 'WIN': pnl_units += 0.909
-                    elif val == 'LOSS': pnl_units -= 1.0
+                    records.append((val, _pick_profit_per_unit(r, prefix)))
+        results = [v for v, _ in records]
+        pnl_units = sum(
+            0.9091 if v == 'WIN' else (-1.0 if v == 'LOSS' else 0.0)
+            for v in results
+        )
         n_graded = len([x for x in results if x in ('WIN', 'LOSS')])
         n_wins = results.count('WIN')
         wr = round(n_wins / n_graded * 100.0, 1) if n_graded > 0 else 0.0
         roi = round(pnl_units / n_graded * 100.0, 1) if n_graded > 0 else 0.0
+
+        real_records = [(v, p) for v, p in records if p is not None]
+        real_pnl = sum(
+            p if v == 'WIN' else (-1.0 if v == 'LOSS' else 0.0)
+            for v, p in real_records
+        )
+        real_decided = len([v for v, _ in real_records if v in ('WIN', 'LOSS')])
+        odds_bets = len(real_records)
+        coverage = round(odds_bets / len(results) * 100.0, 1) if results else 0.0
         return {
             'total_bets': len(results),
             'graded_bets': n_graded,
@@ -1157,7 +1313,11 @@ def calculate_daily_performance_report(ledger_df: Optional[pd.DataFrame] = None)
             'pushes': results.count('PUSH'),
             'win_rate': wr,
             'pnl_units': round(pnl_units, 2),
-            'roi_pct': roi
+            'roi_pct': roi,
+            'pnl_units_real': round(real_pnl, 2),
+            'roi_pct_real': round(real_pnl / real_decided * 100.0, 1) if real_decided > 0 else 0.0,
+            'odds_bets': odds_bets,
+            'odds_coverage_pct': coverage,
         }
 
     cutoff_7d = latest_dt - pd.Timedelta(days=7)

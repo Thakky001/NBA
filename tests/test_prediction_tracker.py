@@ -7,6 +7,7 @@ from analysis.prediction_tracker import (
     grade_spread_pick,
     grade_verdict_pick,
     calculate_track_record,
+    calculate_daily_performance_report,
     record_slate_predictions,
     compute_game_analysis,
     get_historical_residuals,
@@ -312,6 +313,178 @@ class TestPredictionTracker(unittest.TestCase):
         # 5. Dates helper
         dates = get_available_ledger_dates(mock_ledger)
         self.assertEqual(dates, ['2026-10-22', '2026-10-21'])
+
+    def test_calculate_track_record_real_odds(self):
+        """Real-odds fields must use the stored pick-side price, not flat -110."""
+        mock_ledger = pd.DataFrame([
+            # Home -110 win
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_result': 'WIN',
+             'spread_odds': '[-110, -110]'},
+            # Home +120 win
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_result': 'WIN',
+             'spread_odds': '[120, -140]'},
+            # Away -110 loss (odds list is [home, away])
+            {'status': 'GRADED', 'sp_recommendation': 'LEAN AWAY', 'sp_result': 'LOSS',
+             'spread_odds': '[-110, -110]'},
+            # Explicit pick_side must override the recommendation text
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_pick_side': 'AWAY',
+             'sp_result': 'WIN', 'spread_odds': '[120, -140]'},
+            # Over +105 win
+            {'status': 'GRADED', 'ou_recommendation': 'LEAN OVER', 'ou_result': 'WIN',
+             'total_odds': '[105, -125]'},
+        ])
+
+        stats = calculate_track_record(mock_ledger)
+        sp = stats['spread']
+        ou = stats['over_under']
+
+        # Flat baseline is unchanged: 3 wins, 1 loss.
+        self.assertAlmostEqual(sp['net_units'], 1.73, places=2)
+        self.assertAlmostEqual(sp['roi_pct'], 43.2, places=1)
+
+        # Real: 0.9091 (win -110) + 1.2 (win +120) - 1.0 (loss)
+        #       + 0.7143 (away -140 win) = 1.8234 -> 1.82 over 4 decided.
+        self.assertAlmostEqual(sp['net_units_real'], 1.82, places=2)
+        self.assertAlmostEqual(sp['roi_pct_real'], 45.6, places=1)
+        self.assertEqual(sp['odds_bets'], 4)
+        self.assertEqual(sp['odds_decided'], 4)
+        self.assertAlmostEqual(sp['odds_coverage_pct'], 100.0, places=1)
+
+        # Over +105: real profit 1.05 vs flat 0.91.
+        self.assertAlmostEqual(ou['net_units_real'], 1.05, places=2)
+        self.assertAlmostEqual(ou['roi_pct_real'], 105.0, places=1)
+
+    def test_calculate_track_record_real_odds_partial_coverage(self):
+        """Missing odds are excluded from the real view and reported as coverage."""
+        mock_ledger = pd.DataFrame([
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_result': 'WIN',
+             'spread_odds': '[-110, -110]'},
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_result': 'LOSS',
+             'spread_odds': '[-110, -110]'},
+            # No odds -> flat view only
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_result': 'WIN',
+             'spread_odds': None},
+            # Push with odds -> counted in odds_bets, excluded from ROI denominator
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_result': 'PUSH',
+             'spread_odds': '[-110, -110]'},
+        ])
+
+        sp = calculate_track_record(mock_ledger)['spread']
+
+        self.assertEqual(sp['bets'], 4)
+        self.assertAlmostEqual(sp['net_units'], 0.82, places=2)
+        self.assertAlmostEqual(sp['roi_pct'], 27.3, places=1)
+
+        self.assertEqual(sp['odds_bets'], 3)
+        self.assertEqual(sp['odds_decided'], 2)
+        self.assertAlmostEqual(sp['odds_coverage_pct'], 75.0, places=1)
+        self.assertAlmostEqual(sp['net_units_real'], -0.09, places=2)
+        self.assertAlmostEqual(sp['roi_pct_real'], -4.5, places=1)
+
+    def test_calculate_track_record_decimal_odds(self):
+        """Decimal pairs (both prices between 1 and 20) must not be read as American."""
+        mock_ledger = pd.DataFrame([
+            {'status': 'GRADED', 'sp_recommendation': 'STRONG HOME', 'sp_result': 'WIN',
+             'spread_odds': '[1.91, 2.10]'},
+        ])
+        sp = calculate_track_record(mock_ledger)['spread']
+        self.assertAlmostEqual(sp['net_units_real'], 0.91, places=2)
+
+    def test_daily_performance_report_includes_real_odds(self):
+        """Rolling report must expose the price-aware view alongside flat -110."""
+        mock_ledger = pd.DataFrame([
+            {'date': '2026-11-20', 'status': 'GRADED', 'sp_recommendation': 'STRONG HOME',
+             'sp_result': 'WIN', 'spread_odds': '[120, -140]'},
+            {'date': '2026-11-20', 'status': 'GRADED', 'sp_recommendation': 'STRONG HOME',
+             'sp_result': 'LOSS', 'spread_odds': '[-110, -110]'},
+        ])
+        report = calculate_daily_performance_report(mock_ledger)
+        rolling = report['rolling_7d']
+        self.assertEqual(rolling['odds_bets'], 2)
+        self.assertAlmostEqual(rolling['pnl_units_real'], 0.2, places=2)
+        self.assertAlmostEqual(rolling['roi_pct_real'], 10.0, places=1)
+        self.assertAlmostEqual(rolling['pnl_units'], -0.09, places=2)
+
+    def test_save_ledger_reports_write_failure(self):
+        """save_ledger must return False (not swallow) when the write fails."""
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from analysis.prediction_tracker import save_ledger
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'ledger.csv')
+            with patch('analysis.prediction_tracker.LEDGER_PATH', path):
+                self.assertTrue(save_ledger(pd.DataFrame([{'game_id': 'G1'}])))
+                self.assertTrue(os.path.exists(path))
+
+                with patch('pandas.DataFrame.to_csv', side_effect=OSError('disk full')):
+                    self.assertFalse(save_ledger(pd.DataFrame([{'game_id': 'G2'}])))
+
+    def test_record_slate_predictions_raises_when_ledger_write_fails(self):
+        """A failed write must raise so the caller can avoid marking games alerted."""
+        from unittest.mock import MagicMock, patch
+        from datetime import datetime, timezone, timedelta
+
+        THAI_TZ = timezone(timedelta(hours=7))
+        now_thai = datetime.now(THAI_TZ)
+        today_str = now_thai.strftime('%Y-%m-%d')
+        time_30m = (now_thai + timedelta(minutes=30)).isoformat()
+
+        mock_scoreboard = pd.DataFrame([
+            {'game_id': 'G_FAIL', 'home_team': 'BOS', 'away_team': 'MIA',
+             'status': 'STATUS_SCHEDULED', 'thai_datetime': time_30m,
+             'spread': -4.5, 'over_under': 218.0},
+        ])
+        mock_analyzer = MagicMock()
+        mock_analyzer.full_matchup_analysis.return_value = {
+            'over_under': {'recommendation': 'STRONG OVER', 'total_edge': 3.5, 'win_prob': 0.6},
+            'spread': {'recommendation': 'STRONG HOME', 'cover_edge': 2.5, 'win_prob': 0.58},
+        }
+
+        with patch('analysis.prediction_tracker.load_ledger', return_value=pd.DataFrame()):
+            with patch('analysis.prediction_tracker.save_ledger', return_value=False):
+                with self.assertRaises(RuntimeError):
+                    record_slate_predictions(today_str, mock_scoreboard, mock_analyzer,
+                                             max_minutes_before=60.0)
+
+    def test_historical_residuals_respect_result_availability(self):
+        """Walk-forward residuals must not train on results resolved after the cutoff."""
+        from unittest.mock import patch
+        from analysis.prediction_tracker import MODEL_VERSION
+
+        ledger = pd.DataFrame([
+            # Forecast before cutoff and resolved before it -> include (margin 2)
+            {'model_version': MODEL_VERSION, 'status': 'GRADED', 'date': '2026-11-19',
+             'forecast_as_of': '2026-11-19T12:00:00+00:00',
+             'result_available_at': '2026-11-20T06:00:00+00:00',
+             'actual_margin': 5, 'projected_margin': 3,
+             'actual_total': 220, 'projected_total': 218},
+            # Forecast before cutoff but resolved after it -> exclude
+            {'model_version': MODEL_VERSION, 'status': 'GRADED', 'date': '2026-11-19',
+             'forecast_as_of': '2026-11-19T12:00:00+00:00',
+             'result_available_at': '2026-11-21T06:00:00+00:00',
+             'actual_margin': 99, 'projected_margin': 0,
+             'actual_total': 299, 'projected_total': 0},
+            # Legacy row without a timestamp: maybe-resolved a day after the slate
+            {'model_version': MODEL_VERSION, 'status': 'GRADED', 'date': '2026-11-18',
+             'forecast_as_of': '2026-11-18T12:00:00+00:00',
+             'result_available_at': None,
+             'actual_margin': 1, 'projected_margin': -1,
+             'actual_total': 210, 'projected_total': 212},
+            # Legacy row whose result could not be known by the cutoff -> exclude
+            {'model_version': MODEL_VERSION, 'status': 'GRADED', 'date': '2026-11-20',
+             'forecast_as_of': '2026-11-20T08:00:00+00:00',
+             'result_available_at': None,
+             'actual_margin': 50, 'projected_margin': 0,
+             'actual_total': 250, 'projected_total': 0},
+        ])
+
+        with patch('analysis.prediction_tracker.load_ledger', return_value=ledger):
+            margins, totals = get_historical_residuals('2026-11-20T12:00:00+00:00')
+
+        self.assertEqual(sorted(margins), [2.0, 2.0])
+        self.assertEqual(sorted(totals), [-2.0, 2.0])
 
     def test_phase2_schema_and_actionable_pick_probability(self):
         """Phase 2.2 & 2.3: Verify ledger schema includes new columns and pick_prob != 0.50 for actionable picks."""

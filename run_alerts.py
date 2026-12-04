@@ -81,7 +81,7 @@ def load_alerted_ledger() -> Dict[str, List[str]]:
     return {}
 
 
-def save_alerted_ledger(ledger: Dict[str, List[str]]) -> None:
+def save_alerted_ledger(ledger: Dict[str, List[str]]) -> bool:
     """Save map of date -> list of alerted game IDs with 7-day pruning."""
     ensure_dirs()
     # Prune dates older than 7 days
@@ -92,18 +92,20 @@ def save_alerted_ledger(ledger: Dict[str, List[str]]) -> None:
     try:
         with open(ALERT_LEDGER_PATH, 'w', encoding='utf-8') as f:
             json.dump(pruned, f, indent=2, ensure_ascii=False)
+        return True
     except Exception as exc:
         logger.error(f"Failed to persist alert ledger: {exc}")
+        return False
 
 
-def mark_games_alerted(date_str: str, game_ids: List[str]) -> None:
+def mark_games_alerted(date_str: str, game_ids: List[str]) -> bool:
     """Mark given game IDs as alerted for the date."""
     ledger = load_alerted_ledger()
     existing = set(ledger.get(date_str, []))
     for gid in game_ids:
         existing.add(str(gid))
     ledger[date_str] = list(existing)
-    save_alerted_ledger(ledger)
+    return save_alerted_ledger(ledger)
 
 
 def is_game_already_alerted(date_str: str, game_id: str) -> bool:
@@ -481,10 +483,11 @@ def run_alert_cycle(
     # Dispatch to Telegram (Sound enabled 24/7 as requested)
     success = notifier.send_message(full_message, disable_notification=False)
     if success:
-        mark_games_alerted(date_str, alerted_gids)
-        logger.info(f"Successfully dispatched alert for {len(alerted_gids)} game(s): {alerted_gids}")
-
-        # Single writer: record into predictions ledger ONLY after alert is successfully sent
+        # Single writer: record into predictions ledger ONLY after the alert is
+        # successfully sent. Record *before* marking games alerted so a failed
+        # ledger write is retried on the next cron instead of leaving a
+        # permanent hole in the published record. The cost is a possible
+        # duplicate alert, which is recoverable; a missing ledger row is not.
         published_at = datetime.now(timezone.utc).isoformat()
         try:
             n_rec = record_slate_predictions(
@@ -502,8 +505,15 @@ def run_alert_cycle(
             if n_rec > 0:
                 logger.info(f"Locked and recorded {n_rec} published prediction(s) into ledger.")
         except Exception as exc:
-            logger.warning(f"Error recording published slate predictions into ledger: {exc}")
+            logger.error(
+                f"Alert sent but recording predictions failed ({exc}); "
+                f"leaving {len(alerted_gids)} game(s) unmarked so the next run retries "
+                f"(a duplicate alert is possible)."
+            )
+            return 0
 
+        mark_games_alerted(date_str, alerted_gids)
+        logger.info(f"Successfully dispatched alert for {len(alerted_gids)} game(s): {alerted_gids}")
         return len(alerted_gids)
     else:
         logger.error("Failed to deliver alert via Telegram.")

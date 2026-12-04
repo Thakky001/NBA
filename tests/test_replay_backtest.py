@@ -11,7 +11,7 @@ from analysis.replay_backtest import (
     compute_go_live_checks,
     evaluate_slice,
 )
-from processing.snapshot_archive import archive_daily_snapshot, snapshot_coverage
+from processing.snapshot_archive import archive_daily_snapshot, snapshot_coverage, has_snapshot
 
 
 def _record(result='WIN', pnl=None, cal_prob=0.55, raw_prob=0.60):
@@ -139,6 +139,16 @@ class TestSnapshotArchive(unittest.TestCase):
     def test_missing_source_files_are_skipped(self):
         archived = archive_daily_snapshot('2026-11-16', raw_dir=self.raw, root=self.root)
         self.assertNotIn('nba_api_players.csv', archived)
+
+    def test_has_snapshot_requires_complete_snapshot(self):
+        """A partial snapshot must not count as usable."""
+        archive_daily_snapshot('2026-11-16', raw_dir=self.raw, root=self.root)
+        self.assertFalse(has_snapshot('2026-11-16', root=self.root))
+
+        with open(os.path.join(self.raw, 'nba_api_players.csv'), 'w', encoding='utf-8') as f:
+            f.write('PLAYER_NAME,TEAM\nJayson Tatum,BOS\n')
+        archive_daily_snapshot('2026-11-16', raw_dir=self.raw, root=self.root)
+        self.assertTrue(has_snapshot('2026-11-16', root=self.root))
 
     def test_snapshot_coverage_counts_dates(self):
         archive_daily_snapshot('2026-11-16', raw_dir=self.raw, root=self.root)

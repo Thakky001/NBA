@@ -84,9 +84,13 @@ def archive_daily_snapshot(
 
 
 def has_snapshot(as_of: Any = None, root: Optional[str] = None) -> bool:
-    """Return True if at least one archived input exists for the given date."""
-    directory = snapshot_dir(as_of, root)
-    return any(os.path.exists(os.path.join(directory, f)) for f in SNAPSHOT_FILES)
+    """Return True only when every required snapshot file exists for the date.
+
+    Kept as an alias of :func:`has_complete_snapshot`; the old ``any()``
+    behaviour treated a one-file partial snapshot as usable and silently
+    weakened replay coverage.
+    """
+    return has_complete_snapshot(as_of, root)
 
 
 def snapshot_file_status(as_of: Any = None, root: Optional[str] = None) -> Dict[str, bool]:
