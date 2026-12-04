@@ -147,6 +147,25 @@ class TestSnapshotArchive(unittest.TestCase):
         self.assertEqual(coverage['dates_with_snapshot'], 1)
         self.assertEqual(coverage['covered_dates'], ['2026-11-16'])
 
+    def test_snapshot_coverage_reports_per_file_completeness(self):
+        archive_daily_snapshot('2026-11-16', raw_dir=self.raw, root=self.root)
+        coverage = snapshot_coverage(['2026-11-16'], root=self.root)
+        self.assertEqual(coverage['dates_with_snapshot'], 1)
+        self.assertEqual(coverage['dates_with_complete_snapshot'], 0)
+        self.assertEqual(coverage['per_file_counts']['espn_injuries.csv'], 1)
+        self.assertEqual(coverage['per_file_counts']['rotowire_lineups.json'], 1)
+        self.assertEqual(coverage['per_file_counts']['nba_api_players.csv'], 0)
+        self.assertIn('nba_api_players.csv', coverage['missing_files_by_date']['2026-11-16'])
+
+        with open(os.path.join(self.raw, 'nba_api_players.csv'), 'w', encoding='utf-8') as f:
+            f.write('PLAYER_NAME,TEAM\nJayson Tatum,BOS\n')
+        archive_daily_snapshot('2026-11-16', raw_dir=self.raw, root=self.root)
+
+        complete = snapshot_coverage(['2026-11-16'], root=self.root)
+        self.assertEqual(complete['dates_with_complete_snapshot'], 1)
+        self.assertEqual(complete['complete_dates'], ['2026-11-16'])
+        self.assertEqual(complete['missing_files_by_date'], {})
+
 
 if __name__ == '__main__':
     unittest.main()

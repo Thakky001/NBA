@@ -439,8 +439,11 @@ if __name__ == '__main__':
     overlap = res['snapshot_coverage']
     print(
         f"Snapshot coverage: {overlap['dates_with_snapshot']}/{overlap['dates_replayed']} replayed dates "
-        f"have an archived injury/lineup snapshot"
+        f"have any archived input; {overlap['dates_with_complete_snapshot']}/{overlap['dates_replayed']} "
+        f"have every required file"
     )
+    for filename, count in overlap['per_file_counts'].items():
+        print(f"  {filename}: {count}/{overlap['dates_replayed']} dates")
     print("KNOWN REPLAY LIMITATIONS (numbers above are NOT a clean out-of-sample estimate):")
     for limitation in res['limitations']:
         print(f"  - {limitation}")

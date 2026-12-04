@@ -144,6 +144,10 @@ class TestPredictionTracker(unittest.TestCase):
                 self.assertEqual(saved_df.at[0, 'ou_result'], 'WIN')  # 210 > 205
                 self.assertEqual(saved_df.at[0, 'sp_result'], 'WIN')  # Home margin +10 covers -5.5
                 self.assertEqual(saved_df.at[0, 'verdict_result'], 'WIN')
+                self.assertIn('result_available_at', saved_df.columns)
+                self.assertIn('graded_at', saved_df.columns)
+                self.assertFalse(pd.isna(saved_df.at[0, 'result_available_at']))
+                self.assertFalse(pd.isna(saved_df.at[0, 'graded_at']))
 
 
 
@@ -317,7 +321,8 @@ class TestPredictionTracker(unittest.TestCase):
             'sp_edge_vs_open', 'sp_edge_vs_current', 'sp_is_actionable', 'sp_suppressed_reason',
             'ou_pick_side', 'ou_pick_prob', 'ou_anchor_line', 'ou_current_line',
             'ou_edge_vs_open', 'ou_edge_vs_current', 'ou_is_actionable', 'ou_suppressed_reason',
-            'gate_version', 'data_quality_flags'
+            'gate_version', 'data_quality_flags',
+            'result_available_at', 'graded_at'
         ]
         for col in expected_cols:
             self.assertIn(col, LEDGER_COLUMNS)

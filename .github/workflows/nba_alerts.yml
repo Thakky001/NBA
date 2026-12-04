@@ -50,6 +50,7 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/raw/
+          if [ -d data/snapshots ]; then git add data/snapshots/; fi
           if ! git diff --staged --quiet; then
             git commit -m "chore: record alerted games ledger [skip ci]"
             git pull --rebase origin main || git rebase --abort

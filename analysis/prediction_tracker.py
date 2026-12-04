@@ -96,7 +96,10 @@ LEDGER_COLUMNS = [
     'ou_published_recommendation',
     'ou_published_result',
     'published_at',
-    'record_source'
+    'record_source',
+    # Audit timestamps. Blank on legacy rows that predate the columns.
+    'result_available_at',
+    'graded_at'
 ]
 
 
@@ -124,7 +127,8 @@ STRING_COLUMNS = [
     'gate_version', 'data_quality_flags',
     'sp_publish_reason', 'sp_published_recommendation', 'sp_published_result',
     'ou_publish_reason', 'ou_published_recommendation', 'ou_published_result',
-    'published_at', 'record_source'
+    'published_at', 'record_source',
+    'result_available_at', 'graded_at'
 ]
 
 
@@ -634,7 +638,9 @@ def record_slate_predictions(
             'ou_published_recommendation': ou_gate['published_recommendation'],
             'ou_published_result': None,
             'published_at': published_at,
-            'record_source': record_source
+            'record_source': record_source,
+            'result_available_at': None,
+            'graded_at': None
         })
         existing_gids.add(gid)
 
@@ -652,6 +658,8 @@ def grade_finished_games(scoreboard_df: pd.DataFrame) -> int:
 
     Matches game_id with completed games (STATUS_FINAL) in scoreboard_df,
     computes actual total & margin, and evaluates WIN / LOSS / PUSH.
+    Records when the final score was first observed (``result_available_at``)
+    and when the row was last graded (``graded_at``) for audit purposes.
 
     Returns:
         int: Number of newly graded predictions.
@@ -700,6 +708,7 @@ def grade_finished_games(scoreboard_df: pd.DataFrame) -> int:
     )
 
     graded_count = 0
+    grade_ts = datetime.now(timezone.utc).isoformat()
     for idx, row in ledger_df.iterrows():
         gid = str(row['game_id'])
         if gid in final_games and (row['status'] != 'GRADED' or pd.isna(row['ou_result'])):
@@ -738,6 +747,9 @@ def grade_finished_games(scoreboard_df: pd.DataFrame) -> int:
             ledger_df.at[idx, 'sp_published_result'] = sp_pub_res
             ledger_df.at[idx, 'ou_published_result'] = ou_pub_res
             ledger_df.at[idx, 'status'] = 'GRADED'
+            if _is_blank(row.get('result_available_at')):
+                ledger_df.at[idx, 'result_available_at'] = grade_ts
+            ledger_df.at[idx, 'graded_at'] = grade_ts
             graded_count += 1
 
     if graded_count > 0 or missing_publication:
