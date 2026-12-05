@@ -394,5 +394,7 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910086,2026-12-04T00:30Z,STATUS_FINAL,4,0.0,Final,2,Miami Heat,14,125,Washington Wizards,27,121,,,,,Kaseya Center
 401910087,2026-12-04T01:00Z,STATUS_FINAL,4,0.0,Final,2,Chicago Bulls,4,104,Cleveland Cavaliers,5,116,,,,,United Center
 401910089,2026-12-04T03:00Z,STATUS_FINAL,4,12:00,Final,2,Portland Trail Blazers,22,118,Utah Jazz,26,109,,,,,Moda Center
-401909450,2026-12-05T00:00Z,STATUS_SCHEDULED,0,0.0,"Fri, December 4th at 7:00 PM EST",2,Atlanta Hawks,1,0,Philadelphia 76ers,20,0,PHI -1.5,227.5,,,State Farm Arena
-401909451,2026-12-05T02:30Z,STATUS_SCHEDULED,0,0.0,"Fri, December 4th at 9:30 PM EST",2,Dallas Mavericks,6,0,San Antonio Spurs,24,0,SA -8.5,224.5,,,American Airlines Center
+401909450,2026-12-05T00:00Z,STATUS_FINAL,4,0.0,Final,2,Atlanta Hawks,1,107,Philadelphia 76ers,20,98,,,,,State Farm Arena
+401909451,2026-12-05T02:30Z,STATUS_HALFTIME,2,0.0,Halftime,2,Dallas Mavericks,6,48,San Antonio Spurs,24,63,,,,,American Airlines Center
+401909452,2026-12-06T00:30Z,STATUS_SCHEDULED,0,0.0,"Sat, December 5th at 7:30 PM EST",2,Detroit Pistons,8,0,Boston Celtics,2,0,BOS -4.5,206.5,,,Little Caesars Arena
+401909453,2026-12-06T03:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 5th at 10:00 PM EST",2,Portland Trail Blazers,22,0,Memphis Grizzlies,29,0,POR -3.5,224.5,,,Moda Center
