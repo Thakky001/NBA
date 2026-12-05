@@ -1,4 +1,5 @@
 team_name,player_name,status,detail,side,type,return_date
+Atlanta Hawks,Luguentz Dort,Out,Bruise,Left,Shoulder,2026-12-12
 Atlanta Hawks,Asa Newell,Out,,Left,Toe,2027-03-17
 Atlanta Hawks,CJ McCollum,Out,Strain,Left,Calf,2026-12-19
 Atlanta Hawks,Mouhamed Gueye,Out,Fracture,Left,Foot,2026-12-12
@@ -12,9 +13,8 @@ Chicago Bulls,Caleb Wilson,Out,,Right,Hand,2026-12-13
 Cleveland Cavaliers,Norchad Omier,Out,Surgery,,Foot,2027-01-13
 Cleveland Cavaliers,Nae'Qwan Tomlin,Out,,,Back,2026-12-15
 Cleveland Cavaliers,Evan Mobley,Out,Sprain,Left,Toe,2026-12-10
-Dallas Mavericks,Marcus Sasser,Day-To-Day,,Left,Leg,2026-12-04
-Dallas Mavericks,Caleb Martin,Day-To-Day,Sprain,Left,Ankle,2026-12-04
-Dallas Mavericks,Tobi Lawal,Out,Strain,Right,Groin,2026-12-04
+Dallas Mavericks,Marcus Sasser,Out,,Left,Leg,2026-12-14
+Dallas Mavericks,Caleb Martin,Out,Sprain,Left,Ankle,2026-12-14
 Dallas Mavericks,Tarik Biberovic,Out,Inflammation,Right,Heel,2026-12-19
 Dallas Mavericks,Dereck Lively II,Out,Surgery,Right,Foot,2026-12-14
 Dallas Mavericks,Sergio de Larrea,Out,Strain,Right,Knee,2026-12-14
@@ -75,9 +75,10 @@ Philadelphia 76ers,Jaylen Brown,Out,,Left,Hamstring,2026-12-08
 Philadelphia 76ers,Ariel Hukporti,Out,Surgery,Right,Achilles,2027-10-01
 Phoenix Suns,Dejounte Murray,Out,,,Ankle,2026-12-06
 Phoenix Suns,Mark Williams,Out,Surgery,Left,Shoulder,2027-02-03
+Portland Trail Blazers,Yang Hansen,Out,Sprain,Left,Ankle,2026-12-12
 Portland Trail Blazers,Robert Williams III,Out,,,Illness,2026-12-05
-Portland Trail Blazers,Yang Hansen,Out,Sprain,Left,Ankle,2026-12-05
-Portland Trail Blazers,Damian Lillard,Out,Soreness,Right,Calf,2026-12-05
+Portland Trail Blazers,Jrue Holiday,Day-To-Day,Soreness,Left,Shoulder,2026-12-05
+Portland Trail Blazers,Damian Lillard,Out,Soreness,Right,Calf,2026-12-12
 Portland Trail Blazers,Vit Krejci,Out,,Left,Ankle,2027-01-12
 Portland Trail Blazers,Shaedon Sharpe,Out,Surgery,Right,Knee,2027-03-02
 Sacramento Kings,Zach LaVine,Out,Soreness,Right,Knee,2026-12-16
