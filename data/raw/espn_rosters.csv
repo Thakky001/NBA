@@ -269,7 +269,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4432810,Isaiah Stewart,28,Center,"6' 8""",250 lbs,25,7.0,Washington,29,Memphis Grizzlies
 5112087,Jaylen Wells,0,Forward,"6' 7""",206 lbs,23,3.0,Washington State,29,Memphis Grizzlies
 4066261,Bam Adebayo,13,Center,"6' 9""",260 lbs,29,10.0,Kentucky,14,Miami Heat
-3032977,Giannis Antetokounmpo,7,Forward,"6' 11""",243 lbs,31,14.0,,14,Miami Heat
+3032977,Giannis Antetokounmpo,7,Forward,"6' 11""",243 lbs,32,14.0,,14,Miami Heat
 5107157,Ryan Conwell,4,Guard,"6' 3""",220 lbs,22,0.0,Louisville,14,Miami Heat
 4837356,Tre Donaldson,24,Guard,"6' 2""",210 lbs,22,0.0,Miami,14,Miami Heat
 3899664,Simone Fontecchio,0,Forward,"6' 7""",220 lbs,30,5.0,,14,Miami Heat
@@ -492,7 +492,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 3134908,Jakob Poeltl,19,Center,"7' 0""",253 lbs,31,11.0,Utah,28,Toronto Raptors
 4395724,Immanuel Quickley,5,Guard,"6' 2""",190 lbs,27,7.0,Kentucky,28,Toronto Raptors
 4432241,Jamal Shead,23,Guard,"6' 1""",200 lbs,24,3.0,Houston,28,Toronto Raptors
-4397784,Malachi Smith,18,Guard,"6' 4""",205 lbs,26,2.0,Gonzaga,28,Toronto Raptors
+4397784,Malachi Smith,18,Guard,"6' 4""",205 lbs,27,2.0,Gonzaga,28,Toronto Raptors
 4684272,Ja'Kobe Walter,14,Guard,"6' 4""",180 lbs,22,3.0,Baylor,28,Toronto Raptors
 4684682,Jonas Aidoo,13,Center,"6' 11""",240 lbs,23,0.0,Arkansas,26,Utah Jazz
 4873138,Ace Bailey,19,Guard,"6' 9""",200 lbs,20,2.0,Rutgers,26,Utah Jazz

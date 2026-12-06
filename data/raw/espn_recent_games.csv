@@ -395,12 +395,12 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910089,2026-12-04T03:00Z,STATUS_FINAL,4,12:00,Final,2,Portland Trail Blazers,22,118,Utah Jazz,26,109,,,,,Moda Center
 401909450,2026-12-05T00:00Z,STATUS_FINAL,4,0.0,Final,2,Atlanta Hawks,1,107,Philadelphia 76ers,20,98,,,,,State Farm Arena
 401909451,2026-12-05T02:30Z,STATUS_FINAL,4,0.0,Final,2,Dallas Mavericks,6,122,San Antonio Spurs,24,129,,,,,American Airlines Center
-401909452,2026-12-06T00:30Z,STATUS_FINAL,4,0.0,Final,2,Detroit Pistons,8,103,Boston Celtics,2,117,,,,,Little Caesars Arena
-401909453,2026-12-06T03:00Z,STATUS_END_PERIOD,1,0.0,End of 1st Quarter,2,Portland Trail Blazers,22,23,Memphis Grizzlies,29,19,,,,,Moda Center
-401937096,2026-12-06T20:30Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 3:30 PM EST",2,Houston Rockets,10,0,Phoenix Suns,21,0,HOU -9.5,221.5,,,Toyota Center (Houston)
-401937097,2026-12-06T22:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 5:00 PM EST",2,Utah Jazz,26,0,Milwaukee Bucks,15,0,UTAH -3.5,229.5,,,Delta Center
-401937098,2026-12-06T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 6:00 PM EST",2,Cleveland Cavaliers,5,0,Orlando Magic,19,0,CLE -2.5,221.5,,,Rocket Arena
-401937099,2026-12-06T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 6:00 PM EST",2,New York Knicks,18,0,Washington Wizards,27,0,NY -10.5,218.5,,,Madison Square Garden
-401937100,2026-12-07T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 7:00 PM EST",2,Minnesota Timberwolves,16,0,LA Clippers,12,0,MIN -7.5,218.5,,,Target Center
-401937101,2026-12-07T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 7:00 PM EST",2,Oklahoma City Thunder,25,0,Los Angeles Lakers,13,0,LAL -2.5,224.5,,,Paycom Center
-401937102,2026-12-07T02:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 9:00 PM EST",2,Denver Nuggets,7,0,Sacramento Kings,23,0,DEN -13.5,229.5,,,Ball Arena
+401909452,2026-12-06T00:30Z,STATUS_FINAL,4,12:00,Final,2,Detroit Pistons,8,103,Boston Celtics,2,117,,,,,Little Caesars Arena
+401909453,2026-12-06T03:00Z,STATUS_FINAL,4,12:00,Final,2,Portland Trail Blazers,22,88,Memphis Grizzlies,29,102,,,,,Moda Center
+401937096,2026-12-06T20:30Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 3:30 PM EST",2,Houston Rockets,10,0,Phoenix Suns,21,0,HOU -9.5,220.5,,,Toyota Center (Houston)
+401937097,2026-12-06T22:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 5:00 PM EST",2,Utah Jazz,26,0,Milwaukee Bucks,15,0,UTAH -3.5,231.5,,,Delta Center
+401937098,2026-12-06T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 6:00 PM EST",2,Cleveland Cavaliers,5,0,Orlando Magic,19,0,CLE -1.5,222.5,,,Rocket Arena
+401937099,2026-12-06T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 6:00 PM EST",2,New York Knicks,18,0,Washington Wizards,27,0,NY -9.5,216.5,,,Madison Square Garden
+401937100,2026-12-07T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 7:00 PM EST",2,Minnesota Timberwolves,16,0,LA Clippers,12,0,MIN -8.5,215.5,,,Target Center
+401937101,2026-12-07T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 7:00 PM EST",2,Oklahoma City Thunder,25,0,Los Angeles Lakers,13,0,OKC -1.5,223.5,,,Paycom Center
+401937102,2026-12-07T02:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 6th at 9:00 PM EST",2,Denver Nuggets,7,0,Sacramento Kings,23,0,DEN -14.5,230.5,,,Ball Arena
