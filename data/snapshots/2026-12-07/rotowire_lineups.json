@@ -46,7 +46,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -95,7 +95,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -133,7 +133,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -171,7 +171,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Milwaukee Bucks": {
     "team": "Milwaukee Bucks",
@@ -215,7 +215,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "MIL": {
     "team": "Milwaukee Bucks",
@@ -259,7 +259,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -318,7 +318,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -377,7 +377,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -385,8 +385,8 @@
     "opponent": "Cleveland Cavaliers",
     "opponent_abbr": "CLE",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jalen Suggs",
@@ -436,7 +436,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -444,8 +444,8 @@
     "opponent": "Cleveland Cavaliers",
     "opponent_abbr": "CLE",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jalen Suggs",
@@ -495,7 +495,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -503,8 +503,8 @@
     "opponent": "Orlando Magic",
     "opponent_abbr": "ORL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "James Harden",
@@ -529,23 +529,18 @@
       {
         "name": "Jarrett Allen",
         "position": "C",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Jarrett Allen",
-        "position": "C",
-        "status": "Toss Up To Play"
+        "name": "Evan Mobley",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       },
       {
         "name": "Meleek Thomas",
         "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Evan Mobley",
-        "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
@@ -554,7 +549,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -562,8 +557,8 @@
     "opponent": "Orlando Magic",
     "opponent_abbr": "ORL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "James Harden",
@@ -588,23 +583,18 @@
       {
         "name": "Jarrett Allen",
         "position": "C",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Jarrett Allen",
-        "position": "C",
-        "status": "Toss Up To Play"
+        "name": "Evan Mobley",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       },
       {
         "name": "Meleek Thomas",
         "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Evan Mobley",
-        "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
@@ -613,7 +603,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -621,8 +611,8 @@
     "opponent": "New York Knicks",
     "opponent_abbr": "NYK",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Trae Young",
@@ -672,7 +662,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -680,8 +670,8 @@
     "opponent": "New York Knicks",
     "opponent_abbr": "NYK",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Trae Young",
@@ -731,7 +721,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -739,8 +729,8 @@
     "opponent": "Washington Wizards",
     "opponent_abbr": "WAS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jalen Brunson",
@@ -748,7 +738,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Landry Shamet",
+        "name": "Josh Hart",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -758,7 +748,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Josh Hart",
+        "name": "Mohamed Diawara",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -780,7 +770,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -788,8 +778,8 @@
     "opponent": "Washington Wizards",
     "opponent_abbr": "WAS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jalen Brunson",
@@ -797,7 +787,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Landry Shamet",
+        "name": "Josh Hart",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -807,7 +797,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Josh Hart",
+        "name": "Mohamed Diawara",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -829,7 +819,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -883,7 +873,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -937,7 +927,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -949,7 +939,7 @@
     "is_confirmed": false,
     "starters": [
       {
-        "name": "Terrence Shannon",
+        "name": "Bones Hyland",
         "position": "PG",
         "status": "Very Likely To Play"
       },
@@ -959,14 +949,14 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jonathan Kuminga",
+        "name": "Terrence Shannon",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaden McDaniels",
+        "name": "Jonathan Kuminga",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Rudy Gobert",
@@ -975,11 +965,6 @@
       }
     ],
     "injuries": [
-      {
-        "name": "Jaden McDaniels",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "LaMelo Ball",
         "position": "G",
@@ -999,9 +984,14 @@
         "name": "Anthony Edwards",
         "position": "G",
         "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Jaden McDaniels",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -1013,7 +1003,7 @@
     "is_confirmed": false,
     "starters": [
       {
-        "name": "Terrence Shannon",
+        "name": "Bones Hyland",
         "position": "PG",
         "status": "Very Likely To Play"
       },
@@ -1023,14 +1013,14 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jonathan Kuminga",
+        "name": "Terrence Shannon",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaden McDaniels",
+        "name": "Jonathan Kuminga",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Rudy Gobert",
@@ -1039,11 +1029,6 @@
       }
     ],
     "injuries": [
-      {
-        "name": "Jaden McDaniels",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "LaMelo Ball",
         "position": "G",
@@ -1063,9 +1048,14 @@
         "name": "Anthony Edwards",
         "position": "G",
         "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Jaden McDaniels",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Los Angeles Lakers": {
     "team": "Los Angeles Lakers",
@@ -1103,7 +1093,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "LAL": {
     "team": "Los Angeles Lakers",
@@ -1141,7 +1131,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -1205,7 +1195,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -1269,7 +1259,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Sacramento Kings": {
     "team": "Sacramento Kings",
@@ -1318,7 +1308,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "SAC": {
     "team": "Sacramento Kings",
@@ -1367,7 +1357,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -1411,7 +1401,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -1455,6 +1445,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 21:46:13"
+    "scraped_at": "2026-12-06 22:46:11"
   }
 }
