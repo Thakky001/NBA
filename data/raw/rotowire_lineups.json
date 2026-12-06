@@ -5,8 +5,8 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -14,7 +14,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Hugo Gonzalez",
+        "name": "Jordan Walsh",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -35,7 +35,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -43,8 +43,8 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -52,7 +52,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Hugo Gonzalez",
+        "name": "Jordan Walsh",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -73,7 +73,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -81,8 +81,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -112,6 +112,11 @@
     ],
     "injuries": [
       {
+        "name": "Paul Reed",
+        "position": "C",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Cade Cunningham",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -122,12 +127,17 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Javonte Green",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Taurean Prince",
         "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -135,8 +145,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -166,6 +176,11 @@
     ],
     "injuries": [
       {
+        "name": "Paul Reed",
+        "position": "C",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Cade Cunningham",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -176,12 +191,17 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Javonte Green",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Taurean Prince",
         "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   },
   "Memphis Grizzlies": {
     "team": "Memphis Grizzlies",
@@ -240,7 +260,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   },
   "MEM": {
     "team": "Memphis Grizzlies",
@@ -299,7 +319,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   },
   "Portland Trail Blazers": {
     "team": "Portland Trail Blazers",
@@ -363,7 +383,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -427,6 +447,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 00:16:12"
+    "scraped_at": "2026-12-06 02:46:07"
   }
 }
