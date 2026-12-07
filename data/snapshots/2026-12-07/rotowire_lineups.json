@@ -46,7 +46,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -95,7 +95,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -133,7 +133,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -171,7 +171,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Milwaukee Bucks": {
     "team": "Milwaukee Bucks",
@@ -215,7 +215,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "MIL": {
     "team": "Milwaukee Bucks",
@@ -259,7 +259,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -298,6 +298,11 @@
     ],
     "injuries": [
       {
+        "name": "Svi Mykhailiuk",
+        "position": "G",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Josh Green",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -311,14 +316,9 @@
         "name": "Lauri Markkanen",
         "position": "F",
         "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Svi Mykhailiuk",
-        "position": "G",
-        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -357,6 +357,11 @@
     ],
     "injuries": [
       {
+        "name": "Svi Mykhailiuk",
+        "position": "G",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Josh Green",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -370,14 +375,9 @@
         "name": "Lauri Markkanen",
         "position": "F",
         "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Svi Mykhailiuk",
-        "position": "G",
-        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -436,7 +436,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -495,7 +495,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -549,7 +549,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -603,7 +603,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -662,7 +662,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -721,7 +721,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -770,7 +770,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -819,7 +819,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -873,7 +873,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -927,7 +927,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -991,7 +991,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -1055,7 +1055,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Los Angeles Lakers": {
     "team": "Los Angeles Lakers",
@@ -1092,8 +1092,14 @@
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-12-06 23:46:12"
+    "injuries": [
+      {
+        "name": "Luka Doncic",
+        "position": "G",
+        "status": "Very Likely To Play"
+      }
+    ],
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "LAL": {
     "team": "Los Angeles Lakers",
@@ -1130,8 +1136,14 @@
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-12-06 23:46:12"
+    "injuries": [
+      {
+        "name": "Luka Doncic",
+        "position": "G",
+        "status": "Very Likely To Play"
+      }
+    ],
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -1195,7 +1207,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -1259,7 +1271,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Sacramento Kings": {
     "team": "Sacramento Kings",
@@ -1267,8 +1279,8 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Darius Acuff",
@@ -1276,17 +1288,17 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Emanuel Sharp",
+        "name": "De'Andre Hunter",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "De'Andre Hunter",
+        "name": "Keegan Murray",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Keegan Murray",
+        "name": "Precious Achiuwa",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -1308,7 +1320,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "SAC": {
     "team": "Sacramento Kings",
@@ -1316,8 +1328,8 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Darius Acuff",
@@ -1325,17 +1337,17 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Emanuel Sharp",
+        "name": "De'Andre Hunter",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "De'Andre Hunter",
+        "name": "Keegan Murray",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Keegan Murray",
+        "name": "Precious Achiuwa",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -1357,7 +1369,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -1365,8 +1377,8 @@
     "opponent": "Sacramento Kings",
     "opponent_abbr": "SAC",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -1401,7 +1413,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -1409,8 +1421,8 @@
     "opponent": "Sacramento Kings",
     "opponent_abbr": "SAC",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -1445,6 +1457,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-06 23:46:12"
+    "scraped_at": "2026-12-07 01:46:08"
   }
 }
