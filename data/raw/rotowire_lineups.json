@@ -1,1462 +1,816 @@
 {
-  "Phoenix Suns": {
-    "team": "Phoenix Suns",
-    "abbreviation": "PHX",
-    "opponent": "Houston Rockets",
-    "opponent_abbr": "HOU",
+  "Miami Heat": {
+    "team": "Miami Heat",
+    "abbreviation": "MIA",
+    "opponent": "Indiana Pacers",
+    "opponent_abbr": "IND",
     "is_home": false,
     "lineup_status": "Confirmed",
     "is_confirmed": true,
     "starters": [
       {
-        "name": "Collin Gillespie",
+        "name": "Davion Mitchell",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Devin Booker",
+        "name": "Klay Thompson",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Dillon Brooks",
+        "name": "Pelle Larsson",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Miles Bridges",
+        "name": "Bobby Portis",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Khaman Maluach",
+        "name": "Bam Adebayo",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Dejounte Murray",
-        "position": "G",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Mark Williams",
-        "position": "C",
+        "name": "Giannis Antetokounmpo",
+        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "PHX": {
-    "team": "Phoenix Suns",
-    "abbreviation": "PHX",
-    "opponent": "Houston Rockets",
-    "opponent_abbr": "HOU",
+  "MIA": {
+    "team": "Miami Heat",
+    "abbreviation": "MIA",
+    "opponent": "Indiana Pacers",
+    "opponent_abbr": "IND",
     "is_home": false,
     "lineup_status": "Confirmed",
     "is_confirmed": true,
     "starters": [
       {
-        "name": "Collin Gillespie",
+        "name": "Davion Mitchell",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Devin Booker",
+        "name": "Klay Thompson",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Dillon Brooks",
+        "name": "Pelle Larsson",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Miles Bridges",
+        "name": "Bobby Portis",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Khaman Maluach",
+        "name": "Bam Adebayo",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Dejounte Murray",
-        "position": "G",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Mark Williams",
-        "position": "C",
+        "name": "Giannis Antetokounmpo",
+        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "Houston Rockets": {
-    "team": "Houston Rockets",
-    "abbreviation": "HOU",
-    "opponent": "Phoenix Suns",
-    "opponent_abbr": "PHX",
+  "Indiana Pacers": {
+    "team": "Indiana Pacers",
+    "abbreviation": "IND",
+    "opponent": "Miami Heat",
+    "opponent_abbr": "MIA",
     "is_home": true,
     "lineup_status": "Confirmed",
     "is_confirmed": true,
     "starters": [
       {
-        "name": "Fred VanVleet",
+        "name": "Tyrese Haliburton",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Amen Thompson",
+        "name": "Andrew Nembhard",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kevin Durant",
+        "name": "Aaron Nesmith",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jabari Smith",
+        "name": "Pascal Siakam",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Alperen Sengun",
+        "name": "Ivica Zubac",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-12-07 01:46:08"
+    "injuries": [
+      {
+        "name": "Johnny Furphy",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Quenton Jackson",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Ben Sheppard",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      }
+    ],
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "HOU": {
-    "team": "Houston Rockets",
-    "abbreviation": "HOU",
-    "opponent": "Phoenix Suns",
-    "opponent_abbr": "PHX",
+  "IND": {
+    "team": "Indiana Pacers",
+    "abbreviation": "IND",
+    "opponent": "Miami Heat",
+    "opponent_abbr": "MIA",
     "is_home": true,
     "lineup_status": "Confirmed",
     "is_confirmed": true,
     "starters": [
       {
-        "name": "Fred VanVleet",
+        "name": "Tyrese Haliburton",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Amen Thompson",
+        "name": "Andrew Nembhard",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kevin Durant",
+        "name": "Aaron Nesmith",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jabari Smith",
+        "name": "Pascal Siakam",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Alperen Sengun",
+        "name": "Ivica Zubac",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
-    "injuries": [],
-    "scraped_at": "2026-12-07 01:46:08"
+    "injuries": [
+      {
+        "name": "Johnny Furphy",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Quenton Jackson",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Ben Sheppard",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      }
+    ],
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "Milwaukee Bucks": {
-    "team": "Milwaukee Bucks",
-    "abbreviation": "MIL",
-    "opponent": "Utah Jazz",
-    "opponent_abbr": "UTA",
+  "Charlotte Hornets": {
+    "team": "Charlotte Hornets",
+    "abbreviation": "CHA",
+    "opponent": "Toronto Raptors",
+    "opponent_abbr": "TOR",
     "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Ryan Rollins",
+        "name": "Coby White",
         "position": "PG",
-        "status": "Very Likely To Play"
+        "status": "Toss Up To Play"
       },
       {
-        "name": "Tyler Herro",
+        "name": "Grayson Allen",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaime Jaquez",
+        "name": "Brandon Miller",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kyle Kuzma",
+        "name": "Naz Reid",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kel'el Ware",
+        "name": "Moussa Diabate",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Myles Turner",
-        "position": "C",
+        "name": "Kon Knueppel",
+        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "MIL": {
-    "team": "Milwaukee Bucks",
-    "abbreviation": "MIL",
-    "opponent": "Utah Jazz",
-    "opponent_abbr": "UTA",
+  "CHA": {
+    "team": "Charlotte Hornets",
+    "abbreviation": "CHA",
+    "opponent": "Toronto Raptors",
+    "opponent_abbr": "TOR",
     "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Ryan Rollins",
+        "name": "Coby White",
         "position": "PG",
-        "status": "Very Likely To Play"
+        "status": "Toss Up To Play"
       },
       {
-        "name": "Tyler Herro",
+        "name": "Grayson Allen",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaime Jaquez",
+        "name": "Brandon Miller",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kyle Kuzma",
+        "name": "Naz Reid",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kel'el Ware",
+        "name": "Moussa Diabate",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Myles Turner",
-        "position": "C",
+        "name": "Kon Knueppel",
+        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "Utah Jazz": {
-    "team": "Utah Jazz",
-    "abbreviation": "UTA",
-    "opponent": "Milwaukee Bucks",
-    "opponent_abbr": "MIL",
+  "Toronto Raptors": {
+    "team": "Toronto Raptors",
+    "abbreviation": "TOR",
+    "opponent": "Charlotte Hornets",
+    "opponent_abbr": "CHA",
     "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Keyonte George",
+        "name": "Immanuel Quickley",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Darryn Peterson",
+        "name": "Ja'Kobe Walter",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Brice Sensabaugh",
+        "name": "Allen Graves",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Ace Bailey",
+        "name": "Scottie Barnes",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jusuf Nurkic",
+        "name": "Jakob Poeltl",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Svi Mykhailiuk",
-        "position": "G",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Josh Green",
+        "name": "RJ Barrett",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Jaren Jackson",
-        "position": "F",
+        "name": "Trayce Jackson-Davis",
+        "position": "C",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Lauri Markkanen",
+        "name": "Kawhi Leonard",
         "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "UTA": {
-    "team": "Utah Jazz",
-    "abbreviation": "UTA",
-    "opponent": "Milwaukee Bucks",
-    "opponent_abbr": "MIL",
+  "TOR": {
+    "team": "Toronto Raptors",
+    "abbreviation": "TOR",
+    "opponent": "Charlotte Hornets",
+    "opponent_abbr": "CHA",
     "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Keyonte George",
+        "name": "Immanuel Quickley",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Darryn Peterson",
+        "name": "Ja'Kobe Walter",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Brice Sensabaugh",
+        "name": "Allen Graves",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Ace Bailey",
+        "name": "Scottie Barnes",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jusuf Nurkic",
+        "name": "Jakob Poeltl",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Svi Mykhailiuk",
-        "position": "G",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Josh Green",
+        "name": "RJ Barrett",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Jaren Jackson",
-        "position": "F",
+        "name": "Trayce Jackson-Davis",
+        "position": "C",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Lauri Markkanen",
+        "name": "Kawhi Leonard",
         "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "Orlando Magic": {
-    "team": "Orlando Magic",
-    "abbreviation": "ORL",
-    "opponent": "Cleveland Cavaliers",
-    "opponent_abbr": "CLE",
+  "Golden State Warriors": {
+    "team": "Golden State Warriors",
+    "abbreviation": "GSW",
+    "opponent": "New Orleans Pelicans",
+    "opponent_abbr": "NOP",
     "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Jalen Suggs",
+        "name": "Stephen Curry",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Desmond Bane",
+        "name": "Brandin Podziemski",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Franz Wagner",
+        "name": "Yaxel Lendeborg",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Wendell Carter",
+        "name": "Draymond Green",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Goga Bitadze",
+        "name": "Charles Bassey",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Paolo Banchero",
+        "name": "Jimmy Butler",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Jonathan Isaac",
+        "name": "Moses Moody",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Izaiyah Nelson",
+        "name": "Gary Payton",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Kristaps Porzingis",
         "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Noah Penda",
-        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "ORL": {
-    "team": "Orlando Magic",
-    "abbreviation": "ORL",
-    "opponent": "Cleveland Cavaliers",
-    "opponent_abbr": "CLE",
+  "GSW": {
+    "team": "Golden State Warriors",
+    "abbreviation": "GSW",
+    "opponent": "New Orleans Pelicans",
+    "opponent_abbr": "NOP",
     "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Jalen Suggs",
+        "name": "Stephen Curry",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Desmond Bane",
+        "name": "Brandin Podziemski",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Franz Wagner",
+        "name": "Yaxel Lendeborg",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Wendell Carter",
+        "name": "Draymond Green",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Goga Bitadze",
+        "name": "Charles Bassey",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Paolo Banchero",
+        "name": "Jimmy Butler",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Jonathan Isaac",
+        "name": "Moses Moody",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Izaiyah Nelson",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Noah Penda",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "Cleveland Cavaliers": {
-    "team": "Cleveland Cavaliers",
-    "abbreviation": "CLE",
-    "opponent": "Orlando Magic",
-    "opponent_abbr": "ORL",
-    "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "James Harden",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Donovan Mitchell",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jaylon Tyson",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Peyton Watson",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jarrett Allen",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Evan Mobley",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Meleek Thomas",
+        "name": "Gary Payton",
         "position": "G",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Nae'Qwan Tomlin",
-        "position": "F",
+        "name": "Kristaps Porzingis",
+        "position": "C",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "CLE": {
-    "team": "Cleveland Cavaliers",
-    "abbreviation": "CLE",
-    "opponent": "Orlando Magic",
-    "opponent_abbr": "ORL",
+  "New Orleans Pelicans": {
+    "team": "New Orleans Pelicans",
+    "abbreviation": "NOP",
+    "opponent": "Golden State Warriors",
+    "opponent_abbr": "GSW",
     "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "James Harden",
+        "name": "Jeremiah Fears",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Donovan Mitchell",
+        "name": "Trey Murphy",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaylon Tyson",
+        "name": "Herbert Jones",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Peyton Watson",
+        "name": "Zion Williamson",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jarrett Allen",
+        "name": "Yves Missi",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Evan Mobley",
+        "name": "Bennedict Mathurin",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Meleek Thomas",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Nae'Qwan Tomlin",
-        "position": "F",
+        "name": "Karlo Matkovic",
+        "position": "C",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "Washington Wizards": {
-    "team": "Washington Wizards",
-    "abbreviation": "WAS",
-    "opponent": "New York Knicks",
-    "opponent_abbr": "NYK",
+  "NOP": {
+    "team": "New Orleans Pelicans",
+    "abbreviation": "NOP",
+    "opponent": "Golden State Warriors",
+    "opponent_abbr": "GSW",
+    "is_home": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
+    "starters": [
+      {
+        "name": "Jeremiah Fears",
+        "position": "PG",
+        "status": "Very Likely To Play"
+      },
+      {
+        "name": "Trey Murphy",
+        "position": "SG",
+        "status": "Very Likely To Play"
+      },
+      {
+        "name": "Herbert Jones",
+        "position": "SF",
+        "status": "Very Likely To Play"
+      },
+      {
+        "name": "Zion Williamson",
+        "position": "PF",
+        "status": "Very Likely To Play"
+      },
+      {
+        "name": "Yves Missi",
+        "position": "C",
+        "status": "Very Likely To Play"
+      }
+    ],
+    "injuries": [
+      {
+        "name": "Bennedict Mathurin",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Karlo Matkovic",
+        "position": "C",
+        "status": "Very Unlikely To Play"
+      }
+    ],
+    "scraped_at": "2026-12-07 23:46:11"
+  },
+  "Brooklyn Nets": {
+    "team": "Brooklyn Nets",
+    "abbreviation": "BKN",
+    "opponent": "Chicago Bulls",
+    "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Trae Young",
+        "name": "Mikel Brown",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kyshawn George",
+        "name": "Michael Porter",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "AJ Dybantsa",
+        "name": "Danny Wolf",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Anthony Davis",
+        "name": "Julius Randle",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Alex Sarr",
+        "name": "Day'Ron Sharpe",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Deandre Ayton",
+        "name": "Nolan Traore",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Moritz Wagner",
         "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Justin Champagnie",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Tristan Vukcevic",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jamir Watkins",
-        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "WAS": {
-    "team": "Washington Wizards",
-    "abbreviation": "WAS",
-    "opponent": "New York Knicks",
-    "opponent_abbr": "NYK",
+  "BKN": {
+    "team": "Brooklyn Nets",
+    "abbreviation": "BKN",
+    "opponent": "Chicago Bulls",
+    "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Trae Young",
+        "name": "Mikel Brown",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kyshawn George",
+        "name": "Michael Porter",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "AJ Dybantsa",
+        "name": "Danny Wolf",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Anthony Davis",
+        "name": "Julius Randle",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Alex Sarr",
+        "name": "Day'Ron Sharpe",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "Deandre Ayton",
+        "name": "Nolan Traore",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Moritz Wagner",
         "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Justin Champagnie",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Tristan Vukcevic",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jamir Watkins",
-        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "New York Knicks": {
-    "team": "New York Knicks",
-    "abbreviation": "NYK",
-    "opponent": "Washington Wizards",
-    "opponent_abbr": "WAS",
+  "Chicago Bulls": {
+    "team": "Chicago Bulls",
+    "abbreviation": "CHI",
+    "opponent": "Brooklyn Nets",
+    "opponent_abbr": "BKN",
     "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Jalen Brunson",
+        "name": "Tre Jones",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Josh Hart",
+        "name": "Buddy Hield",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Mikal Bridges",
+        "name": "Isaac Okoro",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Mohamed Diawara",
+        "name": "Matas Buzelis",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Karl-Anthony Towns",
+        "name": "Jalen Smith",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "OG Anunoby",
-        "position": "F",
+        "name": "Josh Giddey",
+        "position": "G",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Jordan Clarkson",
+        "name": "Norman Powell",
         "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Caleb Wilson",
+        "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   },
-  "NYK": {
-    "team": "New York Knicks",
-    "abbreviation": "NYK",
-    "opponent": "Washington Wizards",
-    "opponent_abbr": "WAS",
+  "CHI": {
+    "team": "Chicago Bulls",
+    "abbreviation": "CHI",
+    "opponent": "Brooklyn Nets",
+    "opponent_abbr": "BKN",
     "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
+    "lineup_status": "Expected",
+    "is_confirmed": false,
     "starters": [
       {
-        "name": "Jalen Brunson",
+        "name": "Tre Jones",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Josh Hart",
+        "name": "Buddy Hield",
         "position": "SG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Mikal Bridges",
+        "name": "Isaac Okoro",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Mohamed Diawara",
+        "name": "Matas Buzelis",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Karl-Anthony Towns",
+        "name": "Jalen Smith",
         "position": "C",
         "status": "Very Likely To Play"
       }
     ],
     "injuries": [
       {
-        "name": "OG Anunoby",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jordan Clarkson",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "Los Angeles Clippers": {
-    "team": "Los Angeles Clippers",
-    "abbreviation": "LAC",
-    "opponent": "Minnesota Timberwolves",
-    "opponent_abbr": "MIN",
-    "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Darius Garland",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Brandon Ingram",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Derrick Jones",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Rui Hachimura",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Brook Lopez",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Bradley Beal",
+        "name": "Josh Giddey",
         "position": "G",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Jordan Miller",
+        "name": "Norman Powell",
         "position": "G",
         "status": "Very Unlikely To Play"
       },
       {
-        "name": "Yanic Konan Niederhauser",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "LAC": {
-    "team": "Los Angeles Clippers",
-    "abbreviation": "LAC",
-    "opponent": "Minnesota Timberwolves",
-    "opponent_abbr": "MIN",
-    "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Darius Garland",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Brandon Ingram",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Derrick Jones",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Rui Hachimura",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Brook Lopez",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Bradley Beal",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jordan Miller",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Yanic Konan Niederhauser",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "Minnesota Timberwolves": {
-    "team": "Minnesota Timberwolves",
-    "abbreviation": "MIN",
-    "opponent": "Los Angeles Clippers",
-    "opponent_abbr": "LAC",
-    "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Ayo Dosunmu",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Terrence Shannon",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jonathan Kuminga",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Trey Lyles",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Rudy Gobert",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "LaMelo Ball",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jaylen Clark",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Donte DiVincenzo",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Anthony Edwards",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jaden McDaniels",
+        "name": "Caleb Wilson",
         "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "MIN": {
-    "team": "Minnesota Timberwolves",
-    "abbreviation": "MIN",
-    "opponent": "Los Angeles Clippers",
-    "opponent_abbr": "LAC",
-    "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Ayo Dosunmu",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Terrence Shannon",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jonathan Kuminga",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Trey Lyles",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Rudy Gobert",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "LaMelo Ball",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jaylen Clark",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Donte DiVincenzo",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Anthony Edwards",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jaden McDaniels",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "Los Angeles Lakers": {
-    "team": "Los Angeles Lakers",
-    "abbreviation": "LAL",
-    "opponent": "Oklahoma City Thunder",
-    "opponent_abbr": "OKC",
-    "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Luka Doncic",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Austin Reaves",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Matisse Thybulle",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jake LaRavia",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Walker Kessler",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Luka Doncic",
-        "position": "G",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "LAL": {
-    "team": "Los Angeles Lakers",
-    "abbreviation": "LAL",
-    "opponent": "Oklahoma City Thunder",
-    "opponent_abbr": "OKC",
-    "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Luka Doncic",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Austin Reaves",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Matisse Thybulle",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jake LaRavia",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Walker Kessler",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Luka Doncic",
-        "position": "G",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "Oklahoma City Thunder": {
-    "team": "Oklahoma City Thunder",
-    "abbreviation": "OKC",
-    "opponent": "Los Angeles Lakers",
-    "opponent_abbr": "LAL",
-    "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Shai Gilgeous-Alexander",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jared McCain",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Ajay Mitchell",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Alex Caruso",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Isaiah Hartenstein",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Chet Holmgren",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Thomas Sorber",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Cason Wallace",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jalen Williams",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jaylin Williams",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "OKC": {
-    "team": "Oklahoma City Thunder",
-    "abbreviation": "OKC",
-    "opponent": "Los Angeles Lakers",
-    "opponent_abbr": "LAL",
-    "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Shai Gilgeous-Alexander",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Jared McCain",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Ajay Mitchell",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Alex Caruso",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Isaiah Hartenstein",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Chet Holmgren",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Thomas Sorber",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Cason Wallace",
-        "position": "G",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jalen Williams",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      },
-      {
-        "name": "Jaylin Williams",
-        "position": "C",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "Sacramento Kings": {
-    "team": "Sacramento Kings",
-    "abbreviation": "SAC",
-    "opponent": "Denver Nuggets",
-    "opponent_abbr": "DEN",
-    "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Darius Acuff",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "De'Andre Hunter",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Keegan Murray",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Precious Achiuwa",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Domantas Sabonis",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Ben Simmons",
-        "position": "F",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Zach LaVine",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "SAC": {
-    "team": "Sacramento Kings",
-    "abbreviation": "SAC",
-    "opponent": "Denver Nuggets",
-    "opponent_abbr": "DEN",
-    "is_home": false,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Darius Acuff",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "De'Andre Hunter",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Keegan Murray",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Precious Achiuwa",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Domantas Sabonis",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Ben Simmons",
-        "position": "F",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Zach LaVine",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "Denver Nuggets": {
-    "team": "Denver Nuggets",
-    "abbreviation": "DEN",
-    "opponent": "Sacramento Kings",
-    "opponent_abbr": "SAC",
-    "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Jamal Murray",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Christian Braun",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Cameron Johnson",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Aaron Gordon",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Nikola Jokic",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Spencer Jones",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
-  },
-  "DEN": {
-    "team": "Denver Nuggets",
-    "abbreviation": "DEN",
-    "opponent": "Sacramento Kings",
-    "opponent_abbr": "SAC",
-    "is_home": true,
-    "lineup_status": "Confirmed",
-    "is_confirmed": true,
-    "starters": [
-      {
-        "name": "Jamal Murray",
-        "position": "PG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Christian Braun",
-        "position": "SG",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Cameron Johnson",
-        "position": "SF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Aaron Gordon",
-        "position": "PF",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Nikola Jokic",
-        "position": "C",
-        "status": "Very Likely To Play"
-      }
-    ],
-    "injuries": [
-      {
-        "name": "Spencer Jones",
-        "position": "F",
-        "status": "Very Unlikely To Play"
-      }
-    ],
-    "scraped_at": "2026-12-07 01:46:08"
+    "scraped_at": "2026-12-07 23:46:11"
   }
 }
