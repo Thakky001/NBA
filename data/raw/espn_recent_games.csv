@@ -1,5 +1,4 @@
 game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home_score,away_team,away_id,away_score,spread,over_under,home_ml,away_ml,venue
-401859966,2026-06-11T00:30Z,STATUS_FINAL,4,0.0,Final,3,New York Knicks,18,107,San Antonio Spurs,24,106,,,,,Madison Square Garden
 401859967,2026-06-14T00:30Z,STATUS_FINAL,4,0.0,Final,3,San Antonio Spurs,24,90,New York Knicks,18,94,,,,,Frost Bank Center
 401902644,2026-10-03T23:00Z,STATUS_FINAL,4,0.0,Final,1,Toronto Raptors,28,105,Miami Heat,14,129,,,,,Videotron Centre
 401914127,2026-10-04T23:00Z,STATUS_FINAL,4,0.0,Final,1,Denver Nuggets,7,97,Utah Jazz,26,109,,,,,CU Events Center
@@ -404,7 +403,9 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401937100,2026-12-07T00:00Z,STATUS_FINAL,4,12:00,Final,2,Minnesota Timberwolves,16,105,LA Clippers,12,104,,,,,Target Center
 401937101,2026-12-07T00:00Z,STATUS_FINAL,4,0.0,Final,2,Oklahoma City Thunder,25,113,Los Angeles Lakers,13,117,,,,,Paycom Center
 401937102,2026-12-07T02:00Z,STATUS_FINAL,4,12:00,Final,2,Denver Nuggets,7,115,Sacramento Kings,23,102,,,,,Ball Arena
-401937103,2026-12-08T00:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 7th at 7:00 PM EST",2,Indiana Pacers,11,0,Miami Heat,14,0,IND -2.5,235.5,,,Gainbridge Fieldhouse
-401937104,2026-12-08T00:30Z,STATUS_SCHEDULED,0,0.0,"Mon, December 7th at 7:30 PM EST",2,Toronto Raptors,28,0,Charlotte Hornets,30,0,TOR -6.5,207.5,,,Scotiabank Arena
-401937105,2026-12-08T01:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 7th at 8:00 PM EST",2,Chicago Bulls,4,0,Brooklyn Nets,17,0,CHI -2.5,228.5,,,United Center
-401937106,2026-12-08T01:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 7th at 8:00 PM EST",2,New Orleans Pelicans,3,0,Golden State Warriors,9,0,GS -3.5,232.5,,,Smoothie King Center
+401937103,2026-12-08T00:00Z,STATUS_FINAL,4,0.0,Final,2,Indiana Pacers,11,138,Miami Heat,14,110,,,,,Gainbridge Fieldhouse
+401937104,2026-12-08T00:30Z,STATUS_FINAL,4,0.0,Final,2,Toronto Raptors,28,117,Charlotte Hornets,30,111,,,,,Scotiabank Arena
+401937105,2026-12-08T01:00Z,STATUS_FINAL,4,0.0,Final,2,Chicago Bulls,4,91,Brooklyn Nets,17,118,,,,,United Center
+401937106,2026-12-08T01:00Z,STATUS_FINAL,4,0.0,Final,2,New Orleans Pelicans,3,119,Golden State Warriors,9,120,,,,,Smoothie King Center
+401937079,2026-12-09T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 8th at 7:00 PM EST",2,Atlanta Hawks,1,0,Boston Celtics,2,0,BOS -5.5,216.5,,,State Farm Arena
+401937080,2026-12-09T02:30Z,STATUS_SCHEDULED,0,0.0,"Tue, December 8th at 9:30 PM EST",2,Memphis Grizzlies,29,0,San Antonio Spurs,24,0,SA -8.5,219.5,,,FedExForum
