@@ -407,5 +407,5 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401937104,2026-12-08T00:30Z,STATUS_FINAL,4,0.0,Final,2,Toronto Raptors,28,117,Charlotte Hornets,30,111,,,,,Scotiabank Arena
 401937105,2026-12-08T01:00Z,STATUS_FINAL,4,0.0,Final,2,Chicago Bulls,4,91,Brooklyn Nets,17,118,,,,,United Center
 401937106,2026-12-08T01:00Z,STATUS_FINAL,4,0.0,Final,2,New Orleans Pelicans,3,119,Golden State Warriors,9,120,,,,,Smoothie King Center
-401937079,2026-12-09T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 8th at 7:00 PM EST",2,Atlanta Hawks,1,0,Boston Celtics,2,0,BOS -5.5,216.5,,,State Farm Arena
-401937080,2026-12-09T02:30Z,STATUS_SCHEDULED,0,0.0,"Tue, December 8th at 9:30 PM EST",2,Memphis Grizzlies,29,0,San Antonio Spurs,24,0,SA -8.5,219.5,,,FedExForum
+401937079,2026-12-09T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 8th at 7:00 PM EST",2,Atlanta Hawks,1,0,Boston Celtics,2,0,BOS -5.5,217.5,,,State Farm Arena
+401937080,2026-12-09T02:30Z,STATUS_SCHEDULED,0,0.0,"Tue, December 8th at 9:30 PM EST",2,Memphis Grizzlies,29,0,San Antonio Spurs,24,0,SA -9.5,217.5,,,FedExForum
