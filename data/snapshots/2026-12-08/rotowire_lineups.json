@@ -41,7 +41,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -85,7 +85,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -139,7 +139,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -193,7 +193,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "Charlotte Hornets": {
     "team": "Charlotte Hornets",
@@ -201,13 +201,13 @@
     "opponent": "Toronto Raptors",
     "opponent_abbr": "TOR",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Coby White",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Grayson Allen",
@@ -237,7 +237,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "CHA": {
     "team": "Charlotte Hornets",
@@ -245,13 +245,13 @@
     "opponent": "Toronto Raptors",
     "opponent_abbr": "TOR",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Coby White",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Grayson Allen",
@@ -281,7 +281,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -289,8 +289,8 @@
     "opponent": "Charlotte Hornets",
     "opponent_abbr": "CHA",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Immanuel Quickley",
@@ -335,7 +335,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -343,8 +343,8 @@
     "opponent": "Charlotte Hornets",
     "opponent_abbr": "CHA",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Immanuel Quickley",
@@ -389,7 +389,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -448,7 +448,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -507,7 +507,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "New Orleans Pelicans": {
     "team": "New Orleans Pelicans",
@@ -556,7 +556,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -605,7 +605,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -654,7 +654,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -703,7 +703,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -757,7 +757,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -811,6 +811,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-07 23:46:11"
+    "scraped_at": "2026-12-08 00:16:14"
   }
 }
