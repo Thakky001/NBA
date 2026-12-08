@@ -41,7 +41,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -85,7 +85,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -139,7 +139,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -193,7 +193,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "Charlotte Hornets": {
     "team": "Charlotte Hornets",
@@ -237,7 +237,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "CHA": {
     "team": "Charlotte Hornets",
@@ -281,7 +281,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -335,7 +335,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -389,7 +389,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -397,8 +397,8 @@
     "opponent": "New Orleans Pelicans",
     "opponent_abbr": "NOP",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Stephen Curry",
@@ -411,17 +411,17 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Yaxel Lendeborg",
+        "name": "Gui Santos",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Draymond Green",
+        "name": "Yaxel Lendeborg",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Charles Bassey",
+        "name": "Draymond Green",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -448,7 +448,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -456,8 +456,8 @@
     "opponent": "New Orleans Pelicans",
     "opponent_abbr": "NOP",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Stephen Curry",
@@ -470,17 +470,17 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Yaxel Lendeborg",
+        "name": "Gui Santos",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Draymond Green",
+        "name": "Yaxel Lendeborg",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Charles Bassey",
+        "name": "Draymond Green",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -507,7 +507,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "New Orleans Pelicans": {
     "team": "New Orleans Pelicans",
@@ -515,8 +515,8 @@
     "opponent": "Golden State Warriors",
     "opponent_abbr": "GSW",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jeremiah Fears",
@@ -556,7 +556,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -564,8 +564,8 @@
     "opponent": "Golden State Warriors",
     "opponent_abbr": "GSW",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jeremiah Fears",
@@ -605,7 +605,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -613,8 +613,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Mikel Brown",
@@ -654,7 +654,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -662,8 +662,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Mikel Brown",
@@ -703,7 +703,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -711,8 +711,8 @@
     "opponent": "Brooklyn Nets",
     "opponent_abbr": "BKN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Tre Jones",
@@ -757,7 +757,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -765,8 +765,8 @@
     "opponent": "Brooklyn Nets",
     "opponent_abbr": "BKN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Tre Jones",
@@ -811,6 +811,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 00:16:14"
+    "scraped_at": "2026-12-08 00:46:10"
   }
 }
