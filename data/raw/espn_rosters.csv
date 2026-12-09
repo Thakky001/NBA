@@ -24,7 +24,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4251,Paul George,13,Forward,"6' 8""",221 lbs,36,17.0,Fresno State,2,Boston Celtics
 5175647,Hugo Gonzalez,28,Guard,"6' 6""",205 lbs,20,2.0,,2,Boston Celtics
 4397251,Ron Harper Jr.,8,Guard,"6' 5""",233 lbs,26,5.0,Rutgers,2,Boston Celtics
-4065804,Sam Hauser,30,Forward,"6' 8""",221 lbs,28,6.0,Virginia,2,Boston Celtics
+4065804,Sam Hauser,30,Forward,"6' 8""",221 lbs,29,6.0,Virginia,2,Boston Celtics
 5106283,Dillon Mitchell,20,Forward,"6' 8""",210 lbs,23,0.0,St. John's,2,Boston Celtics
 4066354,Payton Pritchard,11,Guard,"6' 2""",211 lbs,28,7.0,Oregon,2,Boston Celtics
 4397424,Neemias Queta,88,Center,"7' 0""",260 lbs,27,6.0,Utah State,2,Boston Celtics
@@ -202,7 +202,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 2580365,Larry Nance Jr.,22,Forward,"6' 6""",245 lbs,33,12.0,Wyoming,11,Indiana Pacers
 4395712,Andrew Nembhard,2,Guard,"6' 4""",191 lbs,26,5.0,Gonzaga,11,Indiana Pacers
 4396909,Aaron Nesmith,23,Guard,"6' 5""",215 lbs,27,7.0,Vanderbilt,11,Indiana Pacers
-3133603,Kelly Oubre Jr.,10,Guard,"6' 8""",203 lbs,30,12.0,Kansas,11,Indiana Pacers
+3133603,Kelly Oubre Jr.,10,Guard,"6' 8""",203 lbs,31,12.0,Kansas,11,Indiana Pacers
 4433076,Ben Sheppard,26,Guard,"6' 6""",190 lbs,25,4.0,Belmont,11,Indiana Pacers
 3149673,Pascal Siakam,43,Forward,"6' 8""",245 lbs,32,11.0,New Mexico State,11,Indiana Pacers
 4398207,Jalen Slawson,18,Forward,"6' 7""",215 lbs,27,3.0,Furman,11,Indiana Pacers
@@ -271,7 +271,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 3032977,Giannis Antetokounmpo,7,Forward,"6' 11""",243 lbs,32,14.0,,14,Miami Heat
 5107157,Ryan Conwell,4,Guard,"6' 3""",220 lbs,22,0.0,Louisville,14,Miami Heat
 4837356,Tre Donaldson,24,Guard,"6' 2""",210 lbs,22,0.0,Miami,14,Miami Heat
-3899664,Simone Fontecchio,0,Forward,"6' 7""",220 lbs,30,5.0,,14,Miami Heat
+3899664,Simone Fontecchio,0,Forward,"6' 7""",220 lbs,31,5.0,,14,Miami Heat
 4431772,Myron Gardner,15,Forward,"6' 5""",225 lbs,25,2.0,Little Rock,14,Miami Heat
 4700818,Vladislav Goldin,50,Center,"7' 0""",255 lbs,25,2.0,Michigan,14,Miami Heat
 2528210,Tim Hardaway Jr.,10,Guard,"6' 5""",205 lbs,34,14.0,Michigan,14,Miami Heat
