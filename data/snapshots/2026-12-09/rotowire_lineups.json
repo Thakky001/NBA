@@ -35,7 +35,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -73,7 +73,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -117,6 +117,11 @@
         "status": "Very Likely To Play"
       },
       {
+        "name": "Rafael Castro",
+        "position": "C",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Luguentz Dort",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -137,7 +142,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -181,6 +186,11 @@
         "status": "Very Likely To Play"
       },
       {
+        "name": "Rafael Castro",
+        "position": "C",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Luguentz Dort",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -201,7 +211,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   },
   "San Antonio Spurs": {
     "team": "San Antonio Spurs",
@@ -209,8 +219,8 @@
     "opponent": "Memphis Grizzlies",
     "opponent_abbr": "MEM",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "De'Aaron Fox",
@@ -255,7 +265,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -263,8 +273,8 @@
     "opponent": "Memphis Grizzlies",
     "opponent_abbr": "MEM",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "De'Aaron Fox",
@@ -309,7 +319,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   },
   "Memphis Grizzlies": {
     "team": "Memphis Grizzlies",
@@ -317,8 +327,8 @@
     "opponent": "San Antonio Spurs",
     "opponent_abbr": "SAS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Cam Spencer",
@@ -328,7 +338,7 @@
       {
         "name": "Cedric Coward",
         "position": "SG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Jaylen Wells",
@@ -348,22 +358,12 @@
     ],
     "injuries": [
       {
-        "name": "Cedric Coward",
-        "position": "G",
-        "status": "Toss Up To Play"
+        "name": "Cameron Boozer",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       },
       {
         "name": "Jerami Grant",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Scotty Pippen",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Cameron Boozer",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
@@ -378,7 +378,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   },
   "MEM": {
     "team": "Memphis Grizzlies",
@@ -386,8 +386,8 @@
     "opponent": "San Antonio Spurs",
     "opponent_abbr": "SAS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Cam Spencer",
@@ -397,7 +397,7 @@
       {
         "name": "Cedric Coward",
         "position": "SG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Jaylen Wells",
@@ -417,22 +417,12 @@
     ],
     "injuries": [
       {
-        "name": "Cedric Coward",
-        "position": "G",
-        "status": "Toss Up To Play"
+        "name": "Cameron Boozer",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       },
       {
         "name": "Jerami Grant",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Scotty Pippen",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Cameron Boozer",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
@@ -447,6 +437,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-08 23:46:11"
+    "scraped_at": "2026-12-09 02:16:21"
   }
 }
