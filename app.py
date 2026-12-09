@@ -3911,6 +3911,20 @@ def render_track_record_tab():
         mime="text/csv"
     )
 
+    # Excel Download: one workbook split into v2 / v3 / v3 O-U LEAN sheets.
+    try:
+        from analysis.ledger_export import build_ledger_workbook
+        xlsx_bytes = build_ledger_workbook(ledger_df)
+        st.download_button(
+            label="📥 ดาวน์โหลด Excel (v2 / v3 / v3 O/U LEAN)",
+            data=xlsx_bytes,
+            file_name=f"nba_ledger_{datetime.now(THAI_TZ).strftime('%Y-%m-%d')}.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            key="download_ledger_xlsx",
+        )
+    except Exception as exc:
+        st.caption(f"⚠️ สร้างไฟล์ Excel ไม่สำเร็จ: {exc}")
+
 
 tab_live, tab_track = st.tabs(["🏀 วิเคราะห์สด (Live)", "🏆 สถิติย้อนหลัง (Track)"])
 
