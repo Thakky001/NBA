@@ -42,6 +42,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           STREAMLIT_APP_URL: ${{ secrets.STREAMLIT_APP_URL }}
+          # O/U policy: strong_only = send STRONG totals, LEAN is shadow only.
+          # Other values: off (send none) or all (restore Policy B).
+          OU_PUBLISH_MODE: strong_only
         run: |
           python run_alerts.py --window-min 8 --window-max 25
 

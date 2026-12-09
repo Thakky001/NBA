@@ -1,11 +1,14 @@
 """Tests for the central publication gate (Policy B) and published stats."""
 
+import os
 import unittest
 from unittest.mock import patch
 
 import pandas as pd
 
 from analysis.publication import (
+    DEFAULT_OU_PUBLISH_MODE,
+    ou_publish_mode,
     resolve_analysis,
     resolve_market,
     resolve_row,
@@ -54,13 +57,57 @@ class TestPublicationGate(unittest.TestCase):
             'spread': {'recommendation': 'LEAN HOME'},
             'over_under': {'recommendation': 'STRONG OVER'},
         }
-        gates = resolve_analysis(analysis)
+        gates = resolve_analysis(analysis, ou_mode='all')
         self.assertTrue(gates['global_clash'])
         self.assertTrue(gates['spread']['clash'])
         self.assertTrue(gates['over_under']['clash'])
         # Policy B still publishes both.
         self.assertTrue(gates['spread']['is_published'])
         self.assertTrue(gates['over_under']['is_published'])
+
+    def test_ou_mode_strong_only_shadows_lean(self):
+        gates = resolve_analysis(
+            {'over_under': {'recommendation': 'LEAN OVER'}},
+            ou_mode='strong_only',
+        )
+        ou = gates['over_under']
+        self.assertFalse(ou['is_published'])
+        self.assertEqual(ou['published_recommendation'], 'NEUTRAL')
+        self.assertEqual(ou['publish_reason'], 'LEAN_SHADOW_ONLY')
+        self.assertEqual(ou['model_recommendation'], 'LEAN OVER')
+
+    def test_ou_mode_strong_only_publishes_strong(self):
+        gates = resolve_analysis(
+            {'over_under': {'recommendation': 'STRONG UNDER'}},
+            ou_mode='strong_only',
+        )
+        self.assertTrue(gates['over_under']['is_published'])
+        self.assertEqual(gates['over_under']['published_recommendation'], 'STRONG UNDER')
+
+    def test_ou_mode_all_restores_policy_b(self):
+        gates = resolve_analysis(
+            {'over_under': {'recommendation': 'LEAN OVER'}},
+            ou_mode='all',
+        )
+        self.assertTrue(gates['over_under']['is_published'])
+
+    def test_ou_mode_off_shadows_every_total(self):
+        gates = resolve_analysis(
+            {'over_under': {'recommendation': 'STRONG OVER'}},
+            ou_mode='off',
+        )
+        ou = gates['over_under']
+        self.assertFalse(ou['is_published'])
+        self.assertEqual(ou['publish_reason'], 'MARKET_PUBLISH_DISABLED')
+
+    def test_ou_publish_mode_env(self):
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop('OU_PUBLISH_MODE', None)
+            self.assertEqual(ou_publish_mode(), DEFAULT_OU_PUBLISH_MODE)
+        with patch.dict(os.environ, {'OU_PUBLISH_MODE': 'all'}, clear=False):
+            self.assertEqual(ou_publish_mode(), 'all')
+        with patch.dict(os.environ, {'OU_PUBLISH_MODE': 'nonsense'}, clear=False):
+            self.assertEqual(ou_publish_mode(), DEFAULT_OU_PUBLISH_MODE)
 
     def test_neutral_is_not_a_pick(self):
         gate = resolve_market({'recommendation': 'NEUTRAL'})
@@ -189,8 +236,7 @@ class TestPublicationGate(unittest.TestCase):
         self.assertEqual(only_clash['overall']['wins'], 1)
         self.assertEqual(only_clash['overall']['losses'], 1)
 
-    def test_record_slate_publishes_clash_pick(self):
-        import io
+    def test_alert_shadows_lean_ou_but_keeps_spread(self):
         from datetime import datetime, timezone, timedelta
 
         now_thai = datetime.now(timezone(timedelta(hours=7)))
@@ -238,11 +284,86 @@ class TestPublicationGate(unittest.TestCase):
         self.assertEqual(row['sp_published_recommendation'], 'STRONG AWAY')
         self.assertTrue(bool(row['sp_clash_flag']))
         self.assertTrue(bool(row['sp_is_actionable']))
-        self.assertTrue(bool(row['ou_is_published']))
+        # O/U LEAN is shadow-only: raw rec is kept, published layer is NEUTRAL.
+        self.assertEqual(row['ou_recommendation'], 'LEAN OVER')
+        self.assertFalse(bool(row['ou_is_published']))
+        self.assertEqual(row['ou_published_recommendation'], 'NEUTRAL')
+        self.assertEqual(row['ou_publish_reason'], 'LEAN_SHADOW_ONLY')
         self.assertTrue(bool(row['ou_clash_flag']))
         self.assertFalse(bool(row['ou_is_actionable']))
         self.assertEqual(row['record_source'], 'alert')
         self.assertEqual(row['published_at'], '2026-11-25T23:36:00Z')
+
+    def test_alert_publishes_strong_ou_when_no_spread_pick(self):
+        from datetime import datetime, timezone, timedelta
+
+        now_thai = datetime.now(timezone(timedelta(hours=7)))
+        today_str = now_thai.strftime('%Y-%m-%d')
+
+        scoreboard = pd.DataFrame([{
+            'game_id': 'G_OU_ONLY',
+            'home_team': 'Los Angeles Lakers',
+            'away_team': 'Golden State Warriors',
+            'status': 'STATUS_SCHEDULED',
+            'spread': -3.5,
+            'over_under': 220.0,
+        }])
+        analysis = {
+            'spread': {
+                'recommendation': 'NEUTRAL', 'cover_edge': 0.0,
+                'win_prob': 0.5, 'decision': {'is_actionable': False},
+            },
+            'over_under': {
+                'recommendation': 'STRONG UNDER', 'total_edge': -4.0,
+                'win_prob': 0.62, 'decision': {'is_actionable': True},
+            },
+            'resolved_context': {
+                'game_id': 'G_OU_ONLY', 'home_team': 'Los Angeles Lakers',
+                'away_team': 'Golden State Warriors', 'spread_line': -3.5,
+                'total_line': 220.0, 'forecast_as_of': '2026-11-25T23:35:50Z',
+            },
+            'features': {},
+        }
+
+        with patch('analysis.prediction_tracker.load_ledger', return_value=pd.DataFrame()):
+            with patch('analysis.prediction_tracker.save_ledger') as mock_save:
+                count = record_slate_predictions(
+                    today_str, scoreboard, None,
+                    force=True,
+                    precomputed_analyses={'G_OU_ONLY': analysis},
+                    record_source='alert',
+                    published_at='2026-11-25T23:36:00Z',
+                )
+        self.assertEqual(count, 1)
+        row = mock_save.call_args[0][0].iloc[0]
+        # STRONG O/U is sent to users; only LEAN is shadowed.
+        self.assertEqual(row['ou_recommendation'], 'STRONG UNDER')
+        self.assertTrue(bool(row['ou_is_published']))
+        self.assertEqual(row['ou_published_recommendation'], 'STRONG UNDER')
+        self.assertIsNone(row['ou_publish_reason'])
+        self.assertTrue(bool(row['ou_is_actionable']))
+        self.assertFalse(bool(row['sp_is_published']))
+
+    def test_ensure_published_columns_preserves_shadow_ou(self):
+        df = pd.DataFrame([{
+            'game_id': '1', 'status': 'GRADED',
+            'spread_line': -2.5, 'total_line': 210.5,
+            'actual_margin': 5.0, 'actual_total': 212.0,
+            'sp_recommendation': 'STRONG HOME', 'sp_result': 'WIN',
+            'ou_recommendation': 'LEAN OVER', 'ou_result': 'WIN',
+            'sp_is_published': True, 'sp_published_recommendation': 'STRONG HOME',
+            'sp_published_result': 'WIN', 'sp_clash_flag': False,
+            'ou_is_published': False, 'ou_published_recommendation': 'NEUTRAL',
+            'ou_publish_reason': 'LEAN_SHADOW_ONLY', 'ou_clash_flag': False,
+            'ou_published_result': 'SKIPPED',
+        }])
+        out = ensure_published_columns(df, derive=True)
+        # A stored shadow row must not be re-published by the migration path.
+        self.assertFalse(bool(out.loc[0, 'ou_is_published']))
+        self.assertEqual(out.loc[0, 'ou_published_recommendation'], 'NEUTRAL')
+        self.assertEqual(out.loc[0, 'ou_publish_reason'], 'LEAN_SHADOW_ONLY')
+        self.assertEqual(out.loc[0, 'ou_published_result'], 'SKIPPED')
+        self.assertTrue(bool(out.loc[0, 'sp_is_published']))
 
     def test_grading_fills_published_result_for_clash_pick(self):
         scoreboard = pd.DataFrame([

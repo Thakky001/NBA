@@ -43,7 +43,7 @@ from processing.data_merger import DataMerger
 from processing.feature_engineering import FeatureEngineer
 from processing.snapshot_archive import archive_daily_snapshot
 from analysis.trend_analyzer import TrendAnalyzer
-from analysis.publication import resolve_analysis
+from analysis.publication import resolve_analysis, ou_publish_mode
 from analysis.prediction_tracker import (
     grade_finished_games,
     record_slate_predictions,
@@ -215,9 +215,10 @@ def format_game_card(analysis: Dict[str, Any], game_info: Dict[str, Any], odds_d
     sp_rec = sp_res.get('recommendation', 'NEUTRAL')
     ou_rec = ou_res.get('recommendation', 'NEUTRAL')
 
-    # Policy B: publish every STRONG/LEAN pick; a market clash is a warning
-    # label, not a blocker. NEUTRAL markets have no side and are not picks.
-    publication = resolve_analysis(analysis)
+    # Policy B for spread: publish every STRONG/LEAN pick; a market clash is a
+    # warning label, not a blocker. Totals follow the O/U policy (default:
+    # STRONG sent, LEAN tracked as shadow only).
+    publication = resolve_analysis(analysis, ou_mode=ou_publish_mode())
     sp_gate = publication['spread']
     ou_gate = publication['over_under']
 

@@ -2500,7 +2500,7 @@ def _render_spread_analysis_card(home, away, sp_val, open_spread, sp_res, rec_te
     return f'''<div class="analysis-card"><div class="analysis-header"><span class="analysis-title">⚖️ วิเคราะห์ แต้มต่อ</span><span class="market-line-pill">เรตตลาด: {sp_line_pill}</span></div>{live_banner_html}{roles_html}<div class="{box_class}"><div class="hero-pick-row"><span class="hero-pick-text">🎯 {clean_rec}</span><div class="hero-pick-badges">{conf_badge}{edge_chip}</div></div><div class="win-prob-wrapper"><div class="win-prob-header"><span>โอกาสชนะทางสถิติ (Win Prob)</span><strong>{prob_pct}</strong></div><div class="custom-prob-bar"><div class="{fill_class}" style="width: {min(100.0, max(0.0, win_p * 100)):.1f}%;"></div></div></div></div>{market_html}{anomaly_html}{metrics_html}{factors_html}</div>'''
 
 
-def _render_ou_analysis_card(ou_val, open_total, ou_res, rec_text, t_edge, win_p, is_clash_ou, is_live=False, live_proj=None, lm_data=None, is_anomaly=False, anomaly_msg="", factors=None):
+def _render_ou_analysis_card(ou_val, open_total, ou_res, rec_text, t_edge, win_p, is_clash_ou, is_live=False, live_proj=None, lm_data=None, is_anomaly=False, anomaly_msg="", factors=None, is_shadow=False):
     lm_data = lm_data or {}
     
     # 1. Consensus line pill
@@ -2548,7 +2548,12 @@ def _render_ou_analysis_card(ou_val, open_total, ou_res, rec_text, t_edge, win_p
 
     raw_clean_rec = rec_text.replace('(มั่นใจมาก)', '').replace('(น่าสนใจ)', '').replace('🔥', '').replace('📈', '').replace('📉', '').replace('🎯', '').strip()
 
-    if is_pass_ou_verdict:
+    if is_shadow:
+        conf_badge = '<span class="confidence-pill medium">🧪 O/U Shadow — ไม่ส่งเป็นไม้จริง</span>'
+        box_class = "hero-pick-box"
+        fill_class = "custom-prob-fill"
+        clean_rec = raw_clean_rec
+    elif is_pass_ou_verdict:
         conf_badge = '<span class="confidence-pill neutral">⚖️ ไม่มีไม้ / NEUTRAL</span>'
         box_class = "hero-pick-box"
         fill_class = "custom-prob-fill"
@@ -2590,7 +2595,9 @@ def _render_ou_analysis_card(ou_val, open_total, ou_res, rec_text, t_edge, win_p
             compare_html = f'''<div class="market-compare-grid"><div class="market-compare-col"><span style="color:#94A3B8;">📊 ฝั่งโมเดล:</span><br><strong style="color:#F1F5F9;">{clean_rec}</strong> <span style="color:#38BDF8;">({prob_pct})</span></div><div class="market-compare-col"><span style="color:#94A3B8;">🌊 ฝั่งกระแสเงิน:</span><br><strong style="color:#F1F5F9;">ดัน{m_dir}</strong> <span style="color:#FBBF24;">({m_prob:.1%}{diff_str})</span></div></div>'''
 
         verdict_html = ""
-        if is_pass_ou_verdict:
+        if is_shadow:
+            verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">🧪 Shadow:</span> <strong class="verdict-title">ติดตาม CLV เท่านั้น (ไม่ส่งเป็นไม้จริง)</strong></div>'''
+        elif is_pass_ou_verdict:
             detail_sub = f' <span class="verdict-sep">—</span> <span class="verdict-detail">{v_detail or "โมเดลไม่มีฝั่งที่ได้เปรียบ"}</span>'
             verdict_html = f'''<div class="verdict-banner pass"><span class="verdict-badge">🎯 ฟันธง:</span> <strong class="verdict-title">ไม่มีไม้ (NEUTRAL)</strong>{detail_sub}</div>'''
         elif is_clash_ou:
@@ -3305,6 +3312,12 @@ def render_game_slate(selected_date, is_live_refresh):
                                 rec_tag = ""
 
                             is_clash_ou = bool(pub_gate.get('over_under', {}).get('clash')) and not is_live
+                            raw_ou_rec = str(ou_res.get('recommendation') or '').upper()
+                            ou_shadow = (
+                                not is_live
+                                and ('STRONG' in raw_ou_rec or 'LEAN' in raw_ou_rec)
+                                and not bool(pub_gate.get('over_under', {}).get('is_published'))
+                            )
 
                             # Render the modern, structured Over/Under Analysis Card
                             render_html(_render_ou_analysis_card(
@@ -3320,11 +3333,12 @@ def render_game_slate(selected_date, is_live_refresh):
                                 lm_data=lm_data,
                                 is_anomaly=bool(ou_res.get('is_anomaly')),
                                 anomaly_msg="ส่วนต่างแต้มห่างจากราคาเปิดเกิน 8 แต้ม (ข้อมูลต้นฤดูกาลผันผวน)",
-                                factors=ou_res.get('factors')
+                                factors=ou_res.get('factors'),
+                                is_shadow=ou_shadow
                             ))
 
                             # --- QUANTITATIVE VALUE & KELLY METRICS ---
-                            if is_bet_live:
+                            if is_bet_live and not ou_shadow:
                                 m_col1, m_col2 = st.columns(2)
                                 with m_col1:
                                     ev_delta_color = "normal" if ev_val >= 0 else "inverse"
@@ -3337,7 +3351,7 @@ def render_game_slate(selected_date, is_live_refresh):
                                     st.info(f"💡 **คำแนะนำบริหารหน้าตัก{'สด ' if live_eval_ou else ''}(Kelly):** ลงทุน **{q_kelly*100:.1f}%** ของพอร์ต (1/4 Kelly)")
 
                             # --- LINE SHOPPING O/U ---
-                            if odds_data and ('STRONG' in ou_res['recommendation'] or 'LEAN' in ou_res['recommendation']):
+                            if odds_data and not ou_shadow and ('STRONG' in ou_res['recommendation'] or 'LEAN' in ou_res['recommendation']):
                                 is_over = 'OVER' in ou_res['recommendation'].upper()
                                 b_book = "N/A"
                                 b_val = -999 if is_over else 999
@@ -3378,8 +3392,8 @@ def _render_daily_recap_card(filter_date: str, daily_ledger: pd.DataFrame, d_sta
     sp_roi = sp.get('roi_pct', 0.0)
     sp_bets = sp.get('bets', 0)
 
-    # O/U metrics
-    ou = d_stats.get('over_under', {})
+    # O/U metrics: STRONG only. LEAN O/U is shadow and never counted here.
+    ou = d_stats.get('strong_ou', {})
     ou_wins = ou.get('wins', 0)
     ou_losses = ou.get('losses', 0)
     ou_pushes = ou.get('pushes', 0)
@@ -3400,7 +3414,6 @@ def _render_daily_recap_card(filter_date: str, daily_ledger: pd.DataFrame, d_sta
 
     # Subsets (Strong)
     s_sp = d_stats.get('strong_spread', {})
-    s_ou = d_stats.get('strong_ou', {})
 
     def _get_wr_class(wr: float, bets: int) -> str:
         if bets == 0:
@@ -3425,7 +3438,7 @@ def _render_daily_recap_card(filter_date: str, daily_ledger: pd.DataFrame, d_sta
     ou_u_cls = _get_unit_class(ou_units)
 
     sp_strong_info = f' • เน้น: {s_sp.get("wins", 0)}W-{s_sp.get("losses", 0)}L' if s_sp.get('bets', 0) > 0 else ''
-    ou_strong_info = f' • เน้น: {s_ou.get("wins", 0)}W-{s_ou.get("losses", 0)}L' if s_ou.get('bets', 0) > 0 else ''
+    ou_strong_info = ''
 
     sp_push_html = f'<span class="wl-div">-</span><span class="wl-p">{sp_pushes}P</span>' if sp_pushes > 0 else ''
     ou_push_html = f'<span class="wl-div">-</span><span class="wl-p">{ou_pushes}P</span>' if ou_pushes > 0 else ''
@@ -3507,7 +3520,7 @@ def _render_daily_recap_card(filter_date: str, daily_ledger: pd.DataFrame, d_sta
       <div class="daily-market-header">
         <div class="daily-market-title">
           <span class="daily-market-badge ou">O/U</span>
-          <span>📊 สูง / ต่ำ</span>
+          <span>📊 สูง / ต่ำ (เฉพาะไม้เน้น)</span>
         </div>
         <div class="daily-wr-badge {ou_wr_cls}">
           <span>{ou_wr:.1f}% WR</span>
@@ -3566,8 +3579,8 @@ def render_track_record_tab():
     v3_df = ledger_df[v3_mask]
     legacy_df = ledger_df[~v3_mask]
 
-    # Policy B: publish every model pick (clash is a warning, not a block).
-    # Let the user slice stats by data source and by the clash flag.
+    # Spread follows Policy B (clash warns, never blocks); O/U sends STRONG only
+    # and keeps LEAN as shadow. Let the user slice published vs raw and clash.
     stat_source = st.radio(
         "📚 แหล่งข้อมูลสถิติ",
         options=["published", "raw"],
@@ -3618,12 +3631,12 @@ def render_track_record_tab():
             delta=f"{stats['strong']['wins']}W - {stats['strong']['losses']}L ({stats['strong']['bets']} บิล)"
         )
     with col3:
-        ou_wr = stats['over_under']['win_rate']
+        ou_wr = stats['strong_ou']['win_rate']
         sp_wr = stats['spread']['win_rate']
         st.metric(
-            label="⚖️ O/U vs แต้มต่อ",
+            label="⚖️ Strong O/U vs แต้มต่อ",
             value=f"{ou_wr:.0f}% / {sp_wr:.0f}%",
-            delta=f"สูง-ต่ำ {stats['over_under']['wins']}W | แต้มต่อ {stats['spread']['wins']}W"
+            delta=f"สูง-ต่ำ(เน้น) {stats['strong_ou']['wins']}W | แต้มต่อ {stats['spread']['wins']}W"
         )
     ov_stats = stats['overall']
     with col4:
@@ -3651,9 +3664,9 @@ def render_track_record_tab():
     source_label = "ไม้ที่ส่งจริงสู่ผู้ใช้ (Published)" if stat_source == "published" else "โมเดลดิบทั้งหมด (Raw model)"
     st.warning(
         f"⚠️ **สถิติ v3 • {source_label} • n = {stats['overall']['bets']} ไม้** "
-        f"— Policy B ส่งทุกไม้ STRONG/LEAN และติดป้าย ⚠️ เมื่อตลาดสวนทาง "
-        f"โดยเก็บ clash flag ไว้แยก สลับมุมมองด้านบนเพื่อเทียบ "
-        f"All / Non-clash / Clash ได้จากชุดข้อมูลเดียวกัน"
+        f"— Spread ยังใช้ Policy B (ส่งทุก STRONG/LEAN) • O/U ส่งเฉพาะ STRONG "
+        f"(ไม้เน้นสูงต่ำ) ส่วน LEAN เก็บเป็น shadow • clash เป็นเพียงป้ายเตือน "
+        f"สลับ All / Non-clash / Clash ด้านบนได้"
     )
 
     st.caption(
@@ -3689,20 +3702,12 @@ def render_track_record_tab():
             st.write(f"- กำไร/ขาดทุน: **{s_ou.get('net_units', 0.0):+.2f} Units** (`{s_ou.get('roi_pct', 0.0):+.1f}% ROI`)")
 
         st.markdown("---")
-        st.markdown("#### 📈 ไม้น่าสนใจ (Lean Picks - สัญญาณน่าจับตา)")
-        b_r2_c1, b_r2_c2 = st.columns(2)
-        with b_r2_c1:
-            st.markdown("##### ✈️ น่าสนใจแต้มต่อ (Lean Spread)")
-            l_sp = stats.get('lean_spread', {})
-            st.write(f"- ชนะ/แพ้: **{l_sp.get('wins', 0)}W - {l_sp.get('losses', 0)}L - {l_sp.get('pushes', 0)}P**")
-            st.write(f"- Win Rate: **{l_sp.get('win_rate', 0.0):.1f}%**")
-            st.write(f"- กำไร/ขาดทุน: **{l_sp.get('net_units', 0.0):+.2f} Units** (`{l_sp.get('roi_pct', 0.0):+.1f}% ROI`)")
-        with b_r2_c2:
-            st.markdown("##### 🏀 น่าสนใจสูง/ต่ำ (Lean O/U)")
-            l_ou = stats.get('lean_ou', {})
-            st.write(f"- ชนะ/แพ้: **{l_ou.get('wins', 0)}W - {l_ou.get('losses', 0)}L - {l_ou.get('pushes', 0)}P**")
-            st.write(f"- Win Rate: **{l_ou.get('win_rate', 0.0):.1f}%**")
-            st.write(f"- กำไร/ขาดทุน: **{l_ou.get('net_units', 0.0):+.2f} Units** (`{l_ou.get('roi_pct', 0.0):+.1f}% ROI`)")
+        st.markdown("#### 📈 ไม้น่าสนใจแต้มต่อ (Lean Spread - สัญญาณน่าจับตา)")
+        l_sp = stats.get('lean_spread', {})
+        st.write(f"- ชนะ/แพ้: **{l_sp.get('wins', 0)}W - {l_sp.get('losses', 0)}L - {l_sp.get('pushes', 0)}P**")
+        st.write(f"- Win Rate: **{l_sp.get('win_rate', 0.0):.1f}%**")
+        st.write(f"- กำไร/ขาดทุน: **{l_sp.get('net_units', 0.0):+.2f} Units** (`{l_sp.get('roi_pct', 0.0):+.1f}% ROI`)")
+        st.caption("หมายเหตุ: O/U แสดงเฉพาะไม้เน้น (STRONG) — ไม้ LEAN O/U ถูกเก็บเป็น shadow ไม่นับในสถิติที่ส่งจริง")
 
         st.markdown("---")
         vd = stats.get('verdict', {})

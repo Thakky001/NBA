@@ -14,7 +14,7 @@ import pandas as pd
 import numpy as np
 
 from config import RAW_DIR, normalize_team_name, calculate_home_spread
-from analysis.publication import resolve_analysis, resolve_row
+from analysis.publication import resolve_analysis, resolve_row, ou_publish_mode
 
 logger = logging.getLogger('prediction_tracker')
 
@@ -587,7 +587,10 @@ def record_slate_predictions(
 
         eff_ou_rec = ou_res.get('recommendation', 'NEUTRAL')
         eff_sp_rec = sp_res.get('recommendation', 'NEUTRAL')
-        publication = resolve_analysis(analysis)
+        # New alerts follow the O/U policy (default: STRONG only, LEAN shadow).
+        # Backfill stays Policy B so historical research rows keep their meaning.
+        ou_mode = ou_publish_mode() if record_source == 'alert' else 'all'
+        publication = resolve_analysis(analysis, ou_mode=ou_mode)
 
         sp_model_actionable = bool(sp_decision.get('is_actionable', eff_sp_rec != 'NEUTRAL'))
         ou_model_actionable = bool(ou_decision.get('is_actionable', eff_ou_rec != 'NEUTRAL'))

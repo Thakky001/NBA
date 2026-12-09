@@ -5,14 +5,17 @@ would make every losing side look profitable.
 """
 
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 
 from analysis.ou_shadow import (
+    SHADOW_TARGET_N,
     permutation_pvalue,
     period_table,
     shadow_rows,
+    status_summary,
     summarize,
     verdict,
 )
@@ -86,6 +89,32 @@ class TestPeriodsAndVerdict(unittest.TestCase):
     def test_verdict_does_not_pretend_when_flat(self):
         rows = shadow_rows(_frame([2.0] * 10, [220.0] * 10, [220.0] * 10))
         self.assertIn("indistinguishable", verdict(rows))
+
+
+class TestStatusSummary(unittest.TestCase):
+    def _status(self, frame):
+        with patch("analysis.ou_shadow.load_replay_frame", return_value=frame):
+            return status_summary(closes=pd.DataFrame())
+
+    def test_ready_needs_a_large_sample_with_clearly_positive_clv(self):
+        n = SHADOW_TARGET_N + 20
+        frame = _frame([2.0] * n, [220.0] * n, [221.0] * n)
+        status = self._status(frame)
+        self.assertEqual(status["n"], n)
+        self.assertGreater(status["mean_clv"], 0)
+        self.assertTrue(status["ready"])
+
+    def test_not_ready_below_the_target_sample(self):
+        n = SHADOW_TARGET_N - 1
+        frame = _frame([2.0] * n, [220.0] * n, [221.0] * n)
+        status = self._status(frame)
+        self.assertEqual(status["n"], n)
+        self.assertFalse(status["ready"])
+
+    def test_flat_clv_is_never_ready(self):
+        frame = _frame([2.0] * 120, [220.0] * 120, [220.0] * 120)
+        status = self._status(frame)
+        self.assertFalse(status["ready"])
 
 
 if __name__ == "__main__":

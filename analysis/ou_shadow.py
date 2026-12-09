@@ -12,6 +12,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from typing import Any, Dict, Optional
 
 import numpy as np
 import pandas as pd
@@ -37,6 +38,9 @@ PERIODS = (
 
 #: Below this the edge is noise and the side it implies is arbitrary.
 MIN_ABS_EDGE = 0.25
+
+#: Priced shadow rows needed before the CLV verdict is treated as evidence.
+SHADOW_TARGET_N = 100
 
 
 def shadow_rows(frame: pd.DataFrame) -> pd.DataFrame:
@@ -129,6 +133,43 @@ def verdict(rows: pd.DataFrame) -> str:
     if mean + half < 0:
         return f"CLV is negative and clear of zero (n={n}, {mean:+.2f} ± {half:.2f})"
     return f"CLV indistinguishable from zero (n={n}, {mean:+.2f} ± {half:.2f})"
+
+
+def status_summary(
+    ledger_path: Optional[str] = None,
+    closes: Optional[pd.DataFrame] = None,
+) -> Dict[str, Any]:
+    """Compact shadow-CLV status for dashboards.
+
+    ``ready`` means the sample is large enough (>= :data:`SHADOW_TARGET_N`) and
+    the 95% interval is entirely above zero, i.e. the O/U model has shown a
+    real edge against the closing line.
+    """
+    frame = load_replay_frame(
+        ledger_path=ledger_path,
+        closes=closes if closes is not None else load_closes(),
+    )
+    rows = shadow_rows(frame)
+    if rows.empty:
+        return {
+            'n': 0, 'priced_games': 0, 'unpriced': len(frame),
+            'mean_clv': float('nan'), 'ci95': float('nan'),
+            'verdict': 'no priced rows', 'target_n': SHADOW_TARGET_N,
+            'ready': False,
+        }
+    mean, half, n = _mean_ci(rows['clv'])
+    ready = bool(n >= SHADOW_TARGET_N and np.isfinite(half) and mean - half > 0)
+    return {
+        'n': n,
+        'priced_games': len(rows),
+        'unpriced': len(frame) - len(rows),
+        'mean_clv': mean,
+        'ci95': half,
+        'verdict': verdict(rows),
+        'target_n': SHADOW_TARGET_N,
+        'ready': ready,
+        'beats_close': float((rows['clv'] > 0).mean()),
+    }
 
 
 def main(argv=None) -> int:

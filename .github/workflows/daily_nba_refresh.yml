@@ -39,6 +39,12 @@ jobs:
         run: |
           python main.py refresh
 
+      # Keep closing lines current so O/U shadow CLV is measured on recent
+      # games, not just the historical block. Only new game ids are fetched.
+      - name: Backfill Closing Lines
+        run: |
+          python scripts/backfill_closing_lines.py
+
       - name: Commit & Push Fresh Datasets
         run: |
           git config --global user.name 'github-actions[bot]'

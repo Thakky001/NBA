@@ -119,7 +119,7 @@ class TestTelegramAlerts(unittest.TestCase):
         self.assertIn("Kelly", card)
 
     def test_format_game_card_market_clash_filter(self):
-        """Policy B: a market clash is a warning label, not a PASS gate."""
+        """Policy B for spread; STRONG O/U is sent, clash adds a warning."""
         mock_analysis = {
             'is_market_clash': True,
             'spread': {
@@ -178,8 +178,8 @@ class TestTelegramAlerts(unittest.TestCase):
         self.assertIn('ตลาดสวนทาง', card)
         self.assertNotIn('ข้าม (PASS', card)
 
-    def test_format_game_card_move_conflict_still_sends_pick(self):
-        """A per-market MOVE_CONFLICT must not hide a STRONG pick under Policy B."""
+    def test_format_game_card_move_conflict_still_sends_spread_pick(self):
+        """A per-market MOVE_CONFLICT must not hide a STRONG spread pick."""
         mock_analysis = {
             'spread': {
                 'recommendation': 'STRONG AWAY',
@@ -203,7 +203,9 @@ class TestTelegramAlerts(unittest.TestCase):
         }
         card = format_game_card(mock_analysis, mock_game_info)
         self.assertIn('Detroit Pistons (+2.5)', card)
-        self.assertIn('สูง (น่าสนใจ)', card)
+        # O/U LEAN is shadow-only: it must not appear as a sent pick.
+        self.assertNotIn('สูง (น่าสนใจ)', card)
+        self.assertNotIn('สูง/ต่ำ', card)
         self.assertIn('ตลาดสวนทาง', card)
         self.assertNotIn('ข้าม (PASS', card)
 

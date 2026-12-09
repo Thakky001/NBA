@@ -18,10 +18,24 @@ actually sent, never for new alerts.
 
 from __future__ import annotations
 
+import os
 from typing import Any, Dict, Optional
 
 #: Line-movement verdicts that used to block a pick (legacy) and now only warn.
 CLASH_VERDICTS = frozenset({'CAPITAL_PRESERVATION', 'PASS', 'MOVE_CONFLICT'})
+
+#: O/U publication policy. O/U CLV is not positive and LEAN is a net loser, so
+#: the default sends only STRONG totals; LEAN totals keep being recorded and
+#: graded for shadow CLV but are never sent. ``off`` publishes no total at all;
+#: ``all`` restores Policy B (both STRONG and LEAN).
+OU_PUBLISH_MODES = ('all', 'strong_only', 'off')
+DEFAULT_OU_PUBLISH_MODE = 'strong_only'
+
+
+def ou_publish_mode() -> str:
+    """Return the configured O/U publication mode (default ``strong_only``)."""
+    raw = str(os.environ.get('OU_PUBLISH_MODE', DEFAULT_OU_PUBLISH_MODE)).strip().lower()
+    return raw if raw in OU_PUBLISH_MODES else DEFAULT_OU_PUBLISH_MODE
 
 _PICK_WORDS = ('STRONG', 'LEAN')
 _BLANK_TOKENS = {'', 'nan', 'none', 'nat', '<na>'}
@@ -59,11 +73,26 @@ def analysis_global_clash(analysis: Optional[Dict[str, Any]]) -> bool:
     return _text(line_movement.get('verdict')).upper() in CLASH_VERDICTS
 
 
+def _shadow(reason: str, rec: str, clash: bool, verdict: Optional[str]) -> Dict[str, Any]:
+    """A pick that is tracked but deliberately not published."""
+    return {
+        'is_published': False,
+        'published_recommendation': 'NEUTRAL',
+        'publish_reason': reason,
+        'clash': clash,
+        'verdict': verdict,
+        'model_recommendation': rec,
+        'is_market_clash': clash,
+    }
+
+
 def resolve_market(
     market_res: Optional[Dict[str, Any]],
     global_clash: bool = False,
     verdict: Optional[str] = None,
-    block_on_clash: bool = False
+    block_on_clash: bool = False,
+    require_strong: bool = False,
+    enabled: bool = True
 ) -> Dict[str, Any]:
     """Decide whether one market pick was published.
 
@@ -98,6 +127,11 @@ def resolve_market(
             'is_market_clash': clash,
         }
 
+    if not enabled:
+        return _shadow('MARKET_PUBLISH_DISABLED', rec, clash, v or None)
+    if require_strong and 'LEAN' in rec.upper():
+        return _shadow('LEAN_SHADOW_ONLY', rec, clash, v or None)
+
     if clash and block_on_clash:
         return {
             'is_published': False,
@@ -122,15 +156,29 @@ def resolve_market(
 
 def resolve_analysis(
     analysis: Optional[Dict[str, Any]],
-    block_on_clash: bool = False
+    block_on_clash: bool = False,
+    ou_mode: Optional[str] = None
 ) -> Dict[str, Any]:
-    """Resolve publication for both markets of an analysis object."""
+    """Resolve publication for both markets of an analysis object.
+
+    ``ou_mode`` overrides the configured O/U policy for one call. Spread keeps
+    Policy B in every mode; only the total market is affected.
+    """
     analysis = analysis or {}
+    mode = (ou_mode or ou_publish_mode()).strip().lower()
+    if mode not in OU_PUBLISH_MODES:
+        mode = DEFAULT_OU_PUBLISH_MODE
     global_clash = analysis_global_clash(analysis)
     return {
         'global_clash': global_clash,
         'spread': resolve_market(analysis.get('spread') or {}, global_clash, block_on_clash=block_on_clash),
-        'over_under': resolve_market(analysis.get('over_under') or {}, global_clash, block_on_clash=block_on_clash),
+        'over_under': resolve_market(
+            analysis.get('over_under') or {},
+            global_clash,
+            block_on_clash=block_on_clash,
+            require_strong=(mode == 'strong_only'),
+            enabled=(mode != 'off'),
+        ),
     }
 
 
