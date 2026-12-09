@@ -95,7 +95,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 3992,James Harden,1,Guard,"6' 5""",220 lbs,37,18.0,Arizona State,5,Cleveland Cavaliers
 2995706,Mario Hezonja,33,Forward,"6' 8""",220 lbs,31,6.0,,5,Cleveland Cavaliers
 4066757,Sam Merrill,5,Guard,"6' 4""",205 lbs,30,7.0,Utah State,5,Cleveland Cavaliers
-5177362,Riley Minix,12,Forward,"6' 7""",230 lbs,26,3.0,Morehead State,5,Cleveland Cavaliers
 3908809,Donovan Mitchell,45,Guard,"6' 2""",215 lbs,30,10.0,Louisville,5,Cleveland Cavaliers
 4432158,Evan Mobley,4,Center,"6' 11""",215 lbs,25,6.0,USC,5,Cleveland Cavaliers
 4702134,Norchad Omier,77,Center,"6' 7""",248 lbs,25,0.0,Baylor,5,Cleveland Cavaliers
@@ -512,7 +511,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5105839,Brice Sensabaugh,28,Forward,"6' 6""",235 lbs,23,4.0,Ohio State,26,Utah Jazz
 4432174,Cam Thomas,24,Guard,"6' 3""",210 lbs,25,6.0,LSU,26,Utah Jazz
 4278129,Deandre Ayton,8,Center,"7' 0""",252 lbs,28,9.0,Arizona,27,Washington Wizards
-4432187,Reece Beekman,26,Guard,"6' 3""",190 lbs,25,2.0,Virginia,27,Washington Wizards
 4845374,Bub Carrington,7,Guard,"6' 4""",190 lbs,21,3.0,Pittsburgh,27,Washington Wizards
 4432907,Justin Champagnie,9,Forward,"6' 6""",206 lbs,25,6.0,Pittsburgh,27,Washington Wizards
 5104155,Bilal Coulibaly,0,Guard,"6' 7""",195 lbs,22,4.0,,27,Washington Wizards
@@ -526,6 +524,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5105841,Felix Okpara,34,Forward,"6' 11""",237 lbs,22,0.0,Tennessee,27,Washington Wizards
 5144126,Will Riley,27,Guard,"6' 9""",180 lbs,20,2.0,Illinois,27,Washington Wizards
 5160992,Alex Sarr,20,Center,"7' 0""",205 lbs,21,3.0,,27,Washington Wizards
+5106708,John Ukomadu,14,Forward,"6' 7""",195 lbs,25,2.0,Eastern Kentucky,27,Washington Wizards
 4997537,Tristan Vukcevic,00,Forward,"7' 0""",220 lbs,23,4.0,,27,Washington Wizards
 4606840,Jamir Watkins,5,Guard,"6' 6""",210 lbs,25,2.0,Florida State,27,Washington Wizards
 4277905,Trae Young,3,Guard,"6' 2""",164 lbs,28,9.0,Oklahoma,27,Washington Wizards
