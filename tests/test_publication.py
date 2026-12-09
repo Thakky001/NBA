@@ -225,16 +225,16 @@ class TestPublicationGate(unittest.TestCase):
         non_clash = calculate_track_record(df, published_only=True, clash_filter='exclude')
         only_clash = calculate_track_record(df, published_only=True, clash_filter='only')
 
-        self.assertEqual(all_stats['overall']['bets'], 3)
+        self.assertEqual(all_stats['overall']['bets'], 2)
         self.assertEqual(all_stats['overall']['wins'], 2)
-        self.assertEqual(all_stats['overall']['losses'], 1)
+        self.assertEqual(all_stats['overall']['losses'], 0)
 
         self.assertEqual(non_clash['overall']['bets'], 1)
         self.assertEqual(non_clash['overall']['wins'], 1)
 
-        self.assertEqual(only_clash['overall']['bets'], 2)
+        self.assertEqual(only_clash['overall']['bets'], 1)
         self.assertEqual(only_clash['overall']['wins'], 1)
-        self.assertEqual(only_clash['overall']['losses'], 1)
+        self.assertEqual(only_clash['overall']['losses'], 0)
 
     def test_alert_shadows_lean_ou_but_keeps_spread(self):
         from datetime import datetime, timezone, timedelta

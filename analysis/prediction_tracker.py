@@ -948,6 +948,10 @@ def calculate_track_record(
     ``*_pick_side`` or the recommendation) and are only defined for bets with
     usable odds; ``odds_bets``/``odds_coverage_pct`` report that coverage.
 
+    ``overall`` counts every followed pick **except LEAN totals**, which are
+    shadow-only and must not move the headline record. ``over_under`` still
+    reports all O/U picks; use ``strong_ou`` for the published total record.
+
     Args:
         ledger_df: Ledger DataFrame.
         published_only: If True, computes metrics strictly on published picks
@@ -1094,7 +1098,10 @@ def calculate_track_record(
 
         if ou_r in ['WIN', 'LOSS', 'PUSH']:
             ou_results.append((ou_r, ou_profit))
-            all_results.append((ou_r, ou_profit))
+            # Overall excludes LEAN totals: they are shadow-only and must not
+            # inflate/penalise the headline record. STRONG totals still count.
+            if 'LEAN' not in ou_rec.upper():
+                all_results.append((ou_r, ou_profit))
             if 'STRONG' in ou_rec:
                 strong_results.append((ou_r, ou_profit))
                 strong_ou_results.append((ou_r, ou_profit))
