@@ -905,3 +905,5 @@ SEASON_ID,TEAM_ID,TEAM_ABBREVIATION,TEAM_NAME,GAME_ID,GAME_DATE,MATCHUP,WL,MIN,F
 ,,,Boston Celtics,401937079,2026-12-09,Boston Celtics @ Atlanta Hawks,W,,,,,,,,,,,,,,,,,,,111.0,14.0,
 ,,,Memphis Grizzlies,401937080,2026-12-09,Memphis Grizzlies vs. San Antonio Spurs,L,,,,,,,,,,,,,,,,,,,91.0,-18.0,
 ,,,San Antonio Spurs,401937080,2026-12-09,San Antonio Spurs @ Memphis Grizzlies,W,,,,,,,,,,,,,,,,,,,109.0,18.0,
+,,,Memphis Grizzlies,401937080,2026-12-09,Memphis Grizzlies vs. San Antonio Spurs,L,,,,,,,,,,,,,,,,,,,91.0,-18.0,
+,,,San Antonio Spurs,401937080,2026-12-09,San Antonio Spurs @ Memphis Grizzlies,W,,,,,,,,,,,,,,,,,,,109.0,18.0,

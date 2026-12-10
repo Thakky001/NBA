@@ -240,7 +240,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4592691,Jake LaRavia,12,Forward,"6' 7""",235 lbs,25,5.0,Wake Forest,13,Los Angeles Lakers
 3155535,Kevon Looney,55,Forward,"6' 9""",222 lbs,30,12.0,UCLA,13,Los Angeles Lakers
 4278580,Sandro Mamukelashvili,54,Forward,"6' 9""",240 lbs,27,6.0,Seton Hall,13,Los Angeles Lakers
-4702972,Chris Manon,30,Guard,"6' 4""",209 lbs,24,2.0,Vanderbilt,13,Los Angeles Lakers
+4702972,Chris Manon,30,Guard,"6' 4""",209 lbs,25,2.0,Vanderbilt,13,Los Angeles Lakers
 5114350,AK Okereke,31,Forward,"6' 7""",244 lbs,23,0.0,Vanderbilt,13,Los Angeles Lakers
 4066457,Austin Reaves,15,Guard,"6' 5""",197 lbs,28,6.0,Oklahoma,13,Los Angeles Lakers
 4277811,Collin Sexton,10,Guard,"6' 3""",190 lbs,27,9.0,Alabama,13,Los Angeles Lakers
@@ -284,7 +284,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4066993,Dru Smith,12,Guard,"6' 2""",200 lbs,28,5.0,Missouri,14,Miami Heat
 6475,Klay Thompson,11,Guard,"6' 5""",220 lbs,36,16.0,Washington State,14,Miami Heat
 3059319,Andrew Wiggins,22,Forward,"6' 7""",210 lbs,31,13.0,Kansas,14,Miami Heat
-5164559,Nate Ament,15,Forward,"6' 10""",211 lbs,19,0.0,Tennessee,15,Milwaukee Bucks
+5164559,Nate Ament,15,Forward,"6' 10""",211 lbs,20,0.0,Tennessee,15,Milwaukee Bucks
 5082206,Brayden Burries,0,Guard,"6' 4""",215 lbs,21,0.0,Arizona,15,Milwaukee Bucks
 4997526,Ousmane Dieng,21,Forward,"6' 9""",185 lbs,23,5.0,,15,Milwaukee Bucks
 4397475,AJ Green,20,Guard,"6' 4""",190 lbs,27,5.0,Northern Iowa,15,Milwaukee Bucks
@@ -397,7 +397,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5124612,VJ Edgecombe,77,Guard,"6' 5""",180 lbs,21,2.0,Baylor,20,Philadelphia 76ers
 4711297,Justin Edwards,11,Forward,"6' 7""",222 lbs,22,3.0,Kentucky,20,Philadelphia 76ers
 3059318,Joel Embiid,21,Center,"7' 0""",270 lbs,32,11.0,Kansas,20,Philadelphia 76ers
-3904625,Tacko Fall,99,Center,"7' 6""",299 lbs,30,4.0,UCF,20,Philadelphia 76ers
+3904625,Tacko Fall,99,Center,"7' 6""",299 lbs,31,4.0,UCF,20,Philadelphia 76ers
 4871141,Ariel Hukporti,55,Center,"7' 0""",258 lbs,24,3.0,,20,Philadelphia 76ers
 1966,LeBron James,23,Forward,"6' 9""",250 lbs,41,24.0,,20,Philadelphia 76ers
 4433144,Caleb Love,8,Guard,"6' 3""",214 lbs,25,2.0,Arizona,20,Philadelphia 76ers
@@ -492,7 +492,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4432241,Jamal Shead,23,Guard,"6' 1""",200 lbs,24,3.0,Houston,28,Toronto Raptors
 4397784,Malachi Smith,18,Guard,"6' 4""",205 lbs,27,2.0,Gonzaga,28,Toronto Raptors
 4684272,Ja'Kobe Walter,14,Guard,"6' 4""",180 lbs,22,3.0,Baylor,28,Toronto Raptors
-4684682,Jonas Aidoo,13,Center,"6' 11""",240 lbs,23,0.0,Arkansas,26,Utah Jazz
+4684682,Jonas Aidoo,13,Center,"6' 11""",240 lbs,24,0.0,Arkansas,26,Utah Jazz
 4873138,Ace Bailey,19,Guard,"6' 9""",200 lbs,20,2.0,Rutgers,26,Utah Jazz
 4277919,Mo Bamba,44,Center,"7' 0""",231 lbs,28,9.0,Texas,26,Utah Jazz
 4683736,Kobe Bufkin,0,Guard,"6' 4""",195 lbs,23,4.0,Michigan,26,Utah Jazz
