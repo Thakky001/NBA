@@ -3,7 +3,7 @@ import re
 import time
 import logging
 from datetime import datetime, date, timedelta, timezone
-from typing import Optional, Dict, List, Any, Union
+from typing import Optional, Dict, List, Any, Union, Set
 import requests
 import pandas as pd
 
@@ -460,6 +460,35 @@ class ESPNCollector:
         except Exception as e:
             logger.warning(f"Error in get_scoreboard_range: {e}; activating fallback data.")
             return self._get_fallback_scoreboard()
+
+    def get_scheduled_slate_dates(self, date_hint: Optional[str] = None) -> Set[date]:
+        """Return the season calendar of US game days from one ESPN response.
+
+        ESPN embeds a ``calendar`` list in the scoreboard payload. Each entry is
+        a US game day (a slate tipping in the evening, represented at ~08:00Z
+        the same date). Returning these lets the freshness gate tell a genuine
+        day off apart from a data-sync outage.
+
+        Args:
+            date_hint: YYYYMMDD anchor for the request; defaults to today.
+
+        Returns:
+            Set of ``datetime.date`` slate dates, or an empty set on failure.
+        """
+        hint = date_hint or datetime.now().strftime('%Y%m%d')
+        slate_dates: Set[date] = set()
+        try:
+            data = self._get(f"{self.BASE_URL}/scoreboard", params={'dates': hint})
+            leagues = (data or {}).get('leagues', [])
+            calendar = leagues[0].get('calendar', []) if leagues else []
+            for entry in calendar:
+                try:
+                    slate_dates.add(datetime.strptime(str(entry)[:10], '%Y-%m-%d').date())
+                except (ValueError, TypeError):
+                    continue
+        except Exception as exc:
+            logger.warning(f"Could not fetch ESPN season calendar: {exc}")
+        return slate_dates
 
     def get_recent_games(self, days: int = 180) -> pd.DataFrame:
         """Fetch recent games for the past N days."""

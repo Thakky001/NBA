@@ -54,8 +54,12 @@ def cmd_today(args):
     # Try to load advanced stats
     team_advanced = _load_advanced_stats()
 
-    # Setup analysis pipeline
-    fe = FeatureEngineer(scoreboard_history, team_advanced)
+    # Setup analysis pipeline (share ESPN's season calendar with the freshness gate)
+    fe = FeatureEngineer(
+        scoreboard_history,
+        team_advanced,
+        scheduled_dates=espn.get_scheduled_slate_dates(),
+    )
     analyzer = TrendAnalyzer(fe)
     reporter = GameReporter()
     slate = DailySlate(espn, fe, analyzer, reporter)
@@ -182,7 +186,11 @@ def cmd_matchup(args):
     game_history = _load_game_history(espn)
     team_advanced = _load_advanced_stats()
 
-    fe = FeatureEngineer(game_history, team_advanced)
+    fe = FeatureEngineer(
+        game_history,
+        team_advanced,
+        scheduled_dates=espn.get_scheduled_slate_dates(),
+    )
     analyzer = TrendAnalyzer(fe)
     reporter = GameReporter()
 

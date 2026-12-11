@@ -278,6 +278,41 @@ def format_game_card(analysis: Dict[str, Any], game_info: Dict[str, Any], odds_d
     return "\n".join(card_lines)
 
 
+def summarize_publication(analysis: Dict[str, Any]) -> Dict[str, Any]:
+    """Return whether an analysis publishes a pick and why it is suppressed.
+
+    A game is considered published if at least one market (spread or total)
+    clears the publication gates. ``reasons`` collects the model-level
+    suppression codes (e.g. ``SUPPRESSED_STALE_DATA``) so callers can explain
+    a silent all-NEUTRAL wave.
+    """
+    try:
+        publication = resolve_analysis(analysis, ou_mode=ou_publish_mode())
+    except Exception:
+        return {'is_published': False, 'reasons': [], 'freshness_detail': ''}
+
+    reasons = []
+    freshness_detail = ''
+    for market in ('spread', 'over_under'):
+        market_res = analysis.get(market) or {}
+        decision = market_res.get('decision') or {}
+        reason = decision.get('suppressed_reason')
+        if reason:
+            reasons.append(str(reason))
+        feat = market_res.get('features') or {}
+        if not freshness_detail:
+            freshness_detail = str(feat.get('data_freshness_detail') or '')
+
+    return {
+        'is_published': bool(
+            publication['spread']['is_published']
+            or publication['over_under']['is_published']
+        ),
+        'reasons': reasons,
+        'freshness_detail': freshness_detail,
+    }
+
+
 def run_alert_cycle(
     target_date_str: Optional[str] = None,
     dry_run: bool = False,
@@ -333,18 +368,23 @@ def run_alert_cycle(
     for _, game in scoreboard.iterrows():
         gid = str(game.get('game_id', ''))
         status_str = str(game.get('status', '')).upper()
+        away = game.get('away_team', 'Away')
+        home = game.get('home_team', 'Home')
 
         # Skip games already in progress or completed
         if any(s in status_str for s in ['FINAL', 'PROGRESS', 'LIVE', 'HALFTIME']):
+            logger.info(f"  skip {gid} {away} @ {home}: status={status_str}")
             continue
 
         # Skip already alerted games
         if is_game_already_alerted(date_str, gid) and not force:
+            logger.info(f"  skip {gid} {away} @ {home}: already alerted")
             continue
 
         # Check tip-off time
         thai_dt = game.get('thai_datetime')
         if pd.isna(thai_dt) or thai_dt is None:
+            logger.info(f"  skip {gid} {away} @ {home}: missing tip-off time")
             continue
 
         if isinstance(thai_dt, pd.Timestamp):
@@ -353,8 +393,16 @@ def run_alert_cycle(
             game_time = thai_dt
 
         minutes_until = (game_time - now_thai).total_seconds() / 60.0
+        in_window = force or (window_min <= minutes_until <= window_max)
 
-        if force or (window_min <= minutes_until <= window_max):
+        logger.info(
+            f"  game {gid} {away} @ {home}: status={status_str} "
+            f"tip={game_time.strftime('%Y-%m-%d %H:%M')} "
+            f"minutes_until={minutes_until:.1f} -> "
+            f"{'CANDIDATE' if in_window else 'outside window'}"
+        )
+
+        if in_window:
             candidate_games.append({
                 'game': game,
                 'minutes_until': minutes_until,
@@ -393,7 +441,11 @@ def run_alert_cycle(
         team_adv['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
     else:
         team_adv = None
-    fe = FeatureEngineer(game_history, team_advanced=team_adv)
+    fe = FeatureEngineer(
+        game_history,
+        team_advanced=team_adv,
+        scheduled_dates=espn.get_scheduled_slate_dates(today_thai_date.strftime('%Y%m%d')),
+    )
     analyzer = TrendAnalyzer(fe)
 
     # Load AI Residual Models with Graceful Fallback
@@ -434,12 +486,14 @@ def run_alert_cycle(
     # 3. Format Telegram alert cards using the EXACT SAME analysis object
     cards = []
     alerted_gids = []
+    publications: Dict[str, Dict[str, Any]] = {}
 
     for item in candidate_games:
         game = item['game']
         gid = str(game.get('game_id', ''))
         analysis = candidate_analyses.get(gid)
         if not analysis:
+            logger.warning(f"  no analysis for candidate game {gid}; skipping card")
             continue
         try:
             g_dict = game.to_dict() if isinstance(game, pd.Series) else dict(game)
@@ -447,9 +501,29 @@ def run_alert_cycle(
             card = format_game_card(analysis, g_dict, odds_data)
             cards.append(card)
             alerted_gids.append(gid)
+            publications[gid] = summarize_publication(analysis)
+            logger.info(
+                f"  analysis {gid} {g_dict.get('away_team')} @ {g_dict.get('home_team')}: "
+                f"spread={(analysis.get('spread') or {}).get('recommendation')} "
+                f"over_under={(analysis.get('over_under') or {}).get('recommendation')} "
+                f"-> published={publications[gid]['is_published']} "
+                f"reasons={publications[gid]['reasons'] or 'none'}"
+            )
         except Exception as game_err:
             logger.error(f"Failed to format card for game {gid}: {game_err}", exc_info=True)
             continue
+
+    all_suppressed = bool(alerted_gids) and not any(
+        publications.get(gid, {}).get('is_published', False) for gid in alerted_gids
+    )
+    stale_gids = [
+        gid for gid in alerted_gids
+        if 'SUPPRESSED_STALE_DATA' in publications.get(gid, {}).get('reasons', [])
+    ]
+
+    if not alerted_gids:
+        logger.warning("No game cards could be built; skipping Telegram dispatch.")
+        return 0
 
     # Compose wave message
     if BETTING_PAUSED:
@@ -472,7 +546,34 @@ def run_alert_cycle(
         f"👉 <a href='{dashboard_url}'>{dashboard_url}</a>"
     )
 
-    full_message = header + separator.join(cards) + footer
+    if all_suppressed:
+        if stale_gids and len(stale_gids) == len(alerted_gids):
+            detail = next(
+                (publications[gid].get('freshness_detail') for gid in alerted_gids
+                 if publications[gid].get('freshness_detail')),
+                ''
+            )
+            notice = "🚫 <b>งดออกไม้ทุกรายการ: ข้อมูลอ้างอิงเก่าเกินกำหนด</b>"
+            if detail:
+                notice += f"\n📛 {detail}"
+        else:
+            notice = "🚫 <b>งดออกไม้ทุกรายการ: ไม่มีรายการที่ผ่านเกณฑ์โมเดล</b>"
+
+        slate_lines = []
+        for item in candidate_games:
+            gid = str(item['game'].get('game_id', ''))
+            if gid not in alerted_gids:
+                continue
+            g = item['game']
+            thai_time = str(g.get('thai_time', '') or '')
+            time_suffix = f" (⏰ {thai_time} น.)" if thai_time else ""
+            slate_lines.append(f"• {g.get('away_team')} @ {g.get('home_team')}{time_suffix}")
+        if slate_lines:
+            notice += "\n\n📋 <b>เกมในรอบนี้:</b>\n" + "\n".join(slate_lines)
+
+        full_message = header + notice + footer
+    else:
+        full_message = header + separator.join(cards) + footer
 
     if dry_run:
         print("\n=== [DRY RUN MESSAGE PREVIEW] ===")

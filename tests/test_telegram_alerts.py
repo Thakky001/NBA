@@ -11,6 +11,7 @@ from run_alerts import (
     mark_games_alerted,
     is_game_already_alerted,
     format_game_card,
+    summarize_publication,
 )
 
 
@@ -229,6 +230,38 @@ class TestTelegramAlerts(unittest.TestCase):
         finally:
             if os.path.exists(tmp_path):
                 os.remove(tmp_path)
+
+    def test_summarize_publication_flags_stale_suppression(self):
+        """A stale veto surfaces its reason and freshness detail for the notice."""
+        analysis = {
+            'spread': {
+                'recommendation': 'NEUTRAL',
+                'decision': {'suppressed_reason': 'SUPPRESSED_STALE_DATA'},
+                'features': {'data_freshness_detail': 'Latest game in logs is 45.1 hours old'},
+            },
+            'over_under': {
+                'recommendation': 'NEUTRAL',
+                'decision': {'suppressed_reason': 'SUPPRESSED_STALE_DATA'},
+            },
+        }
+        summary = summarize_publication(analysis)
+        self.assertFalse(summary['is_published'])
+        self.assertIn('SUPPRESSED_STALE_DATA', summary['reasons'])
+        self.assertIn('45.1 hours old', summary['freshness_detail'])
+
+    def test_summarize_publication_detects_published_pick(self):
+        analysis = {
+            'spread': {
+                'recommendation': 'STRONG HOME',
+                'cover_edge': 3.0,
+                'win_prob': 0.6,
+                'features': {},
+            },
+            'over_under': {'recommendation': 'NEUTRAL', 'features': {}},
+        }
+        summary = summarize_publication(analysis)
+        self.assertTrue(summary['is_published'])
+        self.assertEqual(summary['reasons'], [])
 
 
 if __name__ == '__main__':

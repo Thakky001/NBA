@@ -324,5 +324,54 @@ class TestRosterRatingProvenance(unittest.TestCase):
         self.assertEqual(out['home_injuries'], ['Star Guy [OUT - Knee]'])
 
 
+class TestScheduleAwareFreshness(unittest.TestCase):
+    """The freshness gate must not treat a scheduled league day off as stale data."""
+
+    @staticmethod
+    def _logs(latest: str = '2026-12-09T02:30Z'):
+        return pd.DataFrame({
+            'date': [latest],
+            'home_team': ['Boston Celtics'],
+            'away_team': ['Miami Heat'],
+            'home_score': [110],
+            'away_score': [100],
+        })
+
+    def test_day_off_without_scheduled_games_is_fresh(self):
+        # Dec 9 US had no games; latest log is the Dec 8 slate (Dec 9 02:30Z).
+        scheduled = {
+            '2026-12-06', '2026-12-07', '2026-12-08',
+            '2026-12-10', '2026-12-11',
+        }
+        fe = FeatureEngineer(self._logs(), scheduled_dates=scheduled)
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-11T02:45:00Z')
+        self.assertTrue(fresh, reason)
+        self.assertIn('no scheduled games', reason)
+
+    def test_missing_scheduled_day_is_stale(self):
+        # Dec 9 US did have games but the log stops at the Dec 8 slate.
+        scheduled = {'2026-12-08', '2026-12-09', '2026-12-10'}
+        fe = FeatureEngineer(self._logs('2026-12-09T02:30Z'), scheduled_dates=scheduled)
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-11T02:45:00Z')
+        self.assertFalse(fresh)
+        self.assertIn('scheduled game day', reason)
+
+    def test_without_calendar_keeps_wall_clock_threshold(self):
+        fe = FeatureEngineer(self._logs())
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-11T02:45:00Z')
+        self.assertFalse(fresh)
+        self.assertIn('threshold', reason)
+
+    def test_us_slate_date_mapping(self):
+        self.assertEqual(
+            FeatureEngineer._to_us_slate_date('2026-12-11T00:00:00Z').isoformat(),
+            '2026-12-10',
+        )
+        self.assertEqual(
+            FeatureEngineer._to_us_slate_date('2026-12-09T02:30:00Z').isoformat(),
+            '2026-12-08',
+        )
+
+
 if __name__ == '__main__':
     unittest.main()

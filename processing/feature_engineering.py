@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
-from typing import Optional, Tuple, Dict, Any
+from datetime import date
+from typing import Optional, Tuple, Dict, Any, Iterable
 import logging
 
 logger = logging.getLogger(__name__)
@@ -9,15 +10,53 @@ logger = logging.getLogger(__name__)
 class FeatureEngineer:
     """Creates analytical features for O/U and Spread prediction from NBA game data."""
 
-    def __init__(self, game_logs: pd.DataFrame, team_advanced: Optional[pd.DataFrame] = None):
+    def __init__(self, game_logs: pd.DataFrame, team_advanced: Optional[pd.DataFrame] = None,
+                 scheduled_dates: Optional[Iterable[Any]] = None):
         """
         Args:
             game_logs: DataFrame of game results
             team_advanced: DataFrame of team advanced stats
+            scheduled_dates: Optional iterable of US game days that had a game
+                scheduled (from ESPN's season calendar). Used by the freshness
+                gate so a scheduled day off is not mistaken for stale data.
         """
         self.game_logs = game_logs.copy() if game_logs is not None else pd.DataFrame()
         self.team_advanced = team_advanced.copy() if team_advanced is not None else None
+        self.scheduled_dates = self._normalize_slate_dates(scheduled_dates)
         self._preprocess()
+
+    @staticmethod
+    def _normalize_slate_dates(values: Optional[Iterable[Any]]) -> set:
+        """Normalize calendar entries to a set of ``datetime.date`` slate dates."""
+        out = set()
+        if not values:
+            return out
+        for value in values:
+            try:
+                ts = pd.to_datetime(value, utc=True)
+            except Exception:
+                continue
+            if pd.isna(ts):
+                continue
+            out.add(ts.date())
+        return out
+
+    @staticmethod
+    def _to_us_slate_date(value: Any) -> Optional[date]:
+        """Map a game timestamp to the US game day ESPN's calendar uses.
+
+        NBA games tip in the US evening (roughly 23:00Z-04:00Z), so shifting
+        back 8 hours lands every tip-off on its US calendar date.
+        """
+        if value is None:
+            return None
+        try:
+            ts = pd.to_datetime(value, utc=True)
+        except Exception:
+            return None
+        if pd.isna(ts):
+            return None
+        return (ts - pd.Timedelta(hours=8)).date()
 
     def _preprocess(self):
         """Prepare data: ensure date column is datetime, sort by date, 
@@ -615,8 +654,14 @@ class FeatureEngineer:
 
     def is_data_fresh(self, as_of: Optional[str] = None, max_stale_hours: float = 36.0) -> Tuple[bool, str]:
         """Check if game logs and scoreboard data are reasonably fresh.
-        In the regular season, NBA games are played almost daily.
-        If data has not updated in > max_stale_hours, returns (False, reason).
+
+        In the regular season, NBA games are played almost daily. If data has
+        not updated in > max_stale_hours, returns (False, reason).
+
+        When ``scheduled_dates`` is available, the check is schedule-aware: a
+        long wall-clock gap that contains no scheduled game days (a league day
+        off) is not treated as stale data. Missing *scheduled* game days still
+        fail the check.
         """
         if self.game_logs.empty or 'date' not in self.game_logs.columns:
             return False, "Game logs empty or missing date column"
@@ -634,10 +679,32 @@ class FeatureEngineer:
             return True, "Off-season period"
             
         diff_hours = (ref_dt - latest_game_date).total_seconds() / 3600.0
-        if diff_hours > max_stale_hours:
-            return False, f"Latest game in logs is {diff_hours:.1f} hours old (threshold: {max_stale_hours}h)"
-            
-        return True, "Data fresh"
+        if diff_hours <= max_stale_hours:
+            return True, "Data fresh"
+
+        # Schedule-aware escape hatch: the gap may simply be a scheduled day off.
+        if self.scheduled_dates:
+            latest_slate = self._to_us_slate_date(latest_game_date)
+            ref_slate = self._to_us_slate_date(ref_dt)
+            if latest_slate is not None and ref_slate is not None:
+                missed = sorted(
+                    d for d in self.scheduled_dates
+                    if latest_slate < d < ref_slate
+                )
+                if not missed:
+                    return True, (
+                        f"Data fresh (no scheduled games in the {diff_hours:.1f}h gap; "
+                        f"last slate {latest_slate}, current slate {ref_slate})"
+                    )
+                preview = ", ".join(str(d) for d in missed[:3])
+                suffix = "..." if len(missed) > 3 else ""
+                return False, (
+                    f"Latest game in logs is {diff_hours:.1f} hours old and "
+                    f"{len(missed)} scheduled game day(s) are missing "
+                    f"({preview}{suffix})"
+                )
+
+        return False, f"Latest game in logs is {diff_hours:.1f} hours old (threshold: {max_stale_hours}h)"
 
     def compute_matchup_features(self, home_team: str, away_team: str,
                                    over_under_line: float = None,

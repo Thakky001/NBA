@@ -2832,7 +2832,11 @@ def get_analyzer(cache_version: str = CACHE_VERSION_KEY, day_key: str = ""):
         mtime = os.path.getmtime('data/raw/nba_api_advanced.csv')
         team_advanced['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
         
-    fe = FeatureEngineer(game_history, team_advanced=team_advanced)
+    fe = FeatureEngineer(
+        game_history,
+        team_advanced=team_advanced,
+        scheduled_dates=espn.get_scheduled_slate_dates(),
+    )
     return TrendAnalyzer(fe)
 
 @st.cache_data(ttl=10)
