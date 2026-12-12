@@ -421,4 +421,12 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401937115,2026-12-11T03:00Z,STATUS_FINAL,4,12:00,Final,2,Los Angeles Lakers,13,119,Utah Jazz,26,120,,,,,crypto.com Arena
 401937116,2026-12-11T03:00Z,STATUS_FINAL,4,12:00,Final,2,Sacramento Kings,23,109,Minnesota Timberwolves,16,106,,,,,Golden 1 Center
 401937117,2026-12-11T03:30Z,STATUS_FINAL,4,12:00,Final,2,LA Clippers,12,113,Houston Rockets,10,127,,,,,Intuit Dome
-401909456,2026-12-12T01:00Z,STATUS_SCHEDULED,0,0.0,"Fri, December 11th at 8:00 PM EST",2,Boston Celtics,2,0,San Antonio Spurs,24,0,SA -2.5,213.5,,,Hinkle Fieldhouse
+401909456,2026-12-12T01:00Z,STATUS_FINAL,4,0.0,Final,2,Boston Celtics,2,94,San Antonio Spurs,24,84,,,,,Hinkle Fieldhouse
+401910090,2026-12-12T22:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 5:00 PM EST",2,Memphis Grizzlies,29,0,Milwaukee Bucks,15,0,MEM -8.5,226.5,,,FedExForum
+401910091,2026-12-13T00:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 7:00 PM EST",2,Washington Wizards,27,0,Charlotte Hornets,30,0,WSH -1.5,218.5,,,Capital One Arena
+401910092,2026-12-13T00:30Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 7:30 PM EST",2,Philadelphia 76ers,20,0,Orlando Magic,19,0,PHI -2.5,214.5,,,Xfinity Mobile Arena
+401910093,2026-12-13T01:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 8:00 PM EST",2,Cleveland Cavaliers,5,0,Golden State Warriors,9,0,CLE -2.5,232.5,,,Rocket Arena
+401910094,2026-12-13T01:30Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 8:30 PM EST",2,Miami Heat,14,0,New York Knicks,18,0,MIA -2.5,223.5,,,Kaseya Center
+401910095,2026-12-13T02:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 9:00 PM EST",2,Phoenix Suns,21,0,Minnesota Timberwolves,16,0,MIN -1.5,215.5,,,Mortgage Matchup Center
+401910096,2026-12-13T02:30Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 9:30 PM EST",2,Utah Jazz,26,0,Denver Nuggets,7,0,DEN -5.5,236.5,,,Delta Center
+401910097,2026-12-13T03:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 12th at 10:00 PM EST",2,Portland Trail Blazers,22,0,Atlanta Hawks,1,0,POR -1.5,228.5,,,Moda Center

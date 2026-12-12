@@ -13,7 +13,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 3146557,Jock Landale,31,Center,"6' 11""",255 lbs,31,6.0,Saint Mary's,1,Atlanta Hawks
 2490149,CJ McCollum,3,Guard,"6' 3""",190 lbs,35,14.0,Lehigh,1,Atlanta Hawks
 4873201,Asa Newell,14,Forward,"6' 11""",224 lbs,21,2.0,Georgia,1,Atlanta Hawks
-4431680,Onyeka Okongwu,17,Forward,"6' 10""",240 lbs,25,7.0,USC,1,Atlanta Hawks
+4431680,Onyeka Okongwu,17,Forward,"6' 10""",240 lbs,26,7.0,USC,1,Atlanta Hawks
 5105571,Henri Veesaar,13,Center,"7' 0""",227 lbs,22,0.0,North Carolina,1,Atlanta Hawks
 4397183,Aaron Wiggins,2,Guard,"6' 5""",190 lbs,27,6.0,Maryland,1,Atlanta Hawks
 4431714,Jalen Wilson,22,Forward,"6' 6""",220 lbs,26,4.0,Kansas,1,Atlanta Hawks
@@ -42,9 +42,9 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4870564,Joshua Jefferson,9,Forward,"6' 8""",246 lbs,23,0.0,Iowa State,17,Brooklyn Nets
 5174655,Chaney Johnson,31,Forward,"6' 8""",225 lbs,24,2.0,Auburn,17,Brooklyn Nets
 4687718,Josh Minott,00,Forward,"6' 8""",205 lbs,24,5.0,Memphis,17,Brooklyn Nets
-4397688,Trey Murphy III,25,Forward,"6' 8""",206 lbs,26,6.0,Virginia,17,Brooklyn Nets
+4397688,Trey Murphy III,,Forward,"6' 8""",206 lbs,26,6.0,Virginia,17,Brooklyn Nets
 4702670,Grant Nelson,16,Forward,"6' 11""",230 lbs,24,2.0,Alabama,17,Brooklyn Nets
-4277956,Jordan Poole,3,Guard,"6' 4""",194 lbs,27,8.0,Michigan,17,Brooklyn Nets
+4277956,Jordan Poole,,Guard,"6' 4""",194 lbs,27,8.0,Michigan,17,Brooklyn Nets
 5037873,Drake Powell,4,Guard,"6' 5""",195 lbs,21,2.0,North Carolina,17,Brooklyn Nets
 3064514,Julius Randle,30,Forward,"6' 9""",250 lbs,32,13.0,Kentucky,17,Brooklyn Nets
 5242502,Ben Saraf,77,Guard,"6' 6""",200 lbs,20,2.0,,17,Brooklyn Nets
@@ -418,7 +418,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4601023,Oso Ighodaro,11,Forward,"6' 11""",235 lbs,24,3.0,Marquette,21,Phoenix Suns
 3913174,Luke Kennard,8,Guard,"6' 5""",206 lbs,30,10.0,Duke,21,Phoenix Suns
 5203685,Khaman Maluach,10,Center,"7' 2""",250 lbs,20,2.0,Duke,21,Phoenix Suns
-3907497,Dejounte Murray,5,Guard,"6' 4""",180 lbs,30,10.0,Washington,21,Phoenix Suns
+3907497,Dejounte Murray,,Guard,"6' 4""",180 lbs,30,10.0,Washington,21,Phoenix Suns
 5041953,Koa Peat,18,Forward,"6' 8""",245 lbs,19,0.0,Arizona,21,Phoenix Suns
 4066268,Duop Reath,26,Center,"6' 9""",245 lbs,30,4.0,LSU,21,Phoenix Suns
 4592714,Pat Spencer,61,Guard,"6' 2""",205 lbs,30,4.0,Northwestern,21,Phoenix Suns
@@ -516,7 +516,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5104155,Bilal Coulibaly,0,Guard,"6' 7""",195 lbs,22,4.0,,27,Washington Wizards
 6583,Anthony Davis,23,Forward,"6' 10""",253 lbs,33,15.0,Kentucky,27,Washington Wizards
 5142718,AJ Dybantsa,4,Forward,"6' 9""",217 lbs,19,0.0,BYU,27,Washington Wizards
-5174563,Kyshawn George,18,Forward,"6' 8""",200 lbs,22,3.0,Miami,27,Washington Wizards
+5174563,Kyshawn George,18,Forward,"6' 8""",200 lbs,23,3.0,Miami,27,Washington Wizards
 2581184,Anthony Gill,16,Forward,"6' 7""",230 lbs,34,7.0,Virginia,27,Washington Wizards
 5238230,Tre Johnson,12,Guard,"6' 5""",190 lbs,20,2.0,Texas,27,Washington Wizards
 4432819,Tre Mann,1,Guard,"6' 4""",178 lbs,25,6.0,Florida,27,Washington Wizards
