@@ -7,10 +7,12 @@ import re
 import logging
 import warnings
 import time
+import traceback
 
 # Suppress framework deprecation warnings to keep logs clean
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 logging.getLogger("streamlit.deprecation_util").setLevel(logging.ERROR)
+logger = logging.getLogger(__name__)
 
 # Page config - Executed immediately at the very top of script
 st.set_page_config(
@@ -2824,19 +2826,50 @@ def get_analyzer(cache_version: str = CACHE_VERSION_KEY, day_key: str = ""):
 
     merger = DataMerger()
     game_history = merger.load_all_games()
-    
-    # Check for advanced stats
+    if game_history is None or game_history.empty:
+        raise RuntimeError(
+            "ไม่พบข้อมูลเกมใน data/raw (espn_recent_games.csv / sdv_team_box.csv)"
+        )
+
+    # Advanced team stats are optional: a missing/corrupt file must not take
+    # the whole app down.
     team_advanced = None
-    if os.path.exists('data/raw/nba_api_advanced.csv'):
-        team_advanced = pd.read_csv('data/raw/nba_api_advanced.csv')
-        mtime = os.path.getmtime('data/raw/nba_api_advanced.csv')
-        team_advanced['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
-        
-    fe = FeatureEngineer(
-        game_history,
-        team_advanced=team_advanced,
-        scheduled_dates=espn.get_scheduled_slate_dates(),
-    )
+    advanced_path = 'data/raw/nba_api_advanced.csv'
+    if os.path.exists(advanced_path):
+        try:
+            team_advanced = pd.read_csv(advanced_path)
+            mtime = os.path.getmtime(advanced_path)
+            team_advanced['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
+        except Exception as exc:
+            logger.warning(f"Could not load advanced team stats: {exc}")
+            team_advanced = None
+
+    # The ESPN calendar only sharpens the freshness gate; without it the app
+    # can still render, so never let a network hiccup block startup.
+    try:
+        scheduled_dates = espn.get_scheduled_slate_dates()
+    except Exception as exc:
+        logger.warning(f"Could not load ESPN slate calendar: {exc}")
+        scheduled_dates = set()
+
+    # Streamlit Cloud keeps imported modules alive across a code push, so after
+    # deploying a FeatureEngineer signature change the cached class can still be
+    # the old one. Passing the new kwarg blindly then raises TypeError and the
+    # app looks like it has no database until a manual reboot.
+    fe_kwargs = {"team_advanced": team_advanced}
+    try:
+        import inspect
+        if 'scheduled_dates' in inspect.signature(FeatureEngineer.__init__).parameters:
+            fe_kwargs['scheduled_dates'] = scheduled_dates
+        else:
+            logger.warning(
+                "Cached FeatureEngineer has no scheduled_dates support; "
+                "serving with the legacy freshness gate until the app is rebooted."
+            )
+    except (TypeError, ValueError):
+        fe_kwargs['scheduled_dates'] = scheduled_dates
+
+    fe = FeatureEngineer(game_history, **fe_kwargs)
     return TrendAnalyzer(fe)
 
 @st.cache_data(ttl=10)
@@ -2868,7 +2901,15 @@ def get_cached_analysis(_analyzer, home_team, away_team, spread_line, over_under
 try:
     analyzer = get_analyzer(CACHE_VERSION_KEY, datetime.now(THAI_TZ).strftime('%Y-%m-%d'))
 except Exception as e:
-    st.warning("⚠️ ไม่พบฐานข้อมูลสถิติ กรุณากด 'อัปเดตฐานข้อมูลสถิติ' ที่แถบด้านซ้ายก่อนใช้งานครับ")
+    logger.exception("Analyzer initialization failed")
+    st.error(
+        "⚠️ โหลดฐานข้อมูลสถิติไม่สำเร็จ: "
+        f"{type(e).__name__}: {e}\n\n"
+        "ลองกด 'อัปเดตฐานข้อมูลสถิติ' ที่แถบด้านซ้ายอีกครั้ง "
+        "หรือถ้าเพิ่งอัปเดตโค้ด ให้ Reboot แอปจาก Manage app แล้วโหลดหน้าใหม่ครับ"
+    )
+    with st.expander("🔧 รายละเอียดข้อผิดพลาด (สำหรับผู้ดูแลระบบ)"):
+        st.code(traceback.format_exc(), language="text")
     st.stop()
 
 # Only auto-refresh if it is today AND there are ACTUAL LIVE GAMES currently in progress!
