@@ -2810,7 +2810,7 @@ if st.sidebar.button("🔄 อัปเดตฐานข้อมูลสถ�
         st.sidebar.error(f"อัปเดตข้อมูลล้มเหลว: {exc}")
 
 # Load Data with Streamlit Caching
-CACHE_VERSION_KEY = "v15_injury_ttl"
+CACHE_VERSION_KEY = "v16_selfheal"
 
 @st.cache_resource
 def get_analyzer(cache_version: str = CACHE_VERSION_KEY, day_key: str = ""):
@@ -2844,27 +2844,43 @@ def get_analyzer(cache_version: str = CACHE_VERSION_KEY, day_key: str = ""):
             logger.warning(f"Could not load advanced team stats: {exc}")
             team_advanced = None
 
+    # Streamlit Cloud keeps imported modules alive across a code push. If a push
+    # changed these modules, the cached copies stay stale: new kwargs/methods do
+    # not exist and the app looks like it has no database until a manual reboot.
+    # importlib.reload() refreshes a module in place, which keeps the parent
+    # package attributes valid (unlike evicting sys.modules).
+    import inspect
+    try:
+        if 'scheduled_dates' not in inspect.signature(FeatureEngineer.__init__).parameters:
+            import processing.feature_engineering as _fe_mod
+            _fe_mod = importlib.reload(_fe_mod)
+            FeatureEngineer = _fe_mod.FeatureEngineer
+            logger.warning("Reloaded stale processing.feature_engineering module")
+    except (TypeError, ValueError) as exc:
+        logger.warning(f"Could not inspect FeatureEngineer signature: {exc}")
+
     # The ESPN calendar only sharpens the freshness gate; without it the app
     # can still render, so never let a network hiccup block startup.
+    collector = espn
     try:
-        scheduled_dates = espn.get_scheduled_slate_dates()
+        if not hasattr(collector, 'get_scheduled_slate_dates'):
+            import collectors.espn_collector as _espn_mod
+            _espn_mod = importlib.reload(_espn_mod)
+            collector = _espn_mod.ESPNCollector()
+            logger.warning("Reloaded stale collectors.espn_collector module")
+        scheduled_dates = collector.get_scheduled_slate_dates()
     except Exception as exc:
         logger.warning(f"Could not load ESPN slate calendar: {exc}")
         scheduled_dates = set()
 
-    # Streamlit Cloud keeps imported modules alive across a code push, so after
-    # deploying a FeatureEngineer signature change the cached class can still be
-    # the old one. Passing the new kwarg blindly then raises TypeError and the
-    # app looks like it has no database until a manual reboot.
     fe_kwargs = {"team_advanced": team_advanced}
     try:
-        import inspect
         if 'scheduled_dates' in inspect.signature(FeatureEngineer.__init__).parameters:
             fe_kwargs['scheduled_dates'] = scheduled_dates
         else:
             logger.warning(
-                "Cached FeatureEngineer has no scheduled_dates support; "
-                "serving with the legacy freshness gate until the app is rebooted."
+                "FeatureEngineer still has no scheduled_dates support; "
+                "serving with the legacy freshness gate."
             )
     except (TypeError, ValueError):
         fe_kwargs['scheduled_dates'] = scheduled_dates
