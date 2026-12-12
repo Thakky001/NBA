@@ -42,9 +42,9 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4870564,Joshua Jefferson,9,Forward,"6' 8""",246 lbs,23,0.0,Iowa State,17,Brooklyn Nets
 5174655,Chaney Johnson,31,Forward,"6' 8""",225 lbs,24,2.0,Auburn,17,Brooklyn Nets
 4687718,Josh Minott,00,Forward,"6' 8""",205 lbs,24,5.0,Memphis,17,Brooklyn Nets
-4397688,Trey Murphy III,,Forward,"6' 8""",206 lbs,26,6.0,Virginia,17,Brooklyn Nets
+4397688,Trey Murphy III,25,Forward,"6' 8""",206 lbs,26,6.0,Virginia,17,Brooklyn Nets
 4702670,Grant Nelson,16,Forward,"6' 11""",230 lbs,24,2.0,Alabama,17,Brooklyn Nets
-4277956,Jordan Poole,,Guard,"6' 4""",194 lbs,27,8.0,Michigan,17,Brooklyn Nets
+4277956,Jordan Poole,3,Guard,"6' 4""",194 lbs,27,8.0,Michigan,17,Brooklyn Nets
 5037873,Drake Powell,4,Guard,"6' 5""",195 lbs,21,2.0,North Carolina,17,Brooklyn Nets
 3064514,Julius Randle,30,Forward,"6' 9""",250 lbs,32,13.0,Kentucky,17,Brooklyn Nets
 5242502,Ben Saraf,77,Guard,"6' 6""",200 lbs,20,2.0,,17,Brooklyn Nets
@@ -418,7 +418,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4601023,Oso Ighodaro,11,Forward,"6' 11""",235 lbs,24,3.0,Marquette,21,Phoenix Suns
 3913174,Luke Kennard,8,Guard,"6' 5""",206 lbs,30,10.0,Duke,21,Phoenix Suns
 5203685,Khaman Maluach,10,Center,"7' 2""",250 lbs,20,2.0,Duke,21,Phoenix Suns
-3907497,Dejounte Murray,,Guard,"6' 4""",180 lbs,30,10.0,Washington,21,Phoenix Suns
+3907497,Dejounte Murray,5,Guard,"6' 4""",180 lbs,30,10.0,Washington,21,Phoenix Suns
 5041953,Koa Peat,18,Forward,"6' 8""",245 lbs,19,0.0,Arizona,21,Phoenix Suns
 4066268,Duop Reath,26,Center,"6' 9""",245 lbs,30,4.0,LSU,21,Phoenix Suns
 4592714,Pat Spencer,61,Guard,"6' 2""",205 lbs,30,4.0,Northwestern,21,Phoenix Suns
