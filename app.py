@@ -3036,9 +3036,13 @@ def render_game_slate(selected_date, is_live_refresh):
                     render_html(f'<div class="match-meta-strip">{time_html}{venue_html}</div>')
 
                     # --- SPORTS SCOREBOARD BANNER (frontend-design) ---
+                    # Only games that are live or genuinely final may show a score.
+                    # Upcoming games arrive with placeholder 0-0 scores, which used
+                    # to be rendered as "FINAL 0-0" and looked like a broken slate.
                     h_score = game.get('home_score')
                     a_score = game.get('away_score')
-                    if pd.notna(h_score) and pd.notna(a_score) and str(h_score).strip() != '' and str(a_score).strip() != '':
+                    is_final = 'FINAL' in st_raw.upper()
+                    if (is_live or is_final) and pd.notna(h_score) and pd.notna(a_score) and str(h_score).strip() != '' and str(a_score).strip() != '':
                         try:
                             h_pts = int(float(h_score))
                             a_pts = int(float(a_score))
