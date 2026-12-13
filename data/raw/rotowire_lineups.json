@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -159,7 +159,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -213,7 +213,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -221,8 +221,8 @@
     "opponent": "Oklahoma City Thunder",
     "opponent_abbr": "OKC",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Immanuel Quickley",
@@ -267,7 +267,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -275,8 +275,8 @@
     "opponent": "Oklahoma City Thunder",
     "opponent_abbr": "OKC",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Immanuel Quickley",
@@ -321,7 +321,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -329,8 +329,8 @@
     "opponent": "Toronto Raptors",
     "opponent_abbr": "TOR",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Shai Gilgeous-Alexander",
@@ -385,7 +385,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -393,8 +393,8 @@
     "opponent": "Toronto Raptors",
     "opponent_abbr": "TOR",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Shai Gilgeous-Alexander",
@@ -449,7 +449,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -513,7 +513,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -577,7 +577,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -636,7 +636,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -695,7 +695,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -733,7 +733,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -771,7 +771,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -825,7 +825,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -879,7 +879,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -928,7 +928,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -977,7 +977,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "San Antonio Spurs": {
     "team": "San Antonio Spurs",
@@ -1046,7 +1046,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -1115,7 +1115,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "New Orleans Pelicans": {
     "team": "New Orleans Pelicans",
@@ -1164,7 +1164,7 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -1213,7 +1213,7 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "Sacramento Kings": {
     "team": "Sacramento Kings",
@@ -1262,7 +1262,7 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   },
   "SAC": {
     "team": "Sacramento Kings",
@@ -1311,6 +1311,6 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 19:46:06"
+    "scraped_at": "2026-12-13 20:16:14"
   }
 }
