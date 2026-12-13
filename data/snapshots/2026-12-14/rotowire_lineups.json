@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -159,7 +159,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -213,7 +213,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -267,7 +267,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -321,7 +321,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -385,7 +385,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -449,7 +449,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -513,7 +513,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -577,7 +577,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -636,7 +636,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -695,7 +695,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -703,8 +703,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Fred VanVleet",
@@ -733,7 +733,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -741,8 +741,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Fred VanVleet",
@@ -771,7 +771,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -779,8 +779,8 @@
     "opponent": "Houston Rockets",
     "opponent_abbr": "HOU",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
@@ -793,12 +793,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Isaac Okoro",
+        "name": "Matas Buzelis",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Matas Buzelis",
+        "name": "Isaac Okoro",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -825,7 +825,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -833,8 +833,8 @@
     "opponent": "Houston Rockets",
     "opponent_abbr": "HOU",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
@@ -847,12 +847,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Isaac Okoro",
+        "name": "Matas Buzelis",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Matas Buzelis",
+        "name": "Isaac Okoro",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -879,7 +879,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -928,7 +928,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -977,7 +977,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "San Antonio Spurs": {
     "team": "San Antonio Spurs",
@@ -1046,7 +1046,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -1115,7 +1115,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "New Orleans Pelicans": {
     "team": "New Orleans Pelicans",
@@ -1164,7 +1164,7 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -1213,7 +1213,7 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "Sacramento Kings": {
     "team": "Sacramento Kings",
@@ -1262,7 +1262,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   },
   "SAC": {
     "team": "Sacramento Kings",
@@ -1311,6 +1311,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 21:46:12"
+    "scraped_at": "2026-12-13 22:45:59"
   }
 }
