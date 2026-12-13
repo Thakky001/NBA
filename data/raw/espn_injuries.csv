@@ -27,7 +27,7 @@ Detroit Pistons,Javonte Green,Out,Strain,Left,Groin,2026-12-14
 Detroit Pistons,Jalen Duren,Out,Sprain,Left,Ankle,2026-12-13
 Detroit Pistons,Cade Cunningham,Out,,Right,Knee,2026-12-27
 Detroit Pistons,Taurean Prince,Out,Surgery,Right,Knee,2026-12-27
-Golden State Warriors,De'Anthony Melton,Day-To-Day,Spasms,Not Specified,Back,2026-12-12
+Golden State Warriors,De'Anthony Melton,Day-To-Day,,,,
 Golden State Warriors,Draymond Green,Out,Not Specified,Right,Shoulder,2026-12-14
 Golden State Warriors,Charles Bassey,Day-To-Day,,,Quadriceps,2026-12-12
 Golden State Warriors,Moses Moody,Out,Surgery,Left,Knee,2027-01-15
@@ -48,7 +48,7 @@ Miami Heat,Pelle Larsson,Out,,,Ankle,2026-12-14
 Milwaukee Bucks,Gary Trent Jr.,Out,Soreness,Left,Groin,2026-12-14
 Milwaukee Bucks,Kyle Kuzma,Out,,Not Specified,Groin,2026-12-14
 Milwaukee Bucks,Myles Turner,Out,Sprain,Right,Knee,2027-01-12
-Minnesota Timberwolves,Terrence Shannon Jr.,Day-To-Day,Bruise,Left,Wrist,2026-12-12
+Minnesota Timberwolves,Terrence Shannon Jr.,Out,Bruise,Left,Wrist,2026-12-14
 Minnesota Timberwolves,Joan Beringer,Day-To-Day,Soreness,Left,Knee,2026-12-12
 Minnesota Timberwolves,Jaylen Clark,Out,Strain,Right,Hamstring,2026-12-12
 Minnesota Timberwolves,LaMelo Ball,Out,Sprain,Left,Ankle,2026-12-14
@@ -58,8 +58,6 @@ New Orleans Pelicans,Karlo Matkovic,Out,Soreness,Left,Achilles,2026-12-13
 New Orleans Pelicans,Bennedict Mathurin,Out,,Left,Foot,2026-12-13
 New York Knicks,Miles McBride,Out,,,Groin,2026-12-14
 New York Knicks,Jordan Clarkson,Out,Plantar Fasciitis,Right,Foot,2026-12-14
-New York Knicks,OG Anunoby,Day-To-Day,,,Hamstring,2026-12-12
-Oklahoma City Thunder,Jaylin Williams,Out,Spasms,,Back,2026-12-13
 Oklahoma City Thunder,Jalen Williams,Out,Fracture,Left,Leg,2027-03-02
 Oklahoma City Thunder,Thomas Sorber,Out,,,Knee,2027-01-31
 Oklahoma City Thunder,Cason Wallace,Out,Surgery,Left,Shoulder,2027-03-02
@@ -85,7 +83,7 @@ San Antonio Spurs,Dylan Harper,Day-To-Day,Soreness,Right,Ankle,2026-12-13
 San Antonio Spurs,Victor Wembanyama,Day-To-Day,Bruise,Left,Hip,2026-12-13
 San Antonio Spurs,Tobias Harris,Out,Strain,Left,Calf,2026-12-13
 San Antonio Spurs,Keldon Johnson,Out,Strain,Right,Hamstring,2027-01-01
-San Antonio Spurs,Jayden Quaintance,Out,Surgery,Right,Knee,2026-12-13
+San Antonio Spurs,Jayden Quaintance,Out,Surgery,Right,Knee,2026-12-15
 Toronto Raptors,Collin Murray-Boyles,Day-To-Day,Bruise,Not Specified,Lower Leg,2026-12-13
 Toronto Raptors,Kawhi Leonard,Out,Inflammation,Left,Knee,2026-12-22
 Toronto Raptors,Trayce Jackson-Davis,Out,Sprain,Left,Ankle,2026-12-22
@@ -93,7 +91,6 @@ Utah Jazz,Svi Mykhailiuk,Out,Strain,Left,Calf,2026-12-12
 Utah Jazz,Jusuf Nurkic,Day-To-Day,,,Illness,2026-12-12
 Utah Jazz,Jaren Jackson Jr.,Out,Not Specified,Right,Knee,2026-12-23
 Utah Jazz,Josh Green,Out,Sprain,Right,Ankle,2026-12-16
-Washington Wizards,Deandre Ayton,Day-To-Day,,,Achilles,2026-12-12
 Washington Wizards,Tristan Vukcevic,Out,Pinched Nerve,Left,Hip,2026-12-14
 Washington Wizards,Justin Champagnie,Out,Not Specified,Right,Foot,2027-02-25
 Washington Wizards,Jamir Watkins,Out,Surgery,Left,Knee,2027-04-02
