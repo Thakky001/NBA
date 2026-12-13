@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -159,7 +159,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -213,7 +213,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -267,7 +267,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -321,7 +321,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -385,7 +385,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -449,7 +449,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -457,8 +457,8 @@
     "opponent": "Indiana Pacers",
     "opponent_abbr": "IND",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -513,7 +513,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -521,8 +521,8 @@
     "opponent": "Indiana Pacers",
     "opponent_abbr": "IND",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -577,7 +577,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -585,13 +585,13 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
-        "name": "Tyrese Haliburton",
+        "name": "Braden Smith",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Andrew Nembhard",
@@ -616,12 +616,12 @@
     ],
     "injuries": [
       {
-        "name": "Tyrese Haliburton",
+        "name": "Johnny Furphy",
         "position": "G",
-        "status": "Toss Up To Play"
+        "status": "Very Unlikely To Play"
       },
       {
-        "name": "Johnny Furphy",
+        "name": "Tyrese Haliburton",
         "position": "G",
         "status": "Very Unlikely To Play"
       },
@@ -636,7 +636,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -644,13 +644,13 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
-        "name": "Tyrese Haliburton",
+        "name": "Braden Smith",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Andrew Nembhard",
@@ -675,12 +675,12 @@
     ],
     "injuries": [
       {
-        "name": "Tyrese Haliburton",
+        "name": "Johnny Furphy",
         "position": "G",
-        "status": "Toss Up To Play"
+        "status": "Very Unlikely To Play"
       },
       {
-        "name": "Johnny Furphy",
+        "name": "Tyrese Haliburton",
         "position": "G",
         "status": "Very Unlikely To Play"
       },
@@ -695,7 +695,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -733,7 +733,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -771,7 +771,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -825,7 +825,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -879,7 +879,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -928,7 +928,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -977,7 +977,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "San Antonio Spurs": {
     "team": "San Antonio Spurs",
@@ -1046,7 +1046,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -1115,7 +1115,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "New Orleans Pelicans": {
     "team": "New Orleans Pelicans",
@@ -1164,7 +1164,7 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -1213,7 +1213,7 @@
         "status": "Toss Up To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "Sacramento Kings": {
     "team": "Sacramento Kings",
@@ -1235,14 +1235,14 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "De'Andre Hunter",
+        "name": "Leaky Black",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Keegan Murray",
+        "name": "De'Andre Hunter",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Domantas Sabonis",
@@ -1259,10 +1259,10 @@
       {
         "name": "Keegan Murray",
         "position": "F",
-        "status": "Toss Up To Play"
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   },
   "SAC": {
     "team": "Sacramento Kings",
@@ -1284,14 +1284,14 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "De'Andre Hunter",
+        "name": "Leaky Black",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Keegan Murray",
+        "name": "De'Andre Hunter",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Domantas Sabonis",
@@ -1308,9 +1308,9 @@
       {
         "name": "Keegan Murray",
         "position": "F",
-        "status": "Toss Up To Play"
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-13 20:16:14"
+    "scraped_at": "2026-12-13 21:46:12"
   }
 }
