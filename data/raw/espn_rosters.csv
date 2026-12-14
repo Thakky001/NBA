@@ -323,17 +323,17 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4397136,Saddiq Bey,41,Forward,"6' 8""",215 lbs,27,6.0,Villanova,3,New Orleans Pelicans
 4712862,Malik Dia,8,Forward,"6' 9""",250 lbs,22,0.0,Ole Miss,3,New Orleans Pelicans
 5144091,Jeremiah Fears,0,Guard,"6' 3""",190 lbs,20,2.0,Oklahoma,3,New Orleans Pelicans
-4437244,Jalen Green,,Guard,"6' 4""",186 lbs,24,6.0,,3,New Orleans Pelicans
+4437244,Jalen Green,4,Guard,"6' 4""",186 lbs,24,6.0,,3,New Orleans Pelicans
 5170947,AJ Johnson,14,Guard,"6' 5""",160 lbs,22,3.0,,3,New Orleans Pelicans
 4277813,Herbert Jones,2,Forward,"6' 7""",206 lbs,28,6.0,Alabama,3,New Orleans Pelicans
 3442,DeAndre Jordan,6,Center,"6' 11""",265 lbs,38,19.0,Texas A&M,3,New Orleans Pelicans
-3907823,Terance Mann,,Guard,"6' 6""",215 lbs,30,8.0,Florida State,3,New Orleans Pelicans
+3907823,Terance Mann,3,Guard,"6' 6""",215 lbs,30,8.0,Florida State,3,New Orleans Pelicans
 4683634,Bennedict Mathurin,24,Guard,"6' 5""",210 lbs,24,5.0,Arizona,3,New Orleans Pelicans
 4997538,Karlo Matkovic,17,Forward,"6' 10""",231 lbs,25,3.0,,3,New Orleans Pelicans
 4576086,Bryce McGowens,11,Guard,"6' 6""",190 lbs,24,5.0,Nebraska,3,New Orleans Pelicans
 5061589,Yves Missi,21,Center,"6' 11""",235 lbs,22,3.0,Baylor,3,New Orleans Pelicans
 4703115,Jaron Pierre Jr.,10,Guard,"6' 6""",210 lbs,24,0.0,SMU,3,New Orleans Pelicans
-4278104,Michael Porter Jr.,,Forward,"6' 10""",218 lbs,28,8.0,Missouri,3,New Orleans Pelicans
+4278104,Michael Porter Jr.,5,Forward,"6' 10""",218 lbs,28,8.0,Missouri,3,New Orleans Pelicans
 4869780,Derik Queen,22,Center,"6' 9""",250 lbs,21,2.0,Maryland,3,New Orleans Pelicans
 4683742,Julian Reese,13,Forward,"6' 9""",252 lbs,23,2.0,Maryland,3,New Orleans Pelicans
 4431675,Trendon Watford,9,Forward,"6' 8""",237 lbs,26,6.0,LSU,3,New Orleans Pelicans
