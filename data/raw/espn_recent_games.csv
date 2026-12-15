@@ -436,14 +436,16 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910101,2026-12-13T23:00Z,STATUS_FINAL,4,0.0,Final,2,Chicago Bulls,4,115,Houston Rockets,10,107,,,,,United Center
 401910102,2026-12-14T00:00Z,STATUS_FINAL,5,0.0,Final/OT,2,San Antonio Spurs,24,111,LA Clippers,12,106,,,,,Frost Bank Center
 401910103,2026-12-14T02:00Z,STATUS_FINAL,4,12:00,Final,2,Sacramento Kings,23,110,New Orleans Pelicans,3,122,,,,,Golden 1 Center
-401910104,2026-12-15T00:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 7:00 PM EST",2,Charlotte Hornets,30,0,Toronto Raptors,28,0,TOR -1.5,211.5,,,Spectrum Center
-401910105,2026-12-15T00:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 7:00 PM EST",2,Detroit Pistons,8,0,Brooklyn Nets,17,0,DET -8.5,213.5,,,Little Caesars Arena
-401910106,2026-12-15T00:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 7:00 PM EST",2,Orlando Magic,19,0,Philadelphia 76ers,20,0,PHI -2.5,210.5,,,Kia Center
-401910107,2026-12-15T00:30Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 7:30 PM EST",2,Boston Celtics,2,0,Washington Wizards,27,0,BOS -10.5,214.5,,,TD Garden
-401910108,2026-12-15T01:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 8:00 PM EST",2,Chicago Bulls,4,0,Miami Heat,14,0,MIA -7.5,235.5,,,United Center
-401910109,2026-12-15T01:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 8:00 PM EST",2,Dallas Mavericks,6,0,Milwaukee Bucks,15,0,DAL -7.5,231.5,,,American Airlines Center
-401910110,2026-12-15T01:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 8:00 PM EST",2,Memphis Grizzlies,29,0,Golden State Warriors,9,0,GS -1.5,224.5,,,FedExForum
-401910111,2026-12-15T01:30Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 8:30 PM EST",2,Houston Rockets,10,0,New York Knicks,18,0,HOU -4.5,212.5,,,Toyota Center (Houston)
-401910112,2026-12-15T02:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 9:00 PM EST",2,Phoenix Suns,21,0,Atlanta Hawks,1,0,PHX -2.5,223.5,,,Mortgage Matchup Center
-401910113,2026-12-15T02:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 9:00 PM EST",2,Utah Jazz,26,0,Minnesota Timberwolves,16,0,MIN -4.5,224.5,,,Delta Center
-401910114,2026-12-15T03:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 10:00 PM EST",2,Los Angeles Lakers,13,0,New Orleans Pelicans,3,0,LAL -6.5,227.5,,,crypto.com Arena
+401910104,2026-12-15T00:00Z,STATUS_IN_PROGRESS,4,1:49,1:49 - 4th Quarter,2,Charlotte Hornets,30,108,Toronto Raptors,28,94,,,,,Spectrum Center
+401910105,2026-12-15T00:00Z,STATUS_IN_PROGRESS,4,1:29,1:29 - 4th Quarter,2,Detroit Pistons,8,100,Brooklyn Nets,17,101,,,,,Little Caesars Arena
+401910106,2026-12-15T00:00Z,STATUS_FINAL,4,0.0,Final,2,Orlando Magic,19,133,Philadelphia 76ers,20,101,,,,,Kia Center
+401910107,2026-12-15T00:30Z,STATUS_IN_PROGRESS,3,26.2,26.2 - 3rd Quarter,2,Boston Celtics,2,104,Washington Wizards,27,74,,,,,TD Garden
+401910108,2026-12-15T01:00Z,STATUS_IN_PROGRESS,3,11:17,11:17 - 3rd Quarter,2,Chicago Bulls,4,57,Miami Heat,14,76,,,,,United Center
+401910109,2026-12-15T01:00Z,STATUS_IN_PROGRESS,3,6:03,6:03 - 3rd Quarter,2,Dallas Mavericks,6,66,Milwaukee Bucks,15,59,,,,,American Airlines Center
+401910110,2026-12-15T01:00Z,STATUS_IN_PROGRESS,3,9:11,9:11 - 3rd Quarter,2,Memphis Grizzlies,29,73,Golden State Warriors,9,72,,,,,FedExForum
+401910111,2026-12-15T01:30Z,STATUS_IN_PROGRESS,2,5:28,5:28 - 2nd Quarter,2,Houston Rockets,10,41,New York Knicks,18,49,,,,,Toyota Center (Houston)
+401910112,2026-12-15T02:00Z,STATUS_IN_PROGRESS,1,3:14,3:14 - 1st Quarter,2,Phoenix Suns,21,27,Atlanta Hawks,1,19,,,,,Mortgage Matchup Center
+401910113,2026-12-15T02:00Z,STATUS_IN_PROGRESS,1,4:39,4:39 - 1st Quarter,2,Utah Jazz,26,14,Minnesota Timberwolves,16,18,,,,,Delta Center
+401910114,2026-12-15T03:00Z,STATUS_SCHEDULED,0,0.0,"Mon, December 14th at 10:00 PM EST",2,Los Angeles Lakers,13,0,New Orleans Pelicans,3,0,LAL -7.5,225.5,,,crypto.com Arena
+401910115,2026-12-16T01:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 15th at 8:00 PM EST",2,Cleveland Cavaliers,5,0,San Antonio Spurs,24,0,SA -4.5,227.5,,,Rocket Arena
+401910116,2026-12-16T04:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 15th at 11:00 PM EST",2,Portland Trail Blazers,22,0,Denver Nuggets,7,0,,,,,Moda Center
