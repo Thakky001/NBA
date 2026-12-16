@@ -447,5 +447,18 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910112,2026-12-15T02:00Z,STATUS_FINAL,4,12:00,Final,2,Phoenix Suns,21,124,Atlanta Hawks,1,106,,,,,Mortgage Matchup Center
 401910113,2026-12-15T02:00Z,STATUS_FINAL,4,12:00,Final,2,Utah Jazz,26,115,Minnesota Timberwolves,16,119,,,,,Delta Center
 401910114,2026-12-15T03:00Z,STATUS_FINAL,4,12:00,Final,2,Los Angeles Lakers,13,111,New Orleans Pelicans,3,103,,,,,crypto.com Arena
-401910115,2026-12-16T01:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 15th at 8:00 PM EST",2,Cleveland Cavaliers,5,0,San Antonio Spurs,24,0,SA -4.5,224.5,,,Rocket Arena
-401910116,2026-12-16T04:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 15th at 11:00 PM EST",2,Portland Trail Blazers,22,0,Denver Nuggets,7,0,DEN -2.5,234.5,,,Moda Center
+401910115,2026-12-16T01:00Z,STATUS_IN_PROGRESS,3,10:38,10:38 - 3rd Quarter,2,Cleveland Cavaliers,5,63,San Antonio Spurs,24,67,,,,,Rocket Arena
+401910116,2026-12-16T04:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 15th at 11:00 PM EST",2,Portland Trail Blazers,22,0,Denver Nuggets,7,0,DEN -3.5,235.5,,,Moda Center
+401910117,2026-12-17T00:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 7:00 PM EST",2,Boston Celtics,2,0,Washington Wizards,27,0,BOS -11.5,216.5,,,TD Garden
+401910118,2026-12-17T00:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 7:00 PM EST",2,Charlotte Hornets,30,0,LA Clippers,12,0,CHA -3.5,212.5,,,Spectrum Center
+401910119,2026-12-17T00:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 7:00 PM EST",2,Detroit Pistons,8,0,Phoenix Suns,21,0,DET -5.5,216.5,,,Little Caesars Arena
+401910120,2026-12-17T00:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 7:00 PM EST",2,Indiana Pacers,11,0,Golden State Warriors,9,0,IND -1.5,233.5,,,Gainbridge Fieldhouse
+401910121,2026-12-17T00:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 7:00 PM EST",2,Orlando Magic,19,0,Cleveland Cavaliers,5,0,,,,,Kia Center
+401910122,2026-12-17T00:30Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 7:30 PM EST",2,Brooklyn Nets,17,0,Dallas Mavericks,6,0,DAL -3.5,225.5,,,Barclays Center
+401910123,2026-12-17T00:30Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 7:30 PM EST",2,Toronto Raptors,28,0,San Antonio Spurs,24,0,,,,,Scotiabank Arena
+401910124,2026-12-17T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 8:00 PM EST",2,Chicago Bulls,4,0,Utah Jazz,26,0,CHI -2.5,236.5,,,United Center
+401910125,2026-12-17T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 8:00 PM EST",2,Memphis Grizzlies,29,0,Miami Heat,14,0,MIA -2.5,230.5,,,FedExForum
+401910126,2026-12-17T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 8:00 PM EST",2,New Orleans Pelicans,3,0,New York Knicks,18,0,NY -6.5,222.5,,,Smoothie King Center
+401910127,2026-12-17T01:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 8:00 PM EST",2,Oklahoma City Thunder,25,0,Sacramento Kings,23,0,OKC -14.5,225.5,,,Paycom Center
+401910128,2026-12-17T01:30Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 8:30 PM EST",2,Houston Rockets,10,0,Milwaukee Bucks,15,0,HOU -15.5,229.5,,,Toyota Center (Houston)
+401910129,2026-12-17T02:30Z,STATUS_SCHEDULED,0,0.0,"Wed, December 16th at 9:30 PM EST",2,Minnesota Timberwolves,16,0,Los Angeles Lakers,13,0,MIN -2.5,224.5,,,Target Center
