@@ -449,19 +449,19 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910114,2026-12-15T03:00Z,STATUS_FINAL,4,12:00,Final,2,Los Angeles Lakers,13,111,New Orleans Pelicans,3,103,,,,,crypto.com Arena
 401910115,2026-12-16T01:00Z,STATUS_FINAL,4,0.0,Final,2,Cleveland Cavaliers,5,113,San Antonio Spurs,24,117,,,,,Rocket Arena
 401910116,2026-12-16T04:00Z,STATUS_FINAL,4,12:00,Final,2,Portland Trail Blazers,22,111,Denver Nuggets,7,120,,,,,Moda Center
-401910117,2026-12-17T00:00Z,STATUS_FINAL,4,0.0,Final,2,Boston Celtics,2,119,Washington Wizards,27,114,,,,,TD Garden
+401910117,2026-12-17T00:00Z,STATUS_FINAL,4,12:00,Final,2,Boston Celtics,2,119,Washington Wizards,27,114,,,,,TD Garden
 401910118,2026-12-17T00:00Z,STATUS_FINAL,4,12:00,Final,2,Charlotte Hornets,30,109,LA Clippers,12,86,,,,,Spectrum Center
 401910119,2026-12-17T00:00Z,STATUS_FINAL,4,12:00,Final,2,Detroit Pistons,8,108,Phoenix Suns,21,120,,,,,Little Caesars Arena
 401910120,2026-12-17T00:00Z,STATUS_FINAL,4,12:00,Final,2,Indiana Pacers,11,129,Golden State Warriors,9,106,,,,,Gainbridge Fieldhouse
 401910121,2026-12-17T00:00Z,STATUS_FINAL,4,12:00,Final,2,Orlando Magic,19,112,Cleveland Cavaliers,5,130,,,,,Kia Center
-401910122,2026-12-17T00:30Z,STATUS_IN_PROGRESS,4,1:03,1:03 - 4th Quarter,2,Brooklyn Nets,17,106,Dallas Mavericks,6,114,,,,,Barclays Center
-401910123,2026-12-17T00:30Z,STATUS_END_PERIOD,4,0.1,End of 4th Quarter,2,Toronto Raptors,28,93,San Antonio Spurs,24,106,,,,,Scotiabank Arena
-401910124,2026-12-17T01:00Z,STATUS_END_PERIOD,3,0.1,End of 3rd Quarter,2,Chicago Bulls,4,98,Utah Jazz,26,71,,,,,United Center
-401910125,2026-12-17T01:00Z,STATUS_IN_PROGRESS,4,10:06,10:06 - 4th Quarter,2,Memphis Grizzlies,29,88,Miami Heat,14,82,,,,,FedExForum
-401910126,2026-12-17T01:00Z,STATUS_END_PERIOD,3,0.0,End of 3rd Quarter,2,New Orleans Pelicans,3,92,New York Knicks,18,88,,,,,Smoothie King Center
-401910127,2026-12-17T01:00Z,STATUS_IN_PROGRESS,3,10.3,10.3 - 3rd Quarter,2,Oklahoma City Thunder,25,89,Sacramento Kings,23,68,,,,,Paycom Center
-401910128,2026-12-17T01:30Z,STATUS_IN_PROGRESS,3,11:03,11:03 - 3rd Quarter,2,Houston Rockets,10,73,Milwaukee Bucks,15,46,,,,,Toyota Center (Houston)
-401910129,2026-12-17T02:47Z,STATUS_IN_PROGRESS,1,7:19,7:19 - 1st Quarter,2,Minnesota Timberwolves,16,8,Los Angeles Lakers,13,20,,,,,Target Center
-401910130,2026-12-18T00:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 17th at 7:00 PM EST",2,Indiana Pacers,11,0,Portland Trail Blazers,22,0,,,,,Gainbridge Fieldhouse
-401910131,2026-12-18T00:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 17th at 7:00 PM EST",2,Philadelphia 76ers,20,0,Dallas Mavericks,6,0,PHI -5.5,224.5,,,Xfinity Mobile Arena
-401910132,2026-12-18T02:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 17th at 9:00 PM EST",2,Denver Nuggets,7,0,Atlanta Hawks,1,0,DEN -6.5,232.5,,,Ball Arena
+401910122,2026-12-17T00:30Z,STATUS_FINAL,4,12:00,Final,2,Brooklyn Nets,17,118,Dallas Mavericks,6,124,,,,,Barclays Center
+401910123,2026-12-17T00:30Z,STATUS_FINAL,4,12:00,Final,2,Toronto Raptors,28,93,San Antonio Spurs,24,106,,,,,Scotiabank Arena
+401910124,2026-12-17T01:00Z,STATUS_FINAL,4,12:00,Final,2,Chicago Bulls,4,131,Utah Jazz,26,96,,,,,United Center
+401910125,2026-12-17T01:00Z,STATUS_FINAL,4,12:00,Final,2,Memphis Grizzlies,29,113,Miami Heat,14,106,,,,,FedExForum
+401910126,2026-12-17T01:00Z,STATUS_FINAL,4,0.0,Final,2,New Orleans Pelicans,3,113,New York Knicks,18,114,,,,,Smoothie King Center
+401910127,2026-12-17T01:00Z,STATUS_FINAL,4,12:00,Final,2,Oklahoma City Thunder,25,113,Sacramento Kings,23,102,,,,,Paycom Center
+401910128,2026-12-17T01:30Z,STATUS_FINAL,4,12:00,Final,2,Houston Rockets,10,122,Milwaukee Bucks,15,111,,,,,Toyota Center (Houston)
+401910129,2026-12-17T02:47Z,STATUS_FINAL,4,12:00,Final,2,Minnesota Timberwolves,16,118,Los Angeles Lakers,13,121,,,,,Target Center
+401910130,2026-12-18T00:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 17th at 7:00 PM EST",2,Indiana Pacers,11,0,Portland Trail Blazers,22,0,POR -2.5,227.5,,,Gainbridge Fieldhouse
+401910131,2026-12-18T00:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 17th at 7:00 PM EST",2,Philadelphia 76ers,20,0,Dallas Mavericks,6,0,PHI -7.5,225.5,,,Xfinity Mobile Arena
+401910132,2026-12-18T02:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 17th at 9:00 PM EST",2,Denver Nuggets,7,0,Atlanta Hawks,1,0,DEN -4.5,233.5,,,Ball Arena
