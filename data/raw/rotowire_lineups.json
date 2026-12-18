@@ -61,7 +61,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -125,7 +125,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -184,7 +184,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -243,7 +243,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -317,7 +317,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -391,7 +391,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -440,7 +440,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -489,7 +489,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -497,8 +497,8 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Kingston Flemings",
@@ -553,7 +553,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -561,8 +561,8 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Kingston Flemings",
@@ -617,7 +617,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -625,8 +625,8 @@
     "opponent": "Atlanta Hawks",
     "opponent_abbr": "ATL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -634,7 +634,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Julian Strawther",
+        "name": "Trevon Brazile",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -676,7 +676,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -684,8 +684,8 @@
     "opponent": "Atlanta Hawks",
     "opponent_abbr": "ATL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -693,7 +693,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Julian Strawther",
+        "name": "Trevon Brazile",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -735,6 +735,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-17 23:46:31"
+    "scraped_at": "2026-12-18 01:46:13"
   }
 }
