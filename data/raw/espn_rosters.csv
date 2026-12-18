@@ -74,10 +74,10 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4711294,Matas Buzelis,14,Forward,"6' 8""",209 lbs,22,3.0,,4,Chicago Bulls
 4278067,Nic Claxton,9,Center,"6' 11""",215 lbs,27,8.0,Georgia,4,Chicago Bulls
 4066650,Zach Collins,12,Forward,"6' 9""",250 lbs,29,10.0,Gonzaga,4,Chicago Bulls
-5242496,Noa Essengue,2,Forward,"6' 11""",206 lbs,19,2.0,,4,Chicago Bulls
+5242496,Noa Essengue,2,Forward,"6' 11""",206 lbs,20,2.0,,4,Chicago Bulls
 4871145,Josh Giddey,3,Guard,"6' 7""",216 lbs,24,6.0,,4,Chicago Bulls
 4683750,Jordan Hawkins,15,Guard,"6' 5""",190 lbs,24,4.0,UConn,4,Chicago Bulls
-2990984,Buddy Hield,7,Guard,"6' 4""",220 lbs,33,11.0,Oklahoma,4,Chicago Bulls
+2990984,Buddy Hield,7,Guard,"6' 4""",220 lbs,34,11.0,Oklahoma,4,Chicago Bulls
 4395626,Tre Jones,30,Guard,"6' 1""",185 lbs,26,7.0,Duke,4,Chicago Bulls
 5044385,Leonard Miller,11,Forward,"6' 10""",220 lbs,23,4.0,,4,Chicago Bulls
 4432822,Isaac Okoro,35,Forward,"6' 4""",225 lbs,25,7.0,Auburn,4,Chicago Bulls
@@ -254,7 +254,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4600663,Zach Edey,14,Center,"7' 3""",305 lbs,24,3.0,Purdue,29,Memphis Grizzlies
 2991070,Jerami Grant,3,Forward,"6' 7""",213 lbs,32,13.0,Syracuse,29,Memphis Grizzlies
 4684806,Taylor Hendricks,22,Forward,"6' 9""",215 lbs,23,4.0,UCF,29,Memphis Grizzlies
-5105550,GG Jackson,45,Forward,"6' 9""",210 lbs,21,4.0,South Carolina,29,Memphis Grizzlies
+5105550,GG Jackson,45,Forward,"6' 9""",210 lbs,22,4.0,South Carolina,29,Memphis Grizzlies
 4065733,Ty Jerome,2,Guard,"6' 5""",195 lbs,29,8.0,Virginia,29,Memphis Grizzlies
 5231919,Karim Lopez,35,Forward,"6' 8""",222 lbs,19,0.0,,29,Memphis Grizzlies
 4596528,Lawson Lovering,34,Center,"7' 1""",233 lbs,23,,Utah,29,Memphis Grizzlies
