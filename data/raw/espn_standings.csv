@@ -1,31 +1,31 @@
 team,conference,wins,losses,win_pct,games_behind,streak,home_record,away_record,points_for,points_against,point_diff
-Milwaukee Bucks,Eastern Conference,5.0,23.0,0.17857143,14.5,-5.0,0-0,0-0,3081.0,3379.0,-298.0
-Washington Wizards,Eastern Conference,9.0,18.0,0.33333334,10.0,-3.0,0-0,0-0,2945.0,3130.0,-185.0
-Charlotte Hornets,Eastern Conference,8.0,17.0,0.32,10.0,3.0,0-0,0-0,2574.0,2713.0,-139.0
-Brooklyn Nets,Eastern Conference,9.0,17.0,0.34615386,9.5,-1.0,0-0,0-0,2891.0,3033.0,-142.0
-Toronto Raptors,Eastern Conference,10.0,16.0,0.3846154,8.5,-3.0,0-0,0-0,2910.0,2904.0,6.0
-Cleveland Cavaliers,Eastern Conference,11.0,16.0,0.4074074,8.0,1.0,0-0,0-0,3115.0,3177.0,-62.0
-Indiana Pacers,Eastern Conference,11.0,16.0,0.4074074,8.0,-1.0,0-0,0-0,3062.0,3066.0,-4.0
-Chicago Bulls,Eastern Conference,11.0,15.0,0.42307693,7.5,1.0,0-0,0-0,2993.0,3093.0,-100.0
-Orlando Magic,Eastern Conference,13.0,12.0,0.52,5.0,-1.0,0-0,0-0,2736.0,2740.0,-4.0
-New York Knicks,Eastern Conference,15.0,12.0,0.5555556,4.0,2.0,0-0,0-0,2957.0,2876.0,81.0
-Detroit Pistons,Eastern Conference,15.0,11.0,0.5769231,3.5,-3.0,0-0,0-0,2876.0,2777.0,99.0
-Atlanta Hawks,Eastern Conference,16.0,10.0,0.61538464,2.5,1.0,0-0,0-0,2975.0,2919.0,56.0
-Miami Heat,Eastern Conference,17.0,9.0,0.65384614,1.5,-1.0,0-0,0-0,3081.0,3025.0,56.0
-Philadelphia 76ers,Eastern Conference,19.0,9.0,0.6785714,0.5,1.0,0-0,0-0,3115.0,3140.0,-25.0
-Boston Celtics,Eastern Conference,19.0,8.0,0.7037037,0.0,7.0,0-0,0-0,3039.0,2787.0,252.0
-Sacramento Kings,Western Conference,3.0,22.0,0.12,18.5,-2.0,0-0,0-0,2653.0,2959.0,-306.0
-LA Clippers,Western Conference,5.0,20.0,0.2,16.5,-5.0,0-0,0-0,2710.0,2875.0,-165.0
-Utah Jazz,Western Conference,7.0,21.0,0.25,16.0,-3.0,0-0,0-0,3081.0,3260.0,-179.0
-New Orleans Pelicans,Western Conference,8.0,20.0,0.2857143,15.0,-2.0,0-0,0-0,3199.0,3354.0,-155.0
-Phoenix Suns,Western Conference,12.0,14.0,0.46153846,10.0,2.0,0-0,0-0,2936.0,2975.0,-39.0
-Oklahoma City Thunder,Western Conference,14.0,12.0,0.53846157,8.0,3.0,0-0,0-0,2943.0,2869.0,74.0
-Golden State Warriors,Western Conference,14.0,12.0,0.53846157,8.0,-2.0,0-0,0-0,2942.0,2954.0,-12.0
-Denver Nuggets,Western Conference,14.0,11.0,0.56,7.5,-1.0,0-0,0-0,2887.0,2904.0,-17.0
-Dallas Mavericks,Western Conference,15.0,11.0,0.5769231,7.0,-1.0,0-0,0-0,2943.0,2908.0,35.0
-Portland Trail Blazers,Western Conference,16.0,11.0,0.5925926,6.5,1.0,0-0,0-0,3068.0,2984.0,84.0
-Memphis Grizzlies,Western Conference,19.0,9.0,0.6785714,4.0,3.0,0-0,0-0,3253.0,3050.0,203.0
-Minnesota Timberwolves,Western Conference,20.0,8.0,0.71428573,3.0,-1.0,0-0,0-0,3249.0,3016.0,233.0
-Houston Rockets,Western Conference,20.0,7.0,0.7407407,2.5,1.0,0-0,0-0,3186.0,2962.0,224.0
-Los Angeles Lakers,Western Conference,20.0,6.0,0.7692308,2.0,2.0,0-0,0-0,3050.0,2910.0,140.0
-San Antonio Spurs,Western Conference,23.0,5.0,0.8214286,0.0,6.0,0-0,0-0,3270.0,2981.0,289.0
+Milwaukee Bucks,Eastern Conference,5.0,24.0,0.1724138,15.5,-6.0,0-0,0-0,3194.0,3498.0,-304.0
+Brooklyn Nets,Eastern Conference,9.0,18.0,0.33333334,10.5,-2.0,0-0,0-0,2988.0,3134.0,-146.0
+Washington Wizards,Eastern Conference,10.0,18.0,0.35714287,10.0,1.0,0-0,0-0,3053.0,3235.0,-182.0
+Charlotte Hornets,Eastern Conference,9.0,17.0,0.34615386,10.0,4.0,0-0,0-0,2695.0,2822.0,-127.0
+Cleveland Cavaliers,Eastern Conference,11.0,17.0,0.39285713,9.0,-1.0,0-0,0-0,3224.0,3295.0,-71.0
+Toronto Raptors,Eastern Conference,11.0,16.0,0.4074074,8.5,1.0,0-0,0-0,3025.0,3016.0,9.0
+Indiana Pacers,Eastern Conference,11.0,16.0,0.4074074,8.5,-1.0,0-0,0-0,3062.0,3066.0,-4.0
+Chicago Bulls,Eastern Conference,12.0,15.0,0.44444445,7.5,2.0,0-0,0-0,3104.0,3200.0,-96.0
+Orlando Magic,Eastern Conference,14.0,12.0,0.53846157,5.0,1.0,0-0,0-0,2837.0,2837.0,0.0
+New York Knicks,Eastern Conference,15.0,13.0,0.53571427,5.0,-1.0,0-0,0-0,3062.0,2984.0,78.0
+Detroit Pistons,Eastern Conference,16.0,11.0,0.5925926,3.5,1.0,0-0,0-0,2994.0,2886.0,108.0
+Atlanta Hawks,Eastern Conference,16.0,10.0,0.61538464,3.0,1.0,0-0,0-0,2975.0,2919.0,56.0
+Miami Heat,Eastern Conference,18.0,9.0,0.6666667,1.5,1.0,0-0,0-0,3198.0,3131.0,67.0
+Philadelphia 76ers,Eastern Conference,19.0,9.0,0.6785714,1.0,1.0,0-0,0-0,3115.0,3140.0,-25.0
+Boston Celtics,Eastern Conference,20.0,8.0,0.71428573,0.0,8.0,0-0,0-0,3183.0,2916.0,267.0
+Sacramento Kings,Western Conference,4.0,22.0,0.15384616,17.5,1.0,0-0,0-0,2776.0,3071.0,-295.0
+LA Clippers,Western Conference,5.0,21.0,0.1923077,16.5,-6.0,0-0,0-0,2816.0,2992.0,-176.0
+Utah Jazz,Western Conference,7.0,22.0,0.2413793,16.0,-4.0,0-0,0-0,3210.0,3404.0,-194.0
+New Orleans Pelicans,Western Conference,8.0,21.0,0.27586207,15.0,-3.0,0-0,0-0,3311.0,3477.0,-166.0
+Phoenix Suns,Western Conference,13.0,14.0,0.4814815,9.0,3.0,0-0,0-0,3055.0,3088.0,-33.0
+Oklahoma City Thunder,Western Conference,14.0,13.0,0.5185185,8.0,-1.0,0-0,0-0,3052.0,2990.0,62.0
+Golden State Warriors,Western Conference,14.0,13.0,0.5185185,8.0,-3.0,0-0,0-0,3054.0,3069.0,-15.0
+Denver Nuggets,Western Conference,14.0,11.0,0.56,7.0,-1.0,0-0,0-0,2887.0,2904.0,-17.0
+Dallas Mavericks,Western Conference,15.0,11.0,0.5769231,6.5,-1.0,0-0,0-0,2943.0,2908.0,35.0
+Portland Trail Blazers,Western Conference,16.0,11.0,0.5925926,6.0,1.0,0-0,0-0,3068.0,2984.0,84.0
+Memphis Grizzlies,Western Conference,19.0,10.0,0.6551724,4.0,-1.0,0-0,0-0,3357.0,3181.0,176.0
+Minnesota Timberwolves,Western Conference,20.0,9.0,0.6896552,3.0,-2.0,0-0,0-0,3365.0,3147.0,218.0
+Houston Rockets,Western Conference,21.0,7.0,0.75,1.5,2.0,0-0,0-0,3317.0,3066.0,251.0
+Los Angeles Lakers,Western Conference,21.0,6.0,0.7777778,1.0,3.0,0-0,0-0,3181.0,3026.0,155.0
+San Antonio Spurs,Western Conference,23.0,6.0,0.79310346,0.0,-1.0,0-0,0-0,3377.0,3092.0,285.0

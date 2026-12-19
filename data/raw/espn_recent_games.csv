@@ -465,19 +465,19 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910130,2026-12-18T00:00Z,STATUS_FINAL,4,0.0,Final,2,Indiana Pacers,11,100,Portland Trail Blazers,22,108,,,,,Gainbridge Fieldhouse
 401910131,2026-12-18T00:00Z,STATUS_FINAL,4,0.0,Final,2,Philadelphia 76ers,20,111,Dallas Mavericks,6,108,,,,,Xfinity Mobile Arena
 401910132,2026-12-18T02:00Z,STATUS_FINAL,4,12:00,Final,2,Denver Nuggets,7,115,Atlanta Hawks,1,122,,,,,Ball Arena
-401910133,2026-12-19T00:00Z,STATUS_IN_PROGRESS,4,11:14,11:14 - 4th Quarter,2,Charlotte Hornets,30,99,Oklahoma City Thunder,25,86,,,,,Spectrum Center
-401910135,2026-12-19T00:00Z,STATUS_IN_PROGRESS,3,1:08,1:08 - 3rd Quarter,2,Washington Wizards,27,85,New York Knicks,18,75,,,,,Capital One Arena
-401910139,2026-12-19T00:00Z,STATUS_IN_PROGRESS,3,5:17,5:17 - 3rd Quarter,2,Toronto Raptors,28,70,Golden State Warriors,9,67,,,,,Scotiabank Arena
-401910136,2026-12-19T00:30Z,STATUS_HALFTIME,2,0.1,Halftime,2,Boston Celtics,2,71,Utah Jazz,26,51,,,,,TD Garden
-401910137,2026-12-19T00:30Z,STATUS_HALFTIME,2,0.0,Halftime,2,Brooklyn Nets,17,56,Orlando Magic,19,53,,,,,Barclays Center
-401910138,2026-12-19T00:30Z,STATUS_HALFTIME,2,0.0,Halftime,2,Detroit Pistons,8,60,Cleveland Cavaliers,5,53,,,,,Little Caesars Arena
-401910134,2026-12-19T01:00Z,STATUS_IN_PROGRESS,2,8:52,8:52 - 2nd Quarter,2,Miami Heat,14,38,LA Clippers,12,39,,,,,Kaseya Center
-401910140,2026-12-19T01:00Z,STATUS_IN_PROGRESS,2,10:28,10:28 - 2nd Quarter,2,Memphis Grizzlies,29,21,Houston Rockets,10,37,,,,,FedExForum
-401910141,2026-12-19T01:00Z,STATUS_IN_PROGRESS,2,6:36,6:36 - 2nd Quarter,2,Milwaukee Bucks,15,35,Phoenix Suns,21,45,,,,,Fiserv Forum
-401910142,2026-12-19T01:00Z,STATUS_IN_PROGRESS,2,9:03,9:03 - 2nd Quarter,2,Minnesota Timberwolves,16,40,Los Angeles Lakers,13,38,,,,,Target Center
-401910143,2026-12-19T01:00Z,STATUS_IN_PROGRESS,2,8:01,8:01 - 2nd Quarter,2,New Orleans Pelicans,3,33,Sacramento Kings,23,40,,,,,Smoothie King Center
-401910144,2026-12-19T01:00Z,STATUS_IN_PROGRESS,2,9:21,9:21 - 2nd Quarter,2,San Antonio Spurs,24,29,Chicago Bulls,4,26,,,,,Frost Bank Center
-401910145,2026-12-19T23:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 6:00 PM EST",2,Charlotte Hornets,30,0,Portland Trail Blazers,22,0,,,,,Spectrum Center
-401910146,2026-12-20T00:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 7:00 PM EST",2,Atlanta Hawks,1,0,Orlando Magic,19,0,,,,,State Farm Arena
-401910147,2026-12-20T01:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 8:00 PM EST",2,Dallas Mavericks,6,0,Chicago Bulls,4,0,DAL -6.5,227.5,,,American Airlines Center
-401910148,2026-12-20T02:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 9:00 PM EST",2,Denver Nuggets,7,0,Los Angeles Lakers,13,0,,,,,Ball Arena
+401910133,2026-12-19T00:00Z,STATUS_FINAL,4,0.0,Final,2,Charlotte Hornets,30,121,Oklahoma City Thunder,25,109,,,,,Spectrum Center
+401910135,2026-12-19T00:00Z,STATUS_FINAL,4,0.0,Final,2,Washington Wizards,27,108,New York Knicks,18,105,,,,,Capital One Arena
+401910139,2026-12-19T00:00Z,STATUS_FINAL,4,0.0,Final,2,Toronto Raptors,28,115,Golden State Warriors,9,112,,,,,Scotiabank Arena
+401910136,2026-12-19T00:30Z,STATUS_FINAL,4,0.0,Final,2,Boston Celtics,2,144,Utah Jazz,26,129,,,,,TD Garden
+401910137,2026-12-19T00:30Z,STATUS_FINAL,4,0.0,Final,2,Brooklyn Nets,17,97,Orlando Magic,19,101,,,,,Barclays Center
+401910138,2026-12-19T00:30Z,STATUS_FINAL,4,0.0,Final,2,Detroit Pistons,8,118,Cleveland Cavaliers,5,109,,,,,Little Caesars Arena
+401910134,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,Miami Heat,14,117,LA Clippers,12,106,,,,,Kaseya Center
+401910140,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,Memphis Grizzlies,29,104,Houston Rockets,10,131,,,,,FedExForum
+401910141,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,Milwaukee Bucks,15,113,Phoenix Suns,21,119,,,,,Fiserv Forum
+401910142,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,Minnesota Timberwolves,16,116,Los Angeles Lakers,13,131,,,,,Target Center
+401910143,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,New Orleans Pelicans,3,112,Sacramento Kings,23,123,,,,,Smoothie King Center
+401910144,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,San Antonio Spurs,24,107,Chicago Bulls,4,111,,,,,Frost Bank Center
+401910145,2026-12-19T23:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 6:00 PM EST",2,Charlotte Hornets,30,0,Portland Trail Blazers,22,0,POR -4.5,212.5,,,Spectrum Center
+401910146,2026-12-20T00:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 7:00 PM EST",2,Atlanta Hawks,1,0,Orlando Magic,19,0,ATL -4.5,218.5,,,State Farm Arena
+401910147,2026-12-20T01:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 8:00 PM EST",2,Dallas Mavericks,6,0,Chicago Bulls,4,0,DAL -6.5,228.5,,,American Airlines Center
+401910148,2026-12-20T02:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 9:00 PM EST",2,Denver Nuggets,7,0,Los Angeles Lakers,13,0,DEN -5.5,232.5,,,Ball Arena
