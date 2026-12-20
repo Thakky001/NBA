@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "Charlotte Hornets": {
     "team": "Charlotte Hornets",
@@ -149,7 +149,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "CHA": {
     "team": "Charlotte Hornets",
@@ -193,7 +193,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -257,7 +257,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -321,7 +321,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -390,7 +390,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -459,7 +459,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -467,13 +467,13 @@
     "opponent": "Dallas Mavericks",
     "opponent_abbr": "DAL",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
         "position": "PG",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Norman Powell",
@@ -498,16 +498,6 @@
     ],
     "injuries": [
       {
-        "name": "Josh Giddey",
-        "position": "G",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "Patrick Williams",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Noa Essengue",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -523,7 +513,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -531,13 +521,13 @@
     "opponent": "Dallas Mavericks",
     "opponent_abbr": "DAL",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
         "position": "PG",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Norman Powell",
@@ -562,16 +552,6 @@
     ],
     "injuries": [
       {
-        "name": "Josh Giddey",
-        "position": "G",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "Patrick Williams",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Noa Essengue",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -587,7 +567,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -595,8 +575,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Cooper Flagg",
@@ -614,7 +594,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Santi Aldama",
+        "name": "Morez Johnson",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -656,7 +636,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -664,8 +644,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Cooper Flagg",
@@ -683,7 +663,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Santi Aldama",
+        "name": "Morez Johnson",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -725,7 +705,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "Los Angeles Lakers": {
     "team": "Los Angeles Lakers",
@@ -747,9 +727,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Matisse Thybulle",
+        "name": "Ziaire Williams",
         "position": "SF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Jake LaRavia",
@@ -764,16 +744,6 @@
     ],
     "injuries": [
       {
-        "name": "Adou Thiero",
-        "position": "F",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Matisse Thybulle",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Luka Doncic",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -782,9 +752,19 @@
         "name": "Bronny James",
         "position": "G",
         "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Adou Thiero",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Matisse Thybulle",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "LAL": {
     "team": "Los Angeles Lakers",
@@ -806,9 +786,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Matisse Thybulle",
+        "name": "Ziaire Williams",
         "position": "SF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Jake LaRavia",
@@ -823,16 +803,6 @@
     ],
     "injuries": [
       {
-        "name": "Adou Thiero",
-        "position": "F",
-        "status": "Very Likely To Play"
-      },
-      {
-        "name": "Matisse Thybulle",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Luka Doncic",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -841,9 +811,19 @@
         "name": "Bronny James",
         "position": "G",
         "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Adou Thiero",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
+        "name": "Matisse Thybulle",
+        "position": "F",
+        "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -870,9 +850,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Derrick Jones",
+        "name": "Rui Hachimura",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Nikola Jokic",
@@ -887,7 +867,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -914,9 +894,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Derrick Jones",
+        "name": "Rui Hachimura",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Nikola Jokic",
@@ -931,6 +911,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-19 23:46:14"
+    "scraped_at": "2026-12-20 00:46:16"
   }
 }
