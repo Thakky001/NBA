@@ -477,17 +477,17 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910142,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,Minnesota Timberwolves,16,116,Los Angeles Lakers,13,131,,,,,Target Center
 401910143,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,New Orleans Pelicans,3,112,Sacramento Kings,23,123,,,,,Smoothie King Center
 401910144,2026-12-19T01:00Z,STATUS_FINAL,4,0.0,Final,2,San Antonio Spurs,24,107,Chicago Bulls,4,111,,,,,Frost Bank Center
-401910145,2026-12-19T23:00Z,STATUS_IN_PROGRESS,5,58.2,58.2 - OT,2,Charlotte Hornets,30,108,Portland Trail Blazers,22,116,,,,,Spectrum Center
-401910146,2026-12-20T00:00Z,STATUS_IN_PROGRESS,3,5:53,5:53 - 3rd Quarter,2,Atlanta Hawks,1,68,Orlando Magic,19,58,,,,,State Farm Arena
-401910147,2026-12-20T01:00Z,STATUS_IN_PROGRESS,1,0.1,0.1 - 1st Quarter,2,Dallas Mavericks,6,33,Chicago Bulls,4,19,,,,,American Airlines Center
-401910148,2026-12-20T02:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 19th at 9:00 PM EST",2,Denver Nuggets,7,0,Los Angeles Lakers,13,0,DEN -7.5,232.5,,,Ball Arena
-401910149,2026-12-20T20:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 3:00 PM EST",2,Brooklyn Nets,17,0,Washington Wizards,27,0,,,,,Barclays Center
-401910150,2026-12-20T20:30Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 3:30 PM EST",2,Toronto Raptors,28,0,Houston Rockets,10,0,HOU -7.5,221.5,,,Scotiabank Arena
-401910151,2026-12-20T21:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 4:00 PM EST",2,Memphis Grizzlies,29,0,Phoenix Suns,21,0,MEM -4.5,222.5,,,FedExForum
-401910152,2026-12-20T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 6:00 PM EST",2,Cleveland Cavaliers,5,0,Utah Jazz,26,0,CLE -8.5,237.5,,,Rocket Arena
+401910145,2026-12-19T23:00Z,STATUS_FINAL,5,0.0,Final/OT,2,Charlotte Hornets,30,108,Portland Trail Blazers,22,119,,,,,Spectrum Center
+401910146,2026-12-20T00:00Z,STATUS_FINAL,4,0.0,Final,2,Atlanta Hawks,1,99,Orlando Magic,19,91,,,,,State Farm Arena
+401910147,2026-12-20T01:00Z,STATUS_FINAL,4,0.0,Final,2,Dallas Mavericks,6,128,Chicago Bulls,4,107,,,,,American Airlines Center
+401910148,2026-12-20T02:00Z,STATUS_FINAL,4,0.0,Final,2,Denver Nuggets,7,106,Los Angeles Lakers,13,114,,,,,Ball Arena
+401910149,2026-12-20T20:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 3:00 PM EST",2,Brooklyn Nets,17,0,Washington Wizards,27,0,BKN -3.5,224.5,,,Barclays Center
+401910150,2026-12-20T20:30Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 3:30 PM EST",2,Toronto Raptors,28,0,Houston Rockets,10,0,HOU -7.5,223.5,,,Scotiabank Arena
+401910151,2026-12-20T21:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 4:00 PM EST",2,Memphis Grizzlies,29,0,Phoenix Suns,21,0,MEM -4.5,221.5,,,FedExForum
+401910152,2026-12-20T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 6:00 PM EST",2,Cleveland Cavaliers,5,0,Utah Jazz,26,0,CLE -7.5,237.5,,,Rocket Arena
 401910153,2026-12-20T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 6:00 PM EST",2,Miami Heat,14,0,Sacramento Kings,23,0,MIA -13.5,233.5,,,Kaseya Center
-401910154,2026-12-21T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 7:00 PM EST",2,Atlanta Hawks,1,0,Oklahoma City Thunder,25,0,,,,,State Farm Arena
-401910155,2026-12-21T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 7:00 PM EST",2,New Orleans Pelicans,3,0,San Antonio Spurs,24,0,,,,,Smoothie King Center
-401910156,2026-12-21T01:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 8:00 PM EST",2,Boston Celtics,2,0,Detroit Pistons,8,0,,,,,TD Garden
-401910157,2026-12-21T01:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 8:00 PM EST",2,Milwaukee Bucks,15,0,Golden State Warriors,9,0,,,,,Fiserv Forum
-401910158,2026-12-21T03:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 10:00 PM EST",2,LA Clippers,12,0,Indiana Pacers,11,0,,,,,Intuit Dome
+401910154,2026-12-21T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 7:00 PM EST",2,Atlanta Hawks,1,0,Oklahoma City Thunder,25,0,OKC -1.5,225.5,,,State Farm Arena
+401910155,2026-12-21T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 7:00 PM EST",2,New Orleans Pelicans,3,0,San Antonio Spurs,24,0,SA -10.5,225.5,,,Smoothie King Center
+401910156,2026-12-21T01:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 8:00 PM EST",2,Boston Celtics,2,0,Detroit Pistons,8,0,BOS -7.5,213.5,,,TD Garden
+401910157,2026-12-21T01:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 8:00 PM EST",2,Milwaukee Bucks,15,0,Golden State Warriors,9,0,GS -5.5,232.5,,,Fiserv Forum
+401910158,2026-12-21T03:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 20th at 10:00 PM EST",2,LA Clippers,12,0,Indiana Pacers,11,0,IND -4.5,223.5,,,Intuit Dome

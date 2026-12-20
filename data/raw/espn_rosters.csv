@@ -101,7 +101,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4701233,Craig Porter Jr.,9,Guard,"6' 1""",180 lbs,26,4.0,Wichita State,5,Cleveland Cavaliers
 5023693,Tyrese Proctor,24,Guard,"6' 4""",185 lbs,22,2.0,Duke,5,Cleveland Cavaliers
 5041951,Meleek Thomas,15,Guard,"6' 3""",190 lbs,20,0.0,Arkansas,5,Cleveland Cavaliers
-5106268,Nae'Qwan Tomlin,35,Forward,"6' 8""",210 lbs,25,3.0,Memphis,5,Cleveland Cavaliers
+5106268,Nae'Qwan Tomlin,35,Forward,"6' 8""",210 lbs,26,3.0,Memphis,5,Cleveland Cavaliers
 4683747,Jaylon Tyson,20,Guard,"6' 6""",215 lbs,24,3.0,California,5,Cleveland Cavaliers
 5106261,Ernest Udeh Jr.,88,Center,"6' 9""",266 lbs,22,0.0,Miami,5,Cleveland Cavaliers
 4576087,Peyton Watson,8,Guard,"6' 8""",200 lbs,24,5.0,UCLA,5,Cleveland Cavaliers
@@ -151,7 +151,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5107199,Daniss Jenkins,24,Guard,"6' 4""",165 lbs,25,3.0,St. John's,8,Detroit Pistons
 4395702,Isaiah Joe,17,Guard,"6' 4""",165 lbs,27,7.0,Arkansas,8,Detroit Pistons
 5107818,Isaac Jones,13,Center,"6' 8""",245 lbs,26,3.0,Washington State,8,Detroit Pistons
-4700852,Chaz Lanier,8,Guard,"6' 3""",206 lbs,24,2.0,Tennessee,8,Detroit Pistons
+4700852,Chaz Lanier,8,Guard,"6' 3""",206 lbs,25,2.0,Tennessee,8,Detroit Pistons
 5258459,Ebuka Okorie,23,Guard,"6' 2""",186 lbs,19,0.0,Stanford,8,Detroit Pistons
 5037878,Ugonna Onyenso,34,Center,"7' 0""",236 lbs,22,0.0,Virginia,8,Detroit Pistons
 2990962,Taurean Prince,12,Forward,"6' 6""",218 lbs,32,11.0,Baylor,8,Detroit Pistons
@@ -215,7 +215,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4845363,Cam Christie,24,Guard,"6' 5""",190 lbs,21,3.0,Minnesota,12,LA Clippers
 5106258,Gradey Dick,9,Guard,"6' 7""",200 lbs,23,4.0,Kansas,12,LA Clippers
 4396907,Darius Garland,10,Guard,"6' 1""",192 lbs,26,8.0,Vanderbilt,12,LA Clippers
-3064290,Aaron Gordon,32,Forward,"6' 8""",235 lbs,31,13.0,Arizona,12,LA Clippers
+3064290,Aaron Gordon,,Forward,"6' 8""",235 lbs,31,13.0,Arizona,12,LA Clippers
 3913176,Brandon Ingram,7,Forward,"6' 8""",190 lbs,29,11.0,Duke,12,LA Clippers
 4432170,Isaiah Jackson,23,Forward,"6' 8""",205 lbs,24,6.0,Kentucky,12,LA Clippers
 3448,Brook Lopez,11,Center,"7' 1""",282 lbs,38,19.0,Stanford,12,LA Clippers
@@ -223,7 +223,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5075626,Baba Miller,18,Forward,"6' 11""",208 lbs,22,0.0,Cincinnati,12,LA Clippers
 4396818,Jordan Miller,22,Guard,"6' 5""",194 lbs,26,4.0,Miami,12,LA Clippers
 5108024,Yanic Konan Niederhauser,14,Center,"6' 11""",242 lbs,23,2.0,Penn State,12,LA Clippers
-4431690,Zeke Nnaji,22,Forward,"6' 10""",240 lbs,25,7.0,Arizona,12,LA Clippers
+4431690,Zeke Nnaji,,Forward,"6' 10""",240 lbs,25,7.0,Arizona,12,LA Clippers
 4398390,Jalen Pickett,21,Guard,"6' 2""",202 lbs,27,4.0,Penn State,12,LA Clippers
 4702352,Kobe Sanders,4,Guard,"6' 8""",207 lbs,24,2.0,Nevada,12,LA Clippers
 4065778,Max Strus,31,Guard,"6' 5""",215 lbs,30,8.0,DePaul,12,LA Clippers
@@ -418,7 +418,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4601023,Oso Ighodaro,11,Forward,"6' 11""",235 lbs,24,3.0,Marquette,21,Phoenix Suns
 3913174,Luke Kennard,8,Guard,"6' 5""",206 lbs,30,10.0,Duke,21,Phoenix Suns
 5203685,Khaman Maluach,10,Center,"7' 2""",250 lbs,20,2.0,Duke,21,Phoenix Suns
-3907497,Dejounte Murray,5,Guard,"6' 4""",180 lbs,30,10.0,Washington,21,Phoenix Suns
+3907497,Dejounte Murray,,Guard,"6' 4""",180 lbs,30,10.0,Washington,21,Phoenix Suns
 5041953,Koa Peat,18,Forward,"6' 8""",245 lbs,19,0.0,Arizona,21,Phoenix Suns
 4066268,Duop Reath,26,Center,"6' 9""",245 lbs,30,4.0,LSU,21,Phoenix Suns
 4592714,Pat Spencer,61,Guard,"6' 2""",205 lbs,30,4.0,Northwestern,21,Phoenix Suns
