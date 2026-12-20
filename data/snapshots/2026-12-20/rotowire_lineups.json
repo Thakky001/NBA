@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "Charlotte Hornets": {
     "team": "Charlotte Hornets",
@@ -149,7 +149,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "CHA": {
     "team": "Charlotte Hornets",
@@ -193,7 +193,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -257,7 +257,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -321,7 +321,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -390,7 +390,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -459,7 +459,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -513,7 +513,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -567,7 +567,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -636,7 +636,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -705,7 +705,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "Los Angeles Lakers": {
     "team": "Los Angeles Lakers",
@@ -713,16 +713,16 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
-        "name": "Collin Sexton",
+        "name": "Austin Reaves",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Austin Reaves",
+        "name": "Quentin Grimes",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -764,7 +764,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "LAL": {
     "team": "Los Angeles Lakers",
@@ -772,16 +772,16 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
-        "name": "Collin Sexton",
+        "name": "Austin Reaves",
         "position": "PG",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Austin Reaves",
+        "name": "Quentin Grimes",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -823,7 +823,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -831,8 +831,8 @@
     "opponent": "Los Angeles Lakers",
     "opponent_abbr": "LAL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -867,7 +867,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -875,8 +875,8 @@
     "opponent": "Los Angeles Lakers",
     "opponent_abbr": "LAL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -911,6 +911,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-20 00:46:16"
+    "scraped_at": "2026-12-20 01:46:20"
   }
 }
