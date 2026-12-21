@@ -210,6 +210,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5105854,Braden Smith,3,Guard,"5' 10""",167 lbs,23,0.0,Purdue,11,Indiana Pacers
 4278355,Obi Toppin,1,Forward,"6' 9""",220 lbs,28,7.0,Dayton,11,Indiana Pacers
 5106060,Jarace Walker,5,Forward,"6' 7""",235 lbs,23,4.0,Houston,11,Indiana Pacers
+4683935,Blake Wesley,8,Guard,"6' 4""",190 lbs,23,5.0,Notre Dame,11,Indiana Pacers
 4017837,Ivica Zubac,40,Center,"7' 0""",240 lbs,29,11.0,,11,Indiana Pacers
 6580,Bradley Beal,3,Guard,"6' 4""",207 lbs,33,15.0,Florida,12,LA Clippers
 4845363,Cam Christie,24,Guard,"6' 5""",190 lbs,21,3.0,Minnesota,12,LA Clippers
@@ -228,7 +229,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4702352,Kobe Sanders,4,Guard,"6' 8""",207 lbs,24,2.0,Nevada,12,LA Clippers
 4065778,Max Strus,31,Guard,"6' 5""",215 lbs,30,8.0,DePaul,12,LA Clippers
 5254165,Keaton Wagler,1,Guard,"6' 5""",188 lbs,19,0.0,Illinois,12,LA Clippers
-4683935,Blake Wesley,20,Guard,"6' 4""",190 lbs,23,5.0,Notre Dame,12,LA Clippers
 5113969,Cameron Carr,43,Guard,"6' 5""",184 lbs,22,0.0,Baylor,13,Los Angeles Lakers
 5105817,Carson Cooper,20,Center,"6' 11""",245 lbs,22,0.0,Michigan State,13,Los Angeles Lakers
 3945274,Luka Doncic,77,Guard,"6' 8""",230 lbs,27,9.0,,13,Los Angeles Lakers
@@ -483,6 +483,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4432737,Jaden Bradley,8,Guard,"6' 3""",205 lbs,23,0.0,Arizona,28,Toronto Raptors
 5149115,Allen Graves,22,Forward,"6' 8""",225 lbs,20,0.0,Santa Clara,28,Toronto Raptors
 4431684,Trayce Jackson-Davis,32,Forward,"6' 9""",245 lbs,26,4.0,Indiana,28,Toronto Raptors
+4279143,Tyreke Key,11,Guard,"6' 2""",207 lbs,28,2.0,Tennessee,28,Toronto Raptors
 6450,Kawhi Leonard,2,Forward,"6' 6""",225 lbs,35,16.0,San Diego State,28,Toronto Raptors
 4702656,Alijah Martin,55,Guard,"6' 2""",212 lbs,24,2.0,Florida,28,Toronto Raptors
 4411057,Kevin McCullar Jr.,9,Guard,"6' 6""",210 lbs,25,2.0,Kansas,28,Toronto Raptors
