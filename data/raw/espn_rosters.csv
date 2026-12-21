@@ -111,7 +111,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4701208,Moussa Cisse,30,Center,"6' 11""",220 lbs,24,2.0,Memphis,6,Dallas Mavericks
 4896372,Walter Clayton Jr.,1,Guard,"6' 4""",195 lbs,23,2.0,Florida,6,Dallas Mavericks
 5279129,Sergio de Larrea,55,Forward,"6' 7""",202 lbs,21,0.0,,6,Dallas Mavericks
-5041939,Cooper Flagg,32,Forward,"6' 9""",205 lbs,19,2.0,Duke,6,Dallas Mavericks
+5041939,Cooper Flagg,32,Forward,"6' 9""",205 lbs,20,2.0,Duke,6,Dallas Mavericks
 4278049,Daniel Gafford,21,Forward,"6' 10""",265 lbs,28,8.0,Arkansas,6,Dallas Mavericks
 5105806,Jett Howard,9,Guard,"6' 8""",215 lbs,23,4.0,Michigan,6,Dallas Mavericks
 6442,Kyrie Irving,11,Guard,"6' 2""",195 lbs,34,15.0,Duke,6,Dallas Mavericks
@@ -224,7 +224,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5075626,Baba Miller,18,Forward,"6' 11""",208 lbs,22,0.0,Cincinnati,12,LA Clippers
 4396818,Jordan Miller,22,Guard,"6' 5""",194 lbs,26,4.0,Miami,12,LA Clippers
 5108024,Yanic Konan Niederhauser,14,Center,"6' 11""",242 lbs,23,2.0,Penn State,12,LA Clippers
-4431690,Zeke Nnaji,,Forward,"6' 10""",240 lbs,25,7.0,Arizona,12,LA Clippers
+4431690,Zeke Nnaji,22,Forward,"6' 10""",240 lbs,25,7.0,Arizona,12,LA Clippers
 4398390,Jalen Pickett,21,Guard,"6' 2""",202 lbs,27,4.0,Penn State,12,LA Clippers
 4702352,Kobe Sanders,4,Guard,"6' 8""",207 lbs,24,2.0,Nevada,12,LA Clippers
 4065778,Max Strus,31,Guard,"6' 5""",215 lbs,30,8.0,DePaul,12,LA Clippers
@@ -463,7 +463,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5061568,Carter Bryant,11,Forward,"6' 7""",230 lbs,21,2.0,Arizona,24,San Antonio Spurs
 4845367,Stephon Castle,5,Guard,"6' 6""",220 lbs,22,3.0,UConn,24,San Antonio Spurs
 4592479,Julian Champagnie,30,Forward,"6' 7""",215 lbs,25,5.0,St. John's,24,San Antonio Spurs
-4066259,De'Aaron Fox,4,Guard,"6' 3""",190 lbs,28,10.0,Kentucky,24,San Antonio Spurs
+4066259,De'Aaron Fox,4,Guard,"6' 3""",190 lbs,29,10.0,Kentucky,24,San Antonio Spurs
 5107968,Ja'Kobi Gillespie,17,Guard,"6' 1""",180 lbs,22,0.0,Tennessee,24,San Antonio Spurs
 5037871,Dylan Harper,2,Guard,"6' 5""",220 lbs,20,2.0,Rutgers,24,San Antonio Spurs
 6440,Tobias Harris,23,Forward,"6' 8""",230 lbs,34,16.0,Tennessee,24,San Antonio Spurs
