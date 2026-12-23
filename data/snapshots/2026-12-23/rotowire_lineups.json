@@ -56,7 +56,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -115,7 +115,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -169,7 +169,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -223,7 +223,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -231,8 +231,8 @@
     "opponent": "Oklahoma City Thunder",
     "opponent_abbr": "OKC",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -257,15 +257,10 @@
       {
         "name": "John Collins",
         "position": "C",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
-      {
-        "name": "John Collins",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Cade Cunningham",
         "position": "G",
@@ -282,7 +277,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -290,8 +285,8 @@
     "opponent": "Oklahoma City Thunder",
     "opponent_abbr": "OKC",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -316,15 +311,10 @@
       {
         "name": "John Collins",
         "position": "C",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
-      {
-        "name": "John Collins",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Cade Cunningham",
         "position": "G",
@@ -341,7 +331,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -349,8 +339,8 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Shai Gilgeous-Alexander",
@@ -415,7 +405,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -423,8 +413,8 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Shai Gilgeous-Alexander",
@@ -489,7 +479,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -563,7 +553,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -637,7 +627,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -721,7 +711,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -805,6 +795,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-22 23:46:15"
+    "scraped_at": "2026-12-23 00:46:04"
   }
 }
