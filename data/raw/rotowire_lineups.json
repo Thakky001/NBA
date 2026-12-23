@@ -56,7 +56,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -115,7 +115,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -169,7 +169,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -223,7 +223,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -277,7 +277,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -331,7 +331,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -405,7 +405,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -479,7 +479,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -518,16 +518,6 @@
     ],
     "injuries": [
       {
-        "name": "Sergio de Larrea",
-        "position": "G",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "Naji Marshall",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Tarik Biberovic",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -553,7 +543,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -592,16 +582,6 @@
     ],
     "injuries": [
       {
-        "name": "Sergio de Larrea",
-        "position": "G",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "Naji Marshall",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
         "name": "Tarik Biberovic",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -627,7 +607,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -639,9 +619,9 @@
     "is_confirmed": false,
     "starters": [
       {
-        "name": "De'Anthony Melton",
+        "name": "Brandon Williams",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Brandin Podziemski",
@@ -661,25 +641,10 @@
       {
         "name": "Charles Bassey",
         "position": "C",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
-      {
-        "name": "Charles Bassey",
-        "position": "C",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "De'Anthony Melton",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Gary Payton",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Jimmy Butler",
         "position": "F",
@@ -701,6 +666,11 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "De'Anthony Melton",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Moses Moody",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -711,7 +681,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -723,9 +693,9 @@
     "is_confirmed": false,
     "starters": [
       {
-        "name": "De'Anthony Melton",
+        "name": "Brandon Williams",
         "position": "PG",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Brandin Podziemski",
@@ -745,25 +715,10 @@
       {
         "name": "Charles Bassey",
         "position": "C",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
-      {
-        "name": "Charles Bassey",
-        "position": "C",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "De'Anthony Melton",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Gary Payton",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Jimmy Butler",
         "position": "F",
@@ -785,6 +740,11 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "De'Anthony Melton",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Moses Moody",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -795,6 +755,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-23 00:46:04"
+    "scraped_at": "2026-12-23 03:16:19"
   }
 }
