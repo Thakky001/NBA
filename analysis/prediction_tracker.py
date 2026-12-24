@@ -63,6 +63,7 @@ LEDGER_COLUMNS = [
     'projected_total',
     'spread_odds',
     'total_odds',
+    'odds_provider',
     # Phase 2.2 Schema Extensions (Game-Level Prefix)
     'sp_pick_side',
     'sp_pick_prob',
@@ -123,6 +124,7 @@ STRING_COLUMNS = [
     'game_id', 'date', 'home_team', 'away_team',
     'ou_recommendation', 'ou_verdict', 'sp_recommendation', 'sp_verdict',
     'ou_result', 'sp_result', 'verdict_result', 'status',
+    'spread_odds', 'total_odds', 'odds_provider',
     'sp_pick_side', 'sp_suppressed_reason', 'ou_pick_side', 'ou_suppressed_reason',
     'gate_version', 'data_quality_flags',
     'sp_publish_reason', 'sp_published_recommendation', 'sp_published_result',
@@ -358,14 +360,22 @@ def compute_game_analysis(
     away = normalize_team_name(raw_away) or raw_away
     gid = str(game.get('game_id', ''))
 
-    # 1. Odds API consensus lines
+    # 1. Keyless ESPN odds (fallback: The Odds API consensus)
     c_spread, c_total = None, None
     spread_odds = total_odds = None
     odds_data = None
+    odds_provider = None
     if odds_coll:
         try:
-            odds_data = odds_coll.get_game_odds(home, away)
+            try:
+                odds_data = odds_coll.get_game_odds(home, away, game_id=gid)
+            except TypeError:
+                odds_data = odds_coll.get_game_odds(home, away)
             c_spread, c_total = odds_coll.get_consensus_lines(odds_data)
+            if odds_data:
+                odds_provider = odds_data.get('provider')
+                if not odds_provider and (odds_data.get('spreads') or odds_data.get('totals')):
+                    odds_provider = 'The Odds API (consensus)'
             for book in odds_data.get('spreads', {}).values():
                 if book.get('home') == c_spread and book.get('home_price') is not None and book.get('away_price') is not None:
                     spread_odds = [book['home_price'], book['away_price']]
@@ -433,6 +443,7 @@ def compute_game_analysis(
         'open_total': open_total,
         'spread_odds': spread_odds,
         'total_odds': total_odds,
+        'odds_provider': odds_provider,
         'forecast_as_of': as_of
     }
     analysis['odds_data'] = odds_data
@@ -574,6 +585,7 @@ def record_slate_predictions(
         ou_val = ctx.get('total_line')
         spread_odds = ctx.get('spread_odds')
         total_odds = ctx.get('total_odds')
+        odds_provider = ctx.get('odds_provider')
         forecast_as_of = ctx.get('forecast_as_of') or datetime.now(timezone.utc).isoformat()
 
         ou_res = analysis.get('over_under') or {}
@@ -639,6 +651,7 @@ def record_slate_predictions(
             'projected_total': ou_res.get('projected_total'),
             'spread_odds': json.dumps(spread_odds),
             'total_odds': json.dumps(total_odds),
+            'odds_provider': odds_provider,
             # Phase 2.2 Schema Extensions (Game-Level Prefix)
             'sp_pick_side': sp_decision.get('pick_side'),
             'sp_pick_prob': sp_decision.get('pick_prob'),

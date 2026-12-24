@@ -2986,7 +2986,10 @@ def render_game_slate(selected_date, is_live_refresh):
                 away = normalize_team_name(raw_away) or raw_away
             
                 # Fetch from cache
-                odds_data = odds_coll.get_game_odds(home, away)
+                gid = game.get('game_id')
+                odds_data = odds_coll.get_game_odds(
+                    home, away, game_id=str(gid) if gid else None
+                )
                 c_spread, c_total = odds_coll.get_consensus_lines(odds_data)
             
                 # Fallback to ESPN if missing
@@ -2996,12 +2999,11 @@ def render_game_slate(selected_date, is_live_refresh):
                 sp_val = calculate_home_spread(raw_spread, home, away)
                 ou_val = float(ou) if pd.notna(ou) else None
             
-                # Prefer Odds API Consensus
+                # Prefer odds consensus lines
                 if c_spread is not None: sp_val = c_spread
                 if c_total is not None: ou_val = c_total
             
                 # Fetch Line Movement from ESPN (cached 10 min)
-                gid = game.get('game_id')
                 lm_data = get_cached_line_movement(str(gid)) if gid else {}
                 open_total = lm_data.get('open_total')
                 open_spread = lm_data.get('open_spread')

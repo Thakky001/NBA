@@ -8,9 +8,22 @@ import pandas as pd
 
 logger = logging.getLogger(__name__)
 
+# Keyless ESPN core odds feed. Each game exposes provider items such as
+# "Draft Kings" (pregame) and "Draft Kings - Live Odds" (provider id 200,
+# in-play). Only pre-game items are used for picks and ledger prices.
+ESPN_CORE_ODDS_URL = (
+    "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/"
+    "events/{game_id}/competitions/{game_id}/odds"
+)
+ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+ESPN_ODDS_TTL = 300.0
+ESPN_ODDS_FAILURE_TTL = 60.0
+ESPN_LIVE_PROVIDER_IDS = {"200"}
+ESPN_HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; NBA-Analytics/1.0)"}
+
 
 class OddsCollector:
-    """Collects betting odds from The Odds API with retry logic and local cache fallback."""
+    """Collects betting odds from ESPN's keyless core feed, with The Odds API as fallback."""
 
     # Class-level circuit breaker to protect across all instances
     _circuit_breaker_until: float = 0.0
@@ -20,6 +33,11 @@ class OddsCollector:
     # Class-level shared cache to persist across Streamlit reruns and multiple instances
     _shared_cached_games: Optional[list] = None
     _shared_cache_time: float = 0.0
+
+    # Shared cache for keyless ESPN core odds keyed by ESPN event/game id
+    _shared_espn_odds: Dict[str, Dict[str, Any]] = {}
+    _shared_espn_scoreboard_events: Optional[list] = None
+    _shared_espn_scoreboard_time: float = 0.0
 
     def __init__(self, max_retries: int = 3, retry_delay: float = 0.1, backoff_factor: float = 2.0):
         try:
@@ -49,6 +67,9 @@ class OddsCollector:
         self._logged_no_key = False
         OddsCollector._shared_cached_games = None
         OddsCollector._shared_cache_time = 0.0
+        OddsCollector._shared_espn_odds = {}
+        OddsCollector._shared_espn_scoreboard_events = None
+        OddsCollector._shared_espn_scoreboard_time = 0.0
 
     @classmethod
     def reset_circuit_breaker(cls) -> None:
@@ -58,6 +79,9 @@ class OddsCollector:
         cls._circuit_breaker_logged = False
         cls._shared_cached_games = None
         cls._shared_cache_time = 0.0
+        cls._shared_espn_odds = {}
+        cls._shared_espn_scoreboard_events = None
+        cls._shared_espn_scoreboard_time = 0.0
 
     def _resolve_raw_dir(self) -> str:
         """Resolve path to data/raw directory."""
@@ -261,8 +285,177 @@ class OddsCollector:
         OddsCollector._shared_cache_time = now
         return []
 
-    def get_game_odds(self, home_team: str, away_team: str) -> Dict:
-        """Fetch odds for a specific matchup from multiple bookmakers."""
+    @staticmethod
+    def _to_float(value: Any) -> Optional[float]:
+        """Coerce a numeric-ish value to float; return None for blanks/NaN."""
+        if value is None:
+            return None
+        try:
+            num = float(value)
+        except (TypeError, ValueError):
+            return None
+        if num != num:  # NaN
+            return None
+        return num
+
+    def _http_get_json(self, url: str, timeout: float = 10.0) -> Any:
+        """Best-effort JSON GET used by the keyless ESPN feed."""
+        try:
+            res = requests.get(url, headers=ESPN_HTTP_HEADERS, timeout=timeout)
+            if res.status_code != 200:
+                logger.warning(f"[OddsCollector] ESPN odds HTTP {res.status_code} for {url}")
+                return None
+            return res.json()
+        except Exception as exc:
+            logger.warning(f"[OddsCollector] ESPN odds request failed for {url}: {exc}")
+            return None
+
+    def _parse_espn_odds_item(self, item: Dict[str, Any]) -> Dict[str, Any]:
+        """Convert one ESPN core odds provider item into the legacy odds schema."""
+        parsed: Dict[str, Any] = {
+            'spreads': {},
+            'totals': {},
+            'source': 'espn',
+            'provider': None,
+        }
+        if not isinstance(item, dict):
+            return parsed
+
+        provider_name = str((item.get('provider') or {}).get('name') or 'Draft Kings').strip()
+        parsed['provider'] = f"ESPN:{provider_name}"
+
+        spread = self._to_float(item.get('spread'))
+        over_under = self._to_float(item.get('overUnder'))
+        home_odds = item.get('homeTeamOdds') or {}
+        away_odds = item.get('awayTeamOdds') or {}
+        home_price = self._to_float(home_odds.get('spreadOdds'))
+        away_price = self._to_float(away_odds.get('spreadOdds'))
+        over_price = self._to_float(item.get('overOdds'))
+        under_price = self._to_float(item.get('underOdds'))
+
+        if spread is not None:
+            parsed['spreads'][provider_name] = {
+                'home': spread,
+                'away': -spread,
+                'home_price': home_price,
+                'away_price': away_price,
+            }
+        if over_under is not None:
+            parsed['totals'][provider_name] = {
+                'over': over_under,
+                'under': over_under,
+                'over_price': over_price,
+                'under_price': under_price,
+            }
+        return parsed
+
+    def _fetch_espn_game_odds(self, game_id: str) -> Optional[Dict[str, Any]]:
+        """Fetch keyless ESPN core odds for one event, ignoring in-play items."""
+        gid = str(game_id or '').strip()
+        if not gid:
+            return None
+        now = self.time.time()
+        cached = OddsCollector._shared_espn_odds.get(gid)
+        if cached and (now - cached.get('ts', 0.0)) < cached.get('ttl', ESPN_ODDS_TTL):
+            return cached.get('data')
+
+        url = ESPN_CORE_ODDS_URL.format(game_id=gid)
+        listing = self._http_get_json(url)
+        items = listing.get('items', []) if isinstance(listing, dict) else []
+
+        chosen: Optional[Dict[str, Any]] = None
+        for entry in items:
+            if not isinstance(entry, dict):
+                continue
+            if 'spread' in entry or 'overUnder' in entry:
+                payload = entry
+            else:
+                ref = str(entry.get('$ref') or '')
+                if not ref:
+                    continue
+                # Provider id 200 is DraftKings live/in-play odds; never use it.
+                if '/odds/200' in ref:
+                    continue
+                payload = self._http_get_json(ref)
+                if not isinstance(payload, dict):
+                    continue
+
+            provider = payload.get('provider') or {}
+            provider_id = str(provider.get('id') or '')
+            provider_name = str(provider.get('name') or '')
+            if provider_id in ESPN_LIVE_PROVIDER_IDS or 'live' in provider_name.lower():
+                continue
+            parsed = self._parse_espn_odds_item(payload)
+            if parsed['spreads'] or parsed['totals']:
+                chosen = parsed
+                break
+
+        if chosen is None:
+            OddsCollector._shared_espn_odds[gid] = {
+                'ts': now, 'ttl': ESPN_ODDS_FAILURE_TTL, 'data': None,
+            }
+            return None
+        OddsCollector._shared_espn_odds[gid] = {
+            'ts': now, 'ttl': ESPN_ODDS_TTL, 'data': chosen,
+        }
+        return chosen
+
+    def _find_espn_game_id(self, home_team: str, away_team: str) -> Optional[str]:
+        """Resolve an ESPN event id from today's scoreboard by team names."""
+        now = self.time.time()
+        if (
+            OddsCollector._shared_espn_scoreboard_events is None
+            or (now - OddsCollector._shared_espn_scoreboard_time) >= ESPN_ODDS_TTL
+        ):
+            board = self._http_get_json(ESPN_SCOREBOARD_URL)
+            events = board.get('events', []) if isinstance(board, dict) else []
+            OddsCollector._shared_espn_scoreboard_events = events
+            OddsCollector._shared_espn_scoreboard_time = now
+        events = OddsCollector._shared_espn_scoreboard_events or []
+
+        try:
+            from config import normalize_team_name
+        except Exception:
+            def normalize_team_name(name):
+                return name or ''
+
+        target_home = normalize_team_name(home_team) or home_team
+        target_away = normalize_team_name(away_team) or away_team
+        for event in events:
+            comps = event.get('competitions') or []
+            comp = comps[0] if comps else {}
+            home_name = away_name = None
+            for competitor in comp.get('competitors', []) or []:
+                team_name = (competitor.get('team') or {}).get('displayName')
+                if competitor.get('homeAway') == 'home':
+                    home_name = team_name
+                elif competitor.get('homeAway') == 'away':
+                    away_name = team_name
+            if not home_name or not away_name:
+                continue
+            if (
+                (normalize_team_name(home_name) or home_name) == target_home
+                and (normalize_team_name(away_name) or away_name) == target_away
+            ):
+                return str(event.get('id') or '') or None
+        return None
+
+    def get_game_odds(self, home_team: str, away_team: str,
+                      game_id: Optional[str] = None) -> Dict:
+        """Fetch odds for a matchup; ESPN keyless feed first, The Odds API fallback."""
+        try:
+            gid = str(game_id).strip() if game_id is not None else ''
+            # Only resolve by team names when The Odds API cache is not being
+            # explicitly pinned by a caller/test.
+            if not gid and self._cached_games is None:
+                gid = self._find_espn_game_id(home_team, away_team) or ''
+            if gid:
+                espn_odds = self._fetch_espn_game_odds(gid)
+                if espn_odds and (espn_odds.get('spreads') or espn_odds.get('totals')):
+                    return espn_odds
+        except Exception as exc:
+            logger.warning(f"Error getting ESPN odds: {exc}; falling back to The Odds API.")
+
         try:
             games = self._fetch_all_odds()
             if not games:
