@@ -507,15 +507,15 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910172,2026-12-24T00:00Z,STATUS_FINAL,4,12:00,Final,2,Atlanta Hawks,1,129,Detroit Pistons,8,102,,,,,State Farm Arena
 401910173,2026-12-24T00:00Z,STATUS_FINAL,4,12:00,Final,2,Orlando Magic,19,114,Charlotte Hornets,30,129,,,,,Kia Center
 401910174,2026-12-24T00:00Z,STATUS_FINAL,4,12:00,Final,2,Washington Wizards,27,112,Cleveland Cavaliers,5,125,,,,,Capital One Arena
-401910175,2026-12-24T00:30Z,STATUS_END_PERIOD,4,0.1,End of 4th Quarter,2,Boston Celtics,2,90,Portland Trail Blazers,22,90,,,,,TD Garden
-401910176,2026-12-24T00:30Z,STATUS_IN_PROGRESS,4,3:01,3:01 - 4th Quarter,2,Brooklyn Nets,17,82,San Antonio Spurs,24,90,,,,,Barclays Center
-401910177,2026-12-24T00:30Z,STATUS_FINAL,4,0.0,Final,2,Miami Heat,14,110,Chicago Bulls,4,143,,,,,Kaseya Center
-401910178,2026-12-24T00:30Z,STATUS_IN_PROGRESS,4,0.1,0.1 - 4th Quarter,2,New York Knicks,18,114,Utah Jazz,26,127,,,,,Madison Square Garden
-401910179,2026-12-24T00:30Z,STATUS_IN_PROGRESS,4,4:30,4:30 - 4th Quarter,2,Philadelphia 76ers,20,85,Houston Rockets,10,113,,,,,Xfinity Mobile Arena
-401910180,2026-12-24T01:00Z,STATUS_IN_PROGRESS,3,1:04,1:04 - 3rd Quarter,2,Memphis Grizzlies,29,104,Toronto Raptors,28,72,,,,,FedExForum
-401910181,2026-12-24T01:00Z,STATUS_IN_PROGRESS,4,9:52,9:52 - 4th Quarter,2,Milwaukee Bucks,15,75,Minnesota Timberwolves,16,90,,,,,Fiserv Forum
-401910182,2026-12-24T01:00Z,STATUS_IN_PROGRESS,4,9:13,9:13 - 4th Quarter,2,New Orleans Pelicans,3,86,Oklahoma City Thunder,25,85,,,,,Smoothie King Center
-401910183,2026-12-24T02:00Z,STATUS_IN_PROGRESS,2,4:21,4:21 - 2nd Quarter,2,Phoenix Suns,21,45,Indiana Pacers,11,38,,,,,Mortgage Matchup Center
-401910184,2026-12-24T03:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 23rd at 10:00 PM EST",2,Los Angeles Lakers,13,0,Denver Nuggets,7,0,LAL -2.5,232.5,,,crypto.com Arena
-401910185,2026-12-24T03:00Z,STATUS_SCHEDULED,0,0.0,"Wed, December 23rd at 10:00 PM EST",2,Sacramento Kings,23,0,Dallas Mavericks,6,0,DAL -7.5,227.5,,,Golden 1 Center
-401910186,2026-12-24T03:30Z,STATUS_SCHEDULED,0,0.0,"Wed, December 23rd at 10:30 PM EST",2,LA Clippers,12,0,Golden State Warriors,9,0,GS -4.5,228.5,,,Intuit Dome
+401910175,2026-12-24T00:30Z,STATUS_FINAL,5,0.0,Final/OT,2,Boston Celtics,2,107,Portland Trail Blazers,22,104,,,,,TD Garden
+401910176,2026-12-24T00:30Z,STATUS_FINAL,4,12:00,Final,2,Brooklyn Nets,17,90,San Antonio Spurs,24,94,,,,,Barclays Center
+401910177,2026-12-24T00:30Z,STATUS_FINAL,4,12:00,Final,2,Miami Heat,14,110,Chicago Bulls,4,143,,,,,Kaseya Center
+401910178,2026-12-24T00:30Z,STATUS_FINAL,4,0.0,Final,2,New York Knicks,18,114,Utah Jazz,26,127,,,,,Madison Square Garden
+401910179,2026-12-24T00:30Z,STATUS_FINAL,4,12:00,Final,2,Philadelphia 76ers,20,97,Houston Rockets,10,124,,,,,Xfinity Mobile Arena
+401910180,2026-12-24T01:00Z,STATUS_FINAL,4,12:00,Final,2,Memphis Grizzlies,29,141,Toronto Raptors,28,104,,,,,FedExForum
+401910181,2026-12-24T01:00Z,STATUS_FINAL,4,12:00,Final,2,Milwaukee Bucks,15,96,Minnesota Timberwolves,16,104,,,,,Fiserv Forum
+401910182,2026-12-24T01:00Z,STATUS_FINAL,4,12:00,Final,2,New Orleans Pelicans,3,98,Oklahoma City Thunder,25,108,,,,,Smoothie King Center
+401910183,2026-12-24T02:00Z,STATUS_FINAL,4,12:00,Final,2,Phoenix Suns,21,82,Indiana Pacers,11,111,,,,,Mortgage Matchup Center
+401910184,2026-12-24T03:00Z,STATUS_FINAL,4,12:00,Final,2,Los Angeles Lakers,13,110,Denver Nuggets,7,132,,,,,crypto.com Arena
+401910185,2026-12-24T03:00Z,STATUS_FINAL,4,12:00,Final,2,Sacramento Kings,23,111,Dallas Mavericks,6,117,,,,,Golden 1 Center
+401910186,2026-12-24T03:30Z,STATUS_FINAL,4,12:00,Final,2,LA Clippers,12,114,Golden State Warriors,9,109,,,,,Intuit Dome
