@@ -1,18 +1,18 @@
 team,conference,wins,losses,win_pct,games_behind,streak,home_record,away_record,points_for,points_against,point_diff
 Milwaukee Bucks,Eastern Conference,5.0,26.0,0.16129032,17.0,-8.0,0-0,0-0,3398.0,3732.0,-334.0
-Washington Wizards,Eastern Conference,11.0,19.0,0.36666667,10.5,1.0,0-0,0-0,3264.0,3442.0,-178.0
-Charlotte Hornets,Eastern Conference,10.0,18.0,0.35714287,10.5,1.0,0-0,0-0,2910.0,3037.0,-127.0
+Washington Wizards,Eastern Conference,11.0,20.0,0.3548387,11.0,-1.0,0-0,0-0,3376.0,3567.0,-191.0
 Brooklyn Nets,Eastern Conference,11.0,18.0,0.37931034,10.0,2.0,0-0,0-0,3205.0,3331.0,-126.0
+Charlotte Hornets,Eastern Conference,11.0,18.0,0.37931034,10.0,2.0,0-0,0-0,3039.0,3151.0,-112.0
 Toronto Raptors,Eastern Conference,12.0,17.0,0.41379312,9.0,-1.0,0-0,0-0,3235.0,3231.0,4.0
-Chicago Bulls,Eastern Conference,12.0,17.0,0.41379312,9.0,-2.0,0-0,0-0,3333.0,3456.0,-123.0
 Indiana Pacers,Eastern Conference,12.0,17.0,0.41379312,9.0,-1.0,0-0,0-0,3302.0,3299.0,3.0
-Cleveland Cavaliers,Eastern Conference,13.0,17.0,0.43333334,8.5,2.0,0-0,0-0,3450.0,3510.0,-60.0
+Chicago Bulls,Eastern Conference,13.0,17.0,0.43333334,8.5,1.0,0-0,0-0,3476.0,3566.0,-90.0
+Cleveland Cavaliers,Eastern Conference,14.0,17.0,0.4516129,8.0,3.0,0-0,0-0,3575.0,3622.0,-47.0
+Orlando Magic,Eastern Conference,15.0,14.0,0.51724136,6.0,-1.0,0-0,0-0,3178.0,3168.0,10.0
 New York Knicks,Eastern Conference,15.0,14.0,0.51724136,6.0,-2.0,0-0,0-0,3162.0,3091.0,71.0
-Orlando Magic,Eastern Conference,15.0,13.0,0.53571427,5.5,1.0,0-0,0-0,3064.0,3039.0,25.0
-Detroit Pistons,Eastern Conference,17.0,12.0,0.5862069,4.0,1.0,0-0,0-0,3236.0,3121.0,115.0
-Atlanta Hawks,Eastern Conference,17.0,11.0,0.60714287,3.5,-1.0,0-0,0-0,3184.0,3130.0,54.0
+Detroit Pistons,Eastern Conference,17.0,13.0,0.56666666,4.5,-1.0,0-0,0-0,3338.0,3250.0,88.0
+Atlanta Hawks,Eastern Conference,18.0,11.0,0.62068963,3.0,1.0,0-0,0-0,3313.0,3232.0,81.0
 Philadelphia 76ers,Eastern Conference,19.0,10.0,0.6551724,2.0,-1.0,0-0,0-0,3211.0,3247.0,-36.0
-Miami Heat,Eastern Conference,20.0,9.0,0.6896552,1.0,3.0,0-0,0-0,3445.0,3360.0,85.0
+Miami Heat,Eastern Conference,20.0,10.0,0.6666667,1.5,-1.0,0-0,0-0,3555.0,3503.0,52.0
 Boston Celtics,Eastern Conference,21.0,8.0,0.7241379,0.0,9.0,0-0,0-0,3301.0,3031.0,270.0
 Sacramento Kings,Western Conference,4.0,24.0,0.14285715,19.5,-2.0,0-0,0-0,2986.0,3326.0,-340.0
 LA Clippers,Western Conference,5.0,23.0,0.17857143,18.5,-8.0,0-0,0-0,3028.0,3250.0,-222.0
