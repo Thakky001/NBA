@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -159,7 +159,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -213,7 +213,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Miami Heat": {
     "team": "Miami Heat",
@@ -251,7 +251,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -289,7 +289,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Boston Celtics": {
     "team": "Boston Celtics",
@@ -333,7 +333,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -377,7 +377,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -385,8 +385,8 @@
     "opponent": "Los Angeles Lakers",
     "opponent_abbr": "LAL",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Tyrese Maxey",
@@ -406,12 +406,12 @@
       {
         "name": "LeBron James",
         "position": "PF",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Adem Bona",
         "position": "C",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
@@ -421,22 +421,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Adem Bona",
-        "position": "C",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "LeBron James",
-        "position": "F",
-        "status": "Likely To Play"
-      },
-      {
         "name": "Joel Embiid",
         "position": "C",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -444,8 +434,8 @@
     "opponent": "Los Angeles Lakers",
     "opponent_abbr": "LAL",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Tyrese Maxey",
@@ -465,12 +455,12 @@
       {
         "name": "LeBron James",
         "position": "PF",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Adem Bona",
         "position": "C",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
@@ -480,22 +470,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Adem Bona",
-        "position": "C",
-        "status": "Likely To Play"
-      },
-      {
-        "name": "LeBron James",
-        "position": "F",
-        "status": "Likely To Play"
-      },
-      {
         "name": "Joel Embiid",
         "position": "C",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Los Angeles Lakers": {
     "team": "Los Angeles Lakers",
@@ -503,8 +483,8 @@
     "opponent": "Philadelphia 76ers",
     "opponent_abbr": "PHI",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Austin Reaves",
@@ -539,7 +519,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "LAL": {
     "team": "Los Angeles Lakers",
@@ -547,8 +527,8 @@
     "opponent": "Philadelphia 76ers",
     "opponent_abbr": "PHI",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Austin Reaves",
@@ -583,7 +563,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Oklahoma City Thunder": {
     "team": "Oklahoma City Thunder",
@@ -652,7 +632,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -721,7 +701,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -790,7 +770,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -859,7 +839,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -886,7 +866,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Rui Hachimura",
+        "name": "Derrick Jones",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -908,12 +888,17 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Rui Hachimura",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Spencer Jones",
         "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -940,7 +925,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Rui Hachimura",
+        "name": "Derrick Jones",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -962,12 +947,17 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Rui Hachimura",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Spencer Jones",
         "position": "F",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -1036,7 +1026,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -1105,6 +1095,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-25 19:16:09"
+    "scraped_at": "2026-12-25 21:46:14"
   }
 }
