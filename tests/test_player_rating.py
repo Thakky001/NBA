@@ -443,7 +443,11 @@ class TestRosterRatingBaselines(unittest.TestCase):
             }
             if starters else None
         )
-        engine = PlayerRatingEngine(rotowire_collector=mock_rw)
+        with patch(
+            'collectors.espn_collector.ESPNCollector.get_injuries',
+            return_value=pd.DataFrame([{'player_name': '_placeholder', 'status': 'Out'}]),
+        ):
+            engine = PlayerRatingEngine(rotowire_collector=mock_rw)
         engine._roster_cache[999] = pd.DataFrame([{'name': n} for n in self.ROSTER])
         engine.draft_history = pd.DataFrame()
         engine.prev_season_eff = {}

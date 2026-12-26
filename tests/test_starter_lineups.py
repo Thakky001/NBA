@@ -1,5 +1,5 @@
 import unittest
-from app import format_and_sort_starters
+from app_helpers import format_and_sort_starters
 
 class TestStarterLineups(unittest.TestCase):
     def setUp(self):

@@ -102,7 +102,7 @@ class TestEspnOddsCollector(unittest.TestCase):
         self.assertEqual(odds, {"spreads": {}, "totals": {}})
 
     def test_app_compat_call_survives_old_collector_signature(self):
-        from app import fetch_game_odds_compat
+        from app_helpers import fetch_game_odds_compat
 
         class OldCollector:
             def __init__(self):

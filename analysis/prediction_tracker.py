@@ -390,6 +390,16 @@ def compute_game_analysis(
         except Exception:
             pass
 
+    if odds_coll is not None and (
+        not odds_data
+        or not (odds_data.get('spreads') or odds_data.get('totals'))
+    ):
+        logger.warning(
+            "HEALTH odds empty for %s @ %s (game_id=%s); "
+            "falling back to scoreboard/pickcenter lines",
+            away, home, gid or 'unknown',
+        )
+
     # 2. Scoreboard lines
     raw_spread = game.get('spread')
     raw_ou = game.get('over_under')

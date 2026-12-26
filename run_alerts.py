@@ -42,6 +42,7 @@ from collectors.odds_collector import OddsCollector
 from processing.data_merger import DataMerger
 from processing.feature_engineering import FeatureEngineer
 from processing.snapshot_archive import archive_daily_snapshot
+from processing.data_health import evaluate_alert_kill_switch, log_cache_health
 from analysis.trend_analyzer import TrendAnalyzer
 from analysis.publication import resolve_analysis, ou_publish_mode
 from analysis.prediction_tracker import (
@@ -330,6 +331,10 @@ def run_alert_cycle(
     date_str = today_thai_date.strftime('%Y-%m-%d')
 
     logger.info(f"Scanning scoreboard for {date_str} (current Thai time: {now_thai.strftime('%H:%M:%S')})...")
+    try:
+        log_cache_health(log=logger)
+    except Exception as exc:
+        logger.warning(f"Cache health check failed: {exc}")
 
     espn = ESPNCollector()
     odds_coll = OddsCollector()
@@ -482,6 +487,36 @@ def run_alert_cycle(
             candidate_analyses[gid] = analysis
         except Exception as exc:
             logger.warning(f"Error computing unified analysis for game {gid}: {exc}")
+
+    # Automatic kill switch: fail closed when odds/data quality is degraded.
+    # This runs before card formatting/dispatch so no alert or ledger row is
+    # produced from untrustworthy inputs. Formula/gate logic is untouched.
+    kill_check = evaluate_alert_kill_switch(
+        [str(item['game'].get('game_id', '')) for item in candidate_games],
+        candidate_analyses,
+    )
+    total_candidates = kill_check['total_games']
+    if kill_check['missing_odds_gids']:
+        logger.warning(
+            f"HEALTH odds empty for {len(kill_check['missing_odds_gids'])}/{total_candidates} "
+            f"candidate game(s): {kill_check['missing_odds_gids']}"
+        )
+    if kill_check['stale_gids']:
+        logger.warning(
+            f"HEALTH stale data flagged for {len(kill_check['stale_gids'])}/{total_candidates} "
+            f"candidate game(s): {kill_check['stale_gids']}"
+        )
+    if kill_check['tripped']:
+        logger.error(
+            "AUTO KILL SWITCH TRIPPED — alert dispatch suppressed: "
+            + "; ".join(kill_check['reasons'])
+        )
+        return 0
+    logger.info(
+        f"Kill switch check passed: odds_coverage="
+        f"{total_candidates - len(kill_check['missing_odds_gids'])}/{total_candidates}, "
+        f"stale={len(kill_check['stale_gids'])}/{total_candidates}"
+    )
 
     # 3. Format Telegram alert cards using the EXACT SAME analysis object
     cards = []

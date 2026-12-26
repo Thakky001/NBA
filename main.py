@@ -311,10 +311,12 @@ def cmd_matchup(args):
 def cmd_refresh(args):
     """Refresh all cached data."""
     from collectors.espn_collector import ESPNCollector
+    from processing.data_health import log_cache_health
 
     ensure_dirs()
 
     logger.info("Refreshing data from all sources...")
+    failed_sources = []
 
     # ESPN data
     logger.info("=== ESPN Data ===")
@@ -324,16 +326,25 @@ def cmd_refresh(args):
     if not teams.empty:
         teams.to_csv('data/raw/espn_teams.csv', index=False)
         logger.info(f"Saved {len(teams)} teams")
+    else:
+        failed_sources.append('espn_teams')
+        logger.warning("HEALTH refresh: espn_teams returned empty; cache left untouched")
 
     standings = espn.get_standings()
     if not standings.empty:
         standings.to_csv('data/raw/espn_standings.csv', index=False)
         logger.info(f"Saved standings for {len(standings)} teams")
+    else:
+        failed_sources.append('espn_standings')
+        logger.warning("HEALTH refresh: espn_standings returned empty; cache left untouched")
 
     rosters = espn.get_all_rosters()
     if not rosters.empty:
         rosters.to_csv('data/raw/espn_rosters.csv', index=False)
         logger.info(f"Saved {len(rosters)} player records")
+    else:
+        failed_sources.append('espn_rosters')
+        logger.warning("HEALTH refresh: espn_rosters returned empty; cache left untouched")
 
     # Recent games (last 180 days for full season).
     # ESPN's `dates` parameter uses the US slate date, not server-local time.
@@ -346,6 +357,9 @@ def cmd_refresh(args):
     if not recent.empty:
         recent.to_csv('data/raw/espn_recent_games.csv', index=False)
         logger.info(f"Saved {len(recent)} recent games")
+    else:
+        failed_sources.append('espn_recent_games')
+        logger.warning("HEALTH refresh: espn_recent_games returned empty; cache left untouched")
 
     # SDV historical data
     logger.info("=== SportsDataverse Historical Data ===")
@@ -353,7 +367,9 @@ def cmd_refresh(args):
         from collectors.sdv_collector import SDVCollector
         sdv = SDVCollector()
         sdv.save_raw_data()
+        logger.info("SDV historical data refresh completed")
     except Exception as e:
+        failed_sources.append('sdv')
         logger.warning(f"SDV data refresh failed (may need pip install sportsdataverse): {e}")
 
     # Advanced stats
@@ -362,10 +378,21 @@ def cmd_refresh(args):
         from collectors.advanced_stats_collector import AdvancedStatsCollector
         adv = AdvancedStatsCollector(season=NBA_API_SEASON)
         adv.save_raw_data()
+        logger.info("Advanced stats refresh completed")
     except Exception as e:
-        logger.error(f"Advanced stats refresh failed: {e}")
+        failed_sources.append('advanced_stats')
+        logger.error(f"HEALTH refresh failed: advanced stats: {e}")
         raise
 
+    cache_health = log_cache_health(log=logger)
+    fresh_count = sum(
+        1 for info in cache_health.values()
+        if info.get('exists') and not info.get('stale')
+    )
+    logger.info(
+        "Refresh summary: failed_datasets=%s, fresh_cache_files=%d/%d",
+        failed_sources or 'none', fresh_count, len(cache_health),
+    )
     logger.info("✅ Data refresh complete!")
 
 
@@ -534,7 +561,13 @@ def _load_game_history(espn):
             logger.warning(f"Error reading SDV data: {e}")
 
     unified_games = merger.merge_game_data(espn_games, sdv_df)
-    logger.info(f"Loaded {len(unified_games)} unified games for analysis")
+    if unified_games is None or unified_games.empty:
+        logger.error(
+            "HEALTH refresh: unified game history is empty "
+            "(espn_recent_games.csv / sdv_team_box.csv missing or unreadable)"
+        )
+    else:
+        logger.info(f"Loaded {len(unified_games)} unified games for analysis")
     return unified_games
 
 

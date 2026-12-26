@@ -224,12 +224,29 @@ class AdvancedStatsCollector:
                 df.attrs['data_source'] = 'nba_api'
                 return df
         except Exception as e:
-            logger.warning(f"Unexpected error fetching draft history: {e}")
+            is_timeout = isinstance(e, TimeoutError) or 'timeout' in str(e).lower()
+            if is_timeout:
+                logger.warning(
+                    f"HEALTH draft_history timeout (non-fatal): {e}; "
+                    "falling back to cached draft history"
+                )
+            else:
+                logger.warning(f"Unexpected error fetching draft history: {e}")
 
         # Try draft_history.csv, then nba_api_draft_history.csv
         cached = self._load_fallback_csv('draft_history.csv')
         if cached.empty:
             cached = self._load_fallback_csv('nba_api_draft_history.csv')
+        if cached.empty:
+            logger.warning(
+                "HEALTH draft_history unavailable: live fetch failed and no "
+                "cached rows found; optional dataset skipped"
+            )
+        else:
+            logger.warning(
+                "HEALTH draft_history using cached fallback (%d rows from %s)",
+                len(cached), cached.attrs.get('source_path', 'cache'),
+            )
         return cached
 
     def get_player_stats(self) -> pd.DataFrame:
