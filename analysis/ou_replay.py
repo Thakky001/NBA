@@ -40,7 +40,7 @@ from analysis.betting_math import (
     calibrate_win_probability,
     dynamic_early_season_market_weight,
 )
-from analysis.prediction_tracker import LEDGER_PATH
+from analysis.prediction_tracker import LEDGER_PATH, MODEL_VERSION
 from analysis.recommendation import STRONG_MIN_GAMES, decide_pick
 from config import RAW_DIR, normalize_team_name
 
@@ -114,15 +114,31 @@ def load_closes(path: Optional[str] = None) -> pd.DataFrame:
 def load_replay_frame(
     ledger_path: Optional[str] = None,
     closes: Optional[pd.DataFrame] = None,
+    model_version: Optional[str] = MODEL_VERSION,
 ) -> pd.DataFrame:
     """Build the replay table: one row per graded O/U prediction.
 
     Rows lacking a line or a model edge are dropped rather than imputed - an
     unpriceable bet cannot be a pick, and guessing here would quietly change the
     baseline every variant is compared against.
+
+    By default only rows produced by the current ``MODEL_VERSION`` are loaded.
+    A model bump means the projection changed, so pooling old rows would mix
+    different models and report a CLV figure that belongs to neither. Pass
+    ``model_version=None`` or ``"all"`` explicitly to inspect older versions.
     """
     ledger = pd.read_csv(ledger_path or LEDGER_PATH, low_memory=False)
     ledger["game_id"] = ledger["game_id"].astype(str)
+
+    if model_version is not None and str(model_version).lower() != "all":
+        if "model_version" not in ledger.columns:
+            logger.warning(
+                "ledger has no model_version column; no rows match %s", model_version
+            )
+            ledger = ledger.iloc[0:0].copy()
+        else:
+            versions = ledger["model_version"].astype(str)
+            ledger = ledger[versions == str(model_version)].copy()
 
     numeric = ["total_line", "ou_edge", "projected_total", "actual_total"]
     for col in numeric:

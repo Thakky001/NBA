@@ -2,10 +2,10 @@
 
 One workbook, several sheets:
 
-    Summary      - row counts per bucket
-    v2_Legacy    - every row not produced by the v3 model
-    v3_All       - current model rows
-    v3_OU_LEAN   - v3 O/U LEAN picks (shadow research, kept out of headline stats)
+    Summary                 - row counts per bucket
+    v2_Legacy               - every row not produced by the current model
+    <current-version>_All   - current model rows (for example v4_All)
+    <current-version>_OU_LEAN - current O/U LEAN picks (shadow research, kept out of headline stats)
 
 The web app serves this as a single download. Nothing here mutates the ledger;
 callers pass the frame they already loaded.
@@ -18,7 +18,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 import pandas as pd
 
-MODEL_V3 = "nba-baseline-v3"
+from analysis.prediction_tracker import MODEL_VERSION
 
 #: Columns kept in the download. Only those present in the frame are written.
 #: Deliberately drops ``features_snapshot`` and the raw odds JSON blobs: they
@@ -38,10 +38,14 @@ EXPORT_COLUMNS: Sequence[str] = (
     "projected_total", "projected_margin", "forecast_as_of", "graded_at",
 )
 
+# Rows from any version other than the current one are historical. Keeping this
+# dynamic avoids pooling the old v3 ledger with the v4 cut-over (or writing
+# current rows into the legacy sheet).
+_MODEL_TAG = MODEL_VERSION.rsplit("-", 1)[-1]
 SHEET_SUMMARY = "Summary"
 SHEET_V2 = "v2_Legacy"
-SHEET_V3 = "v3_All"
-SHEET_LEAN = "v3_OU_LEAN"
+SHEET_V3 = f"{_MODEL_TAG}_All"
+SHEET_LEAN = f"{_MODEL_TAG}_OU_LEAN"
 
 RESULT_COLUMNS = (
     "sp_result", "sp_published_result", "ou_result", "ou_published_result",
@@ -55,15 +59,16 @@ def _present_columns(df: pd.DataFrame) -> List[str]:
 def _v3_mask(df: pd.DataFrame) -> pd.Series:
     if "model_version" not in df.columns:
         return pd.Series(False, index=df.index)
-    return df["model_version"].astype(str) == MODEL_V3
+    return df["model_version"].astype(str) == MODEL_VERSION
 
 
 def split_ledger(df: Optional[pd.DataFrame]):
-    """Return ``(v2, v3, lean)`` frames without touching the input.
+    """Return ``(legacy, current, lean)`` frames without touching the input.
 
-    ``v2`` is everything that is not the v3 model, including early rows with a
-    blank ``model_version``. ``lean`` is v3 rows whose raw O/U recommendation
-    contains LEAN (the shadow-only tier).
+    ``legacy`` is everything that is not the current ``MODEL_VERSION``,
+    including early rows with a blank ``model_version`` and superseded v3 rows.
+    ``lean`` is current rows whose raw O/U recommendation contains LEAN (the
+    shadow-only tier).
     """
     if df is None or df.empty:
         empty = df.iloc[0:0] if isinstance(df, pd.DataFrame) else pd.DataFrame()

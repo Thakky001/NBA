@@ -23,6 +23,7 @@ from analysis.ou_replay import (
     load_closes,
     load_replay_frame,
 )
+from analysis.prediction_tracker import MODEL_VERSION
 
 #: Edge buckets used to check that conviction and CLV move together. A model
 #: whose biggest edges do no better than its smallest is not ranking games.
@@ -151,11 +152,18 @@ def status_summary(
     )
     rows = shadow_rows(frame)
     if rows.empty:
+        if frame.empty:
+            return {
+                'n': 0, 'priced_games': 0, 'unpriced': 0,
+                'mean_clv': float('nan'), 'ci95': float('nan'),
+                'verdict': 'no priced rows', 'target_n': SHADOW_TARGET_N,
+                'ready': False, 'model_version': MODEL_VERSION,
+            }
         return {
             'n': 0, 'priced_games': 0, 'unpriced': len(frame),
             'mean_clv': float('nan'), 'ci95': float('nan'),
             'verdict': 'no priced rows', 'target_n': SHADOW_TARGET_N,
-            'ready': False,
+            'ready': False, 'model_version': MODEL_VERSION,
         }
     mean, half, n = _mean_ci(rows['clv'])
     ready = bool(n >= SHADOW_TARGET_N and np.isfinite(half) and mean - half > 0)
@@ -169,6 +177,7 @@ def status_summary(
         'target_n': SHADOW_TARGET_N,
         'ready': ready,
         'beats_close': float((rows['clv'] > 0).mean()),
+        'model_version': MODEL_VERSION,
     }
 
 
@@ -182,9 +191,13 @@ def main(argv=None) -> int:
     frame = load_replay_frame(ledger_path=args.ledger, closes=load_closes(args.closes))
     rows = shadow_rows(frame)
     if rows.empty:
-        print("no rows with both a line and a closing line")
+        if frame.empty:
+            print(f"no settled {MODEL_VERSION} rows with a stored O/U edge")
+        else:
+            print(f"no {MODEL_VERSION} rows with both a line and a closing line")
         return 0
 
+    print(f"model: {MODEL_VERSION}")
     print(f"priced rows: {len(rows)} of {len(frame)} settled "
           f"({len(frame) - len(rows)} have no closing line)")
     print(f"ledger stamps are US date + {LEDGER_DATE_OFFSET_DAYS}\n")

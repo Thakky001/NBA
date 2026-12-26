@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
-from datetime import date
+from datetime import date, datetime
+import re
 from typing import Optional, Tuple, Dict, Any, Iterable
 import logging
 
@@ -58,6 +59,50 @@ class FeatureEngineer:
             return None
         return (ts - pd.Timedelta(hours=8)).date()
 
+    @staticmethod
+    def _is_date_only_value(value: Any) -> bool:
+        """Whether a date value is already a US slate calendar date.
+
+        NBA API/SDV ``GAME_DATE`` fields are date-only US slate dates, while
+        ESPN timestamps are UTC instants. Shifting a date-only value back
+        eight hours would move it to the previous day.
+        """
+        if value is None:
+            return False
+        try:
+            if pd.isna(value):
+                return False
+        except (TypeError, ValueError):
+            pass
+        if isinstance(value, str):
+            return bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', value.strip()))
+        if isinstance(value, datetime):
+            if value.tzinfo is not None:
+                return False
+            return (
+                value.hour == 0 and value.minute == 0
+                and value.second == 0 and value.microsecond == 0
+            )
+        if isinstance(value, date):
+            return True
+        return False
+
+    @classmethod
+    def _as_us_slate_date(cls, value: Any, date_only: Optional[bool] = None) -> Optional[date]:
+        if value is None:
+            return None
+        if date_only is None:
+            date_only = cls._is_date_only_value(value)
+        if date_only:
+            try:
+                ts = pd.to_datetime(value, errors='coerce')
+            except Exception:
+                return None
+            if pd.isna(ts):
+                return None
+            return ts.date()
+        return cls._to_us_slate_date(value)
+
     def _preprocess(self):
         """Prepare data: ensure date column is datetime, sort by date, 
         compute total_points = home_score + away_score,
@@ -82,6 +127,9 @@ class FeatureEngineer:
                 self.game_logs[req_col] = None
         
         if 'date' in self.game_logs.columns:
+            # Preserve whether the source date was date-only (US slate date)
+            # before converting everything to UTC timestamps.
+            self.game_logs['_date_only'] = self.game_logs['date'].apply(self._is_date_only_value)
             self.game_logs['date'] = pd.to_datetime(self.game_logs['date'], format='mixed', errors='coerce', utc=True).dt.tz_localize(None)
                 
             self.game_logs.sort_values(by='date', inplace=True)
@@ -174,19 +222,26 @@ class FeatureEngineer:
     def rolling_average(self, team: str, column: str, n_games: int = 5) -> pd.Series:
         """Calculate rolling average of a stat for a team over last N games."""
         games = self._get_team_games(team)
+
+        from config import normalize_team_name
+        norm_team = normalize_team_name(team) or team
+
         virtual_cols = ['score', 'points_scored', 'points_allowed', 'point_diff']
         if games.empty or (column not in games.columns and column not in virtual_cols):
             return pd.Series(dtype=float)
             
-        # Extract the stat from the team's perspective
+        # Extract the stat from the team's perspective using the canonical
+        # team name stored in game_logs (callers may pass aliases like
+        # "LA Clippers" while rows store "Los Angeles Clippers").
         stat_series = []
         for _, row in games.iterrows():
+            is_home = row['home_team'] == norm_team
             if column in ['score', 'points_scored']:
-                val = row['home_score'] if row['home_team'] == team else row['away_score']
+                val = row['home_score'] if is_home else row['away_score']
             elif column in ['points_allowed']:
-                val = row['away_score'] if row['home_team'] == team else row['home_score']
+                val = row['away_score'] if is_home else row['home_score']
             elif column in ['point_diff']:
-                val = row['point_diff'] if row['home_team'] == team else -row['point_diff']
+                val = row['point_diff'] if is_home else -row['point_diff']
             else:
                 val = row.get(column, np.nan)
             stat_series.append(val)
@@ -204,6 +259,9 @@ class FeatureEngineer:
         else:
             target_date = None
         games = self._get_team_games(team, before_date=target_date, current_season_only=True, regular_season_only=True).tail(n_games)
+
+        from config import normalize_team_name
+        norm_team = normalize_team_name(team) or team
         
         LEAGUE_BASELINE_PTS = 114.5
         result = {
@@ -232,7 +290,7 @@ class FeatureEngineer:
         streak_type = None
         
         for idx, row in games.iterrows():
-            is_home = row['home_team'] == team
+            is_home = row['home_team'] == norm_team
             scored = row['home_score'] if is_home else row['away_score']
             allowed = row['away_score'] if is_home else row['home_score']
             
@@ -303,7 +361,12 @@ class FeatureEngineer:
         """Calculate home vs away performance splits."""
         from config import normalize_team_name
         norm_team = normalize_team_name(team) or team
-        games = self._get_team_games(team, before_date=pd.to_datetime(before_date) if before_date else None)
+        games = self._get_team_games(
+            team,
+            before_date=pd.to_datetime(before_date) if before_date else None,
+            current_season_only=True,
+            regular_season_only=True,
+        )
         home_games = games[games['home_team'] == norm_team]
         away_games = games[games['away_team'] == norm_team]
         
@@ -354,14 +417,19 @@ class FeatureEngineer:
     def get_head_to_head(self, team_a: str, team_b: str, n_games: int = 10,
                          before_date: Optional[str] = None) -> dict:
         """Get head-to-head history between two teams."""
-        h2h = self.game_logs[
-            ((self.game_logs['home_team'] == team_a) & (self.game_logs['away_team'] == team_b)) |
-            ((self.game_logs['home_team'] == team_b) & (self.game_logs['away_team'] == team_a))
-        ].sort_values('date')
-        if before_date is not None:
-            cutoff = pd.to_datetime(before_date, utc=True).tz_convert(None)
-            h2h = h2h[h2h['date'] < cutoff]
-        h2h = h2h.tail(n_games)
+        from config import normalize_team_name
+        norm_a = normalize_team_name(team_a) or team_a
+        norm_b = normalize_team_name(team_b) or team_b
+        h2h = self._get_team_games(
+            team_a,
+            before_date=pd.to_datetime(before_date) if before_date else None,
+            current_season_only=True,
+            regular_season_only=True,
+        )
+        h2h = h2h[
+            ((h2h['home_team'] == norm_a) & (h2h['away_team'] == norm_b)) |
+            ((h2h['home_team'] == norm_b) & (h2h['away_team'] == norm_a))
+        ].tail(n_games)
         
         a_wins = 0
         b_wins = 0
@@ -370,7 +438,7 @@ class FeatureEngineer:
         last_results = []
         
         for _, row in h2h.iterrows():
-            a_is_home = row['home_team'] == team_a
+            a_is_home = row['home_team'] == norm_a
             a_score = row['home_score'] if a_is_home else row['away_score']
             b_score = row['away_score'] if a_is_home else row['home_score']
             
@@ -399,27 +467,44 @@ class FeatureEngineer:
         }
 
     def get_rest_days(self, team: str, game_date: str) -> int:
-        """Calculate number of rest days before a game for a team."""
-        target_date = pd.to_datetime(game_date)
-        if target_date.tz is not None:
-            target_date = target_date.tz_convert(None)
-        target_date_norm = target_date.normalize()
-        past_games = self._get_team_games(team, before_date=target_date)
-        
-        if past_games.empty:
+        """Calculate rest days before the game's US slate date.
+
+        Both sides are compared as US slate dates: ESPN UTC timestamps are
+        shifted back eight hours, while NBA API/SDV date-only fields already
+        represent the US game day and are used as-is. Only current-season
+        regular-season games count.
+        """
+        target_slate = self._as_us_slate_date(game_date)
+        if target_slate is None:
             return 3
-            
-        last_game_date = past_games.iloc[-1]['date']
-        if pd.isna(last_game_date):
+        # Fetch up to two days past the target so date-only target dates do
+        # not exclude the previous slate; the slate filter below removes the
+        # target slate and anything later.
+        cutoff = pd.Timestamp(target_slate) + pd.Timedelta(days=2)
+        games = self._get_team_games(
+            team,
+            before_date=cutoff,
+            current_season_only=True,
+            regular_season_only=True,
+        )
+        if games.empty:
             return 3
-            
-        last_game_date_norm = pd.to_datetime(last_game_date)
-        if last_game_date_norm.tz is not None:
-            last_game_date_norm = last_game_date_norm.tz_convert(None)
-        last_game_date_norm = last_game_date_norm.normalize()
-            
-        delta = target_date_norm - last_game_date_norm
-        return max(0, delta.days - 1)
+
+        def _row_slate(row):
+            raw_date = row['date']
+            if pd.isna(raw_date):
+                return None
+            date_only = bool(row['_date_only']) if '_date_only' in row.index else None
+            return self._as_us_slate_date(raw_date, date_only=date_only)
+
+        slates = games.apply(_row_slate, axis=1)
+        past_slates = [d for d in slates if d is not None and d < target_slate]
+        if not past_slates:
+            return 3
+
+        last_game_slate = max(past_slates)
+        delta = (target_slate - last_game_slate).days
+        return max(0, delta - 1)
 
     def _get_team_adv_stat(self, team: str, stat: str, as_of: Optional[str] = None) -> float:
         if self.team_advanced is None or 'team' not in self.team_advanced.columns:
@@ -652,14 +737,129 @@ class FeatureEngineer:
             }
         return {}
 
+    @staticmethod
+    def _latest_snapshot_timestamp(frame: Optional[pd.DataFrame]) -> Optional[pd.Timestamp]:
+        if frame is None or frame.empty:
+            return None
+        for target in ('snapshot_at', 'as_of_timestamp', 'published_at'):
+            match = next((c for c in frame.columns if str(c).lower() == target), None)
+            if match is None:
+                continue
+            values = pd.to_datetime(frame[match], errors='coerce', utc=True).dropna()
+            if not values.empty:
+                return values.max()
+        return None
+
+    def _current_season_max_team_games(self, ref_dt: pd.Timestamp) -> Optional[int]:
+        """Return the most games any team has played up to ``ref_dt``."""
+        if self.game_logs.empty or 'home_team' not in self.game_logs.columns:
+            return None
+        ref_slate = self._to_us_slate_date(ref_dt)
+        if ref_slate is None:
+            return None
+        season_year = ref_slate.year if ref_slate.month >= 10 else ref_slate.year - 1
+        season_start = pd.Timestamp(year=season_year, month=10, day=1)
+        season_end = pd.Timestamp(year=season_year + 1, month=9, day=30)
+        logs = self.game_logs.copy()
+        logs['date'] = pd.to_datetime(logs['date'], errors='coerce')
+        logs = logs[
+            logs['date'].notna()
+            & (logs['date'] >= season_start)
+            & (logs['date'] <= season_end)
+            & (logs['date'] < ref_dt.tz_convert(None))
+        ]
+        if logs.empty:
+            return None
+        teams = pd.concat([logs['home_team'], logs['away_team']], ignore_index=True).dropna()
+        if teams.empty:
+            return None
+        return int(teams.value_counts().max())
+
+    @staticmethod
+    def _gp_lag_issue(label: str, frame: pd.DataFrame, max_team_gp: Optional[int]) -> Optional[str]:
+        if max_team_gp is None or max_team_gp <= 2 or frame is None or frame.empty:
+            return None
+        gp_col = next((c for c in frame.columns if str(c).lower() in ('gp', 'games_played')), None)
+        if gp_col is None:
+            return None
+        max_gp = pd.to_numeric(frame[gp_col], errors='coerce').max()
+        if pd.isna(max_gp):
+            return None
+        lag = max_team_gp - int(max_gp)
+        if lag > 2:
+            return (
+                f"{label} max GP is {int(max_gp)} but game logs show "
+                f"{max_team_gp} team games"
+            )
+        return None
+
+    def _aux_data_freshness_issues(self, ref_dt: pd.Timestamp, max_stale_hours: float) -> list:
+        """Check advanced and player stat snapshots are fresh and aligned to logs."""
+        issues = []
+        ref_ts = pd.to_datetime(ref_dt, utc=True)
+        max_team_gp = self._current_season_max_team_games(ref_ts)
+
+        def _check_snapshot(label, frame, gp_label=None):
+            snap = self._latest_snapshot_timestamp(frame)
+            if snap is None:
+                issues.append(f"{label} snapshot has no timestamp")
+                return False
+            age_hours = (ref_ts - snap).total_seconds() / 3600.0
+            if age_hours > max_stale_hours:
+                issues.append(
+                    f"{label} snapshot is {age_hours:.1f} hours old "
+                    f"(threshold: {max_stale_hours}h)"
+                )
+                return False
+            if gp_label:
+                gp_issue = self._gp_lag_issue(gp_label, frame, max_team_gp)
+                if gp_issue:
+                    issues.append(gp_issue)
+                    return False
+            return True
+
+        if self.team_advanced is not None and not self.team_advanced.empty:
+            _check_snapshot('Advanced stats', self.team_advanced, gp_label='Advanced stats')
+
+        if hasattr(self, '_player_engine'):
+            engine = self._player_engine
+            if engine is None:
+                issues.append('Player stats unavailable')
+            else:
+                player_stats = getattr(engine, 'player_stats', None)
+                if player_stats is None or player_stats.empty:
+                    issues.append('Player stats snapshot is empty')
+                else:
+                    snap = getattr(engine, 'player_stats_as_of', None)
+                    snap_ts = pd.to_datetime(snap, errors='coerce', utc=True) if snap is not None else pd.NaT
+                    if pd.isna(snap_ts):
+                        issues.append('Player stats snapshot has no timestamp')
+                    else:
+                        age_hours = (ref_ts - snap_ts).total_seconds() / 3600.0
+                        if age_hours > max_stale_hours:
+                            issues.append(
+                                f"Player stats snapshot is {age_hours:.1f} hours old "
+                                f"(threshold: {max_stale_hours}h)"
+                            )
+                        else:
+                            gp_issue = self._gp_lag_issue(
+                                'Player stats', player_stats, max_team_gp
+                            )
+                            if gp_issue:
+                                issues.append(gp_issue)
+
+        return issues
+
     def is_data_fresh(self, as_of: Optional[str] = None, max_stale_hours: float = 36.0) -> Tuple[bool, str]:
-        """Check if game logs and scoreboard data are reasonably fresh.
+        """Check if game logs, advanced stats and player stats are fresh.
 
         In the regular season, NBA games are played almost daily. If data has
-        not updated in > max_stale_hours, returns (False, reason).
+        not updated in > max_stale_hours, returns (False, reason). Advanced and
+        player snapshots must also carry a recent timestamp and not trail the
+        current-season game logs by more than a couple of team games.
 
-        When ``scheduled_dates`` is available, the check is schedule-aware: a
-        long wall-clock gap that contains no scheduled game days (a league day
+        When ``scheduled_dates`` is available, the game-log check is schedule-aware:
+        a long wall-clock gap that contains no scheduled game day (a league day
         off) is not treated as stale data. Missing *scheduled* game days still
         fail the check.
         """
@@ -669,42 +869,69 @@ class FeatureEngineer:
         latest_game_date = self.game_logs['date'].max()
         if pd.isna(latest_game_date):
             return False, "Latest game date is NaT"
-            
-        ref_dt = pd.to_datetime(as_of) if as_of else pd.Timestamp.now()
-        if hasattr(ref_dt, 'tz') and ref_dt.tz is not None:
-            ref_dt = ref_dt.tz_convert(None)
-            
+
+        # Keep track of whether the latest row came from a date-only source
+        # (NBA API/SDV GAME_DATE = US slate date) or a UTC timestamp (ESPN).
+        # Otherwise a date-only slate date gets shifted back another day.
+        latest_date_only = None
+        if '_date_only' in self.game_logs.columns:
+            latest_rows = self.game_logs[self.game_logs['date'] == latest_game_date]
+            if not latest_rows.empty:
+                latest_date_only = bool(
+                    latest_rows['_date_only'].fillna(False).astype(bool).any()
+                )
+
+        if as_of:
+            ref_dt = pd.to_datetime(as_of, utc=True, errors='coerce')
+        else:
+            ref_dt = pd.Timestamp.now(tz='UTC')
+        if pd.isna(ref_dt):
+            return False, f"Invalid as_of timestamp: {as_of}"
+        ref_dt = ref_dt.tz_convert(None)
+
         # If reference date is during NBA offseason (July - September), freshness check does not apply
         if 7 <= ref_dt.month <= 9:
             return True, "Off-season period"
-            
-        diff_hours = (ref_dt - latest_game_date).total_seconds() / 3600.0
-        if diff_hours <= max_stale_hours:
-            return True, "Data fresh"
 
-        # Schedule-aware escape hatch: the gap may simply be a scheduled day off.
-        if self.scheduled_dates:
-            latest_slate = self._to_us_slate_date(latest_game_date)
-            ref_slate = self._to_us_slate_date(ref_dt)
-            if latest_slate is not None and ref_slate is not None:
-                missed = sorted(
-                    d for d in self.scheduled_dates
-                    if latest_slate < d < ref_slate
-                )
-                if not missed:
-                    return True, (
+        latest_slate = self._as_us_slate_date(latest_game_date, date_only=latest_date_only)
+        if latest_date_only and latest_slate is not None:
+            # A date-only log has no tip-off time. Its earliest possible UTC
+            # instant is midnight UTC after the US slate date (evening games
+            # tip in US time, which is the next UTC day).
+            latest_effective_ts = pd.Timestamp(latest_slate) + pd.Timedelta(days=1)
+        else:
+            latest_effective_ts = pd.Timestamp(latest_game_date)
+
+        diff_hours = (ref_dt - latest_effective_ts).total_seconds() / 3600.0
+        fresh_reason = "Data fresh"
+        if diff_hours > max_stale_hours:
+            # Schedule-aware escape hatch: the gap may simply be a scheduled day off.
+            if self.scheduled_dates:
+                ref_slate = self._to_us_slate_date(ref_dt)
+                if latest_slate is not None and ref_slate is not None:
+                    missed = sorted(
+                        d for d in self.scheduled_dates
+                        if latest_slate < d < ref_slate
+                    )
+                    if missed:
+                        preview = ", ".join(str(d) for d in missed[:3])
+                        suffix = "..." if len(missed) > 3 else ""
+                        return False, (
+                            f"Latest game in logs is {diff_hours:.1f} hours old and "
+                            f"{len(missed)} scheduled game day(s) are missing "
+                            f"({preview}{suffix})"
+                        )
+                    fresh_reason = (
                         f"Data fresh (no scheduled games in the {diff_hours:.1f}h gap; "
                         f"last slate {latest_slate}, current slate {ref_slate})"
                     )
-                preview = ", ".join(str(d) for d in missed[:3])
-                suffix = "..." if len(missed) > 3 else ""
-                return False, (
-                    f"Latest game in logs is {diff_hours:.1f} hours old and "
-                    f"{len(missed)} scheduled game day(s) are missing "
-                    f"({preview}{suffix})"
-                )
+            if diff_hours > max_stale_hours and fresh_reason == "Data fresh":
+                return False, f"Latest game in logs is {diff_hours:.1f} hours old (threshold: {max_stale_hours}h)"
 
-        return False, f"Latest game in logs is {diff_hours:.1f} hours old (threshold: {max_stale_hours}h)"
+        aux_issues = self._aux_data_freshness_issues(ref_dt, max_stale_hours)
+        if aux_issues:
+            return False, "; ".join(aux_issues)
+        return True, fresh_reason
 
     def compute_matchup_features(self, home_team: str, away_team: str,
                                    over_under_line: float = None,
@@ -712,8 +939,8 @@ class FeatureEngineer:
                                    game_date: str = None) -> dict:
         """Compute ALL features for a matchup (both O/U and Spread combined)."""
         if game_date is None:
-            # Default to today if not provided
-            game_date = pd.Timestamp.now().strftime('%Y-%m-%d')
+            # Default to the current US slate date, not the server's local date.
+            game_date = self._to_us_slate_date(pd.Timestamp.now(tz='UTC')).isoformat()
             
         ou_feat = self.compute_over_under_features(home_team, away_team, over_under_line, game_date)
         spread_feat = self.compute_spread_features(home_team, away_team, spread_line, game_date)

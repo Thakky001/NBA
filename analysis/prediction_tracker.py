@@ -26,7 +26,10 @@ THAI_TZ = timezone(timedelta(hours=7))
 #: residual history only reads rows that match, so a bump both marks the
 #: cut-over and refuses to train on the previous scale.
 #: v3: one 70/30 rating formula for every team, RotoWire lineup removed.
-MODEL_VERSION = "nba-baseline-v3"
+#: v4: P0 data-correctness fixes (US-slate rest days, current-season splits/H2H,
+#:     SDV home/away merge, advanced/player freshness gate). Rest adjustment
+#:     changed enough projections to cut over instead of pooling with v3.
+MODEL_VERSION = "nba-baseline-v4"
 
 #: `*_win_prob` is the probability of the pick side (0.5 when NEUTRAL).
 #: `*_model_prob` is the unmasked canonical probability: P(HOME covers) for the
@@ -969,7 +972,7 @@ def calculate_track_record(
         ledger_df: Ledger DataFrame.
         published_only: If True, computes metrics strictly on published picks
             (sp_is_published / ou_is_published with sp_published_result / ou_published_result).
-        v3_only: If True, filters strictly to model_version == 'nba-baseline-v3'.
+        v3_only: If True, filters strictly to the current MODEL_VERSION.
         clash_filter: 'all' (default), 'exclude' (only picks whose market did NOT
             conflict with line movement) or 'only' (only clash picks).
     """

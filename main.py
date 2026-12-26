@@ -18,7 +18,7 @@ import argparse
 import logging
 import sys
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 # Fix Windows console encoding for emoji/unicode
 if sys.platform == 'win32':
@@ -174,6 +174,36 @@ def cmd_standings(args):
     print(f"\n{'='*75}\n")
 
 
+def _resolve_matchup_slate_date(date_arg=None):
+    """Return the US slate date (YYYY-MM-DD) used for scoreboard/odds lookup."""
+    if date_arg:
+        raw = str(date_arg).strip().replace('-', '').replace('/', '')
+        try:
+            return datetime.strptime(raw[:8], '%Y%m%d').strftime('%Y-%m-%d')
+        except ValueError:
+            raise ValueError(
+                f"Invalid date {date_arg!r}; expected YYYYMMDD or YYYY-MM-DD"
+            )
+    return (datetime.now(timezone.utc) - timedelta(hours=8)).strftime('%Y-%m-%d')
+
+
+def _find_scoreboard_game(scoreboard, home_team, away_team):
+    """Find the scoreboard row for a matchup after normalizing team aliases."""
+    if scoreboard is None or getattr(scoreboard, 'empty', True):
+        return None
+    from config import normalize_team_name
+    target_home = normalize_team_name(home_team) or home_team
+    target_away = normalize_team_name(away_team) or away_team
+    for _, game in scoreboard.iterrows():
+        raw_home = game.get('home_team', '')
+        raw_away = game.get('away_team', '')
+        gh = normalize_team_name(raw_home) or raw_home
+        ga = normalize_team_name(raw_away) or raw_away
+        if gh == target_home and ga == target_away:
+            return game
+    return None
+
+
 def cmd_matchup(args):
     """Analyze a specific matchup."""
     from collectors.espn_collector import ESPNCollector
@@ -198,15 +228,38 @@ def cmd_matchup(args):
     away_team = args.away_team
     spread = args.spread if hasattr(args, 'spread') and args.spread else None
     ou = args.ou if hasattr(args, 'ou') and args.ou else None
+    slate_date = _resolve_matchup_slate_date(getattr(args, 'date', None))
 
-    # Try to get current odds from The Odds API
+    scoreboard = None
+    scoreboard_loaded = False
+
+    def get_slate_scoreboard():
+        nonlocal scoreboard, scoreboard_loaded
+        if not scoreboard_loaded:
+            scoreboard_loaded = True
+            try:
+                scoreboard = espn.get_scoreboard(slate_date.replace('-', ''))
+            except Exception as e:
+                logger.warning(f"Could not fetch ESPN scoreboard for {slate_date}: {e}")
+                scoreboard = None
+        return scoreboard
+
+    # Try to get current odds (ESPN keyless feed first, The Odds API fallback)
     odds_data = None
     if spread is None or ou is None:
         try:
             from collectors.odds_collector import OddsCollector
-            logger.info("Fetching live Vegas lines from The Odds API...")
+            logger.info(f"Fetching live Vegas lines for slate {slate_date}...")
             odds_coll = OddsCollector()
-            odds_data = odds_coll.get_game_odds(home_team, away_team)
+            matched = _find_scoreboard_game(
+                get_slate_scoreboard(), home_team, away_team
+            )
+            game_id = None
+            if matched is not None and matched.get('game_id') is not None:
+                game_id = str(matched.get('game_id')) or None
+            odds_data = odds_coll.get_game_odds(
+                home_team, away_team, game_id=game_id, game_date=slate_date
+            )
             c_spread, c_total = odds_coll.get_consensus_lines(odds_data)
             
             if spread is None and c_spread is not None:
@@ -221,31 +274,30 @@ def cmd_matchup(args):
 
     # Fallback to ESPN scoreboard if needed
     if spread is None or ou is None:
-        logger.info("Checking ESPN for current odds...")
-        scoreboard = espn.get_scoreboard()
-        if not scoreboard.empty:
-            from config import normalize_team_name
-            norm_h = normalize_team_name(home_team)
-            norm_a = normalize_team_name(away_team)
-            for _, game in scoreboard.iterrows():
-                gh = normalize_team_name(game.get('home_team', ''))
-                ga = normalize_team_name(game.get('away_team', ''))
-                if (norm_h == gh and norm_a == ga) or (norm_h in gh and norm_a in ga):
-                    if ou is None and game.get('over_under'):
-                        ou = float(game['over_under'])
-                    if spread is None and game.get('spread'):
-                        from config import calculate_home_spread
-                        spread = calculate_home_spread(game.get('spread'), home_team, away_team)
+        logger.info(f"Checking ESPN scoreboard for slate {slate_date}...")
+        matched = _find_scoreboard_game(get_slate_scoreboard(), home_team, away_team)
+        if matched is not None:
+            raw_ou = matched.get('over_under')
+            if ou is None and raw_ou is not None and raw_ou == raw_ou:
+                try:
+                    ou = float(raw_ou)
+                except (TypeError, ValueError):
+                    pass
+            raw_spread = matched.get('spread')
+            if spread is None and raw_spread is not None and raw_spread == raw_spread:
+                from config import calculate_home_spread
+                spread = calculate_home_spread(raw_spread, home_team, away_team)
 
     analysis = analyzer.full_matchup_analysis(
         home_team=home_team,
         away_team=away_team,
         spread_line=spread,
-        over_under_line=ou
+        over_under_line=ou,
+        game_date=slate_date,
     )
 
     game_info = {
-        'date': datetime.now().strftime('%Y-%m-%d'),
+        'date': slate_date,
         'venue': 'TBD',
         'spread_text': f"{home_team} {spread}" if spread else "N/A",
         'over_under': ou,
@@ -283,9 +335,9 @@ def cmd_refresh(args):
         rosters.to_csv('data/raw/espn_rosters.csv', index=False)
         logger.info(f"Saved {len(rosters)} player records")
 
-    # Recent games (last 180 days for full season)
-    from datetime import timedelta
-    end = datetime.now()
+    # Recent games (last 180 days for full season).
+    # ESPN's `dates` parameter uses the US slate date, not server-local time.
+    end = datetime.now(timezone.utc) - timedelta(hours=8)
     start = end - timedelta(days=180)
     recent = espn.get_scoreboard_range(
         start.strftime('%Y%m%d'),
@@ -311,101 +363,168 @@ def cmd_refresh(args):
         adv = AdvancedStatsCollector(season=NBA_API_SEASON)
         adv.save_raw_data()
     except Exception as e:
-        logger.warning(f"Advanced stats refresh failed (may need pip install nba_api): {e}")
+        logger.error(f"Advanced stats refresh failed: {e}")
+        raise
 
     logger.info("✅ Data refresh complete!")
 
 
 def _load_game_history(espn):
     """Load game history from cached files or fetch from ESPN.
-    Uses incremental update: only fetches new games since last cache date."""
+
+    Uses a content-aware freshness check (mtime alone can hide stale SCHEDULED
+    rows) and an incremental update anchored on the latest *finished* game,
+    never on future scheduled rows. ESPN's ``dates`` parameter uses US slate
+    dates rather than the server's local date.
+    """
     import pandas as pd
-    import os
-    from datetime import timedelta
+    from processing.data_merger import DataMerger
 
     cache_path = 'data/raw/espn_recent_games.csv'
     max_age_hours = 6
+    excluded_season_types = [1, 1.0, '1', '1.0', 3, 3.0, '3', '3.0']
+
+    merger = DataMerger()
+    today_slate = merger._us_slate_today()
+    full_start_slate = today_slate - timedelta(days=180)
+
+    def _completed_regular(df):
+        if df is None or df.empty:
+            return pd.DataFrame()
+        out = df.copy()
+        if 'home_score' in out.columns and 'away_score' in out.columns:
+            hs = pd.to_numeric(out['home_score'], errors='coerce')
+            away_s = pd.to_numeric(out['away_score'], errors='coerce')
+            out = out[(hs > 0) | (away_s > 0)].copy()
+        if 'season_type' in out.columns:
+            out = out[~out['season_type'].isin(excluded_season_types)].copy()
+        return out
 
     espn_games = pd.DataFrame()
 
     # Case 1: No cache exists → full fetch 180 days
     if not os.path.exists(cache_path):
         logger.info("No cached data found, fetching last 180 days from ESPN...")
-        end = datetime.now()
-        start = end - timedelta(days=180)
         games = espn.get_scoreboard_range(
-            start.strftime('%Y%m%d'),
-            end.strftime('%Y%m%d')
+            full_start_slate.strftime('%Y%m%d'),
+            today_slate.strftime('%Y%m%d')
         )
-        if not games.empty:
-            # Filter only completed games (scores > 0) and exclude preseason (1) and playoffs (3)
-            games = games[(pd.to_numeric(games['home_score'], errors='coerce') > 0) | (pd.to_numeric(games['away_score'], errors='coerce') > 0)]
-            if 'season_type' in games.columns:
-                games = games[~games['season_type'].isin([1, 1.0, '1', '1.0', 3, 3.0, '3', '3.0'])]
+        if games is not None and not games.empty:
+            games = _completed_regular(games)
             ensure_dirs()
-            games.to_csv(cache_path, index=False)
-            logger.info(f"Cached {len(games)} games to {cache_path}")
-        espn_games = games
+            if not games.empty:
+                games.to_csv(cache_path, index=False)
+                logger.info(f"Cached {len(games)} games to {cache_path}")
+        espn_games = games if games is not None else pd.DataFrame()
 
-    elif os.path.exists(cache_path):
-        # Case 2: Cache exists but still fresh → use as-is
-        file_age_seconds = (datetime.now().timestamp() - os.path.getmtime(cache_path))
-        file_age_hours = file_age_seconds / 3600
+    else:
+        existing = pd.read_csv(cache_path)
+        file_age_hours = max(
+            0.0,
+            (
+                datetime.now(timezone.utc).timestamp()
+                - os.path.getmtime(cache_path)
+            ) / 3600.0,
+        )
 
-        if file_age_hours < max_age_hours:
-            logger.info(f"Loading cached game history ({file_age_hours:.1f}h old, fresh)")
-            espn_games = pd.read_csv(cache_path)
+        if not merger._recent_games_cache_needs_sync(
+            existing, file_age_hours=file_age_hours, max_age_hours=max_age_hours
+        ):
+            logger.info(
+                f"Loading cached game history ({file_age_hours:.1f}h old, content fresh)"
+            )
+            espn_games = existing
         else:
-            # Case 3: Cache exists but stale → incremental update (fetch only new days)
-            logger.info(f"Game history cache is {file_age_hours:.1f}h old. Running incremental update...")
-            existing = pd.read_csv(cache_path)
-
-            if 'date' in existing.columns and not existing.empty:
-                existing['date'] = pd.to_datetime(existing['date'], errors='coerce')
-                latest_cached = existing['date'].max()
-                
-                if pd.notna(latest_cached):
-                    fetch_start = (latest_cached - timedelta(days=1)).strftime('%Y%m%d')
-                    fetch_end = datetime.now().strftime('%Y%m%d')
-                    
-                    logger.info(f"Fetching games from {fetch_start} to {fetch_end}...")
-                    new_games = espn.get_scoreboard_range(fetch_start, fetch_end)
-                    
-                    if not new_games.empty:
-                        new_games['date'] = pd.to_datetime(new_games['date'], errors='coerce')
-                        # Filter only completed games (scores > 0) and exclude preseason (1) and playoffs (3)
-                        new_games = new_games[(pd.to_numeric(new_games['home_score'], errors='coerce') > 0) | (pd.to_numeric(new_games['away_score'], errors='coerce') > 0)]
-                        if 'season_type' in new_games.columns:
-                            new_games = new_games[~new_games['season_type'].isin([1, 1.0, '1', '1.0', 3, 3.0, '3', '3.0'])]
-                        cutoff = latest_cached - timedelta(days=1)
-                        old_kept = existing[existing['date'] < cutoff]
-                        
-                        combined = pd.concat([old_kept, new_games], ignore_index=True)
-                        combined = combined.drop_duplicates(subset=['game_id'], keep='last') if 'game_id' in combined.columns else combined
-                        combined = combined.sort_values('date').reset_index(drop=True)
-                        
-                        combined.to_csv(cache_path, index=False)
-                        logger.info(f"Incremental update: {len(new_games)} new/updated games → total {len(combined)} games cached")
-                        espn_games = combined
-                    else:
-                        logger.info("No new games found. Using existing cache.")
-                        os.utime(cache_path, None)
-                        espn_games = existing
-            
-            if espn_games.empty:
-                end = datetime.now()
-                start = end - timedelta(days=180)
-                games = espn.get_scoreboard_range(
-                    start.strftime('%Y%m%d'),
-                    end.strftime('%Y%m%d')
+            logger.info(
+                f"Game history cache is {file_age_hours:.1f}h old or content is stale. "
+                "Running incremental update..."
+            )
+            # Anchor only on finished games; scheduled rows can be days ahead
+            # (or hold an old stale fixture) and must not set the fetch window.
+            finished_existing = _completed_regular(existing)
+            fetch_start_date = full_start_slate
+            if not finished_existing.empty and 'date' in finished_existing.columns:
+                parsed_finished = pd.to_datetime(
+                    finished_existing['date'], errors='coerce', utc=True
                 )
-                if not games.empty:
-                    games.to_csv(cache_path, index=False)
-                espn_games = games
+                latest_finished = parsed_finished.max()
+                if pd.notna(latest_finished):
+                    latest_slate = merger._event_slate_date(latest_finished)
+                    if latest_slate is not None:
+                        fetch_start_date = max(
+                            latest_slate - timedelta(days=1),
+                            full_start_slate,
+                        )
+
+            fetch_start = fetch_start_date.strftime('%Y%m%d')
+            fetch_end = today_slate.strftime('%Y%m%d')
+            logger.info(f"Fetching games from {fetch_start} to {fetch_end}...")
+            new_games = espn.get_scoreboard_range(fetch_start, fetch_end)
+            if new_games is None:
+                new_games = pd.DataFrame()
+
+            if not new_games.empty:
+                new_games = _completed_regular(new_games)
+                # Guard against collectors that return their fallback cache
+                # for ranges without games.
+                if not new_games.empty and 'date' in new_games.columns:
+                    new_slates = new_games['date'].apply(merger._event_slate_date)
+                    new_games = new_games[
+                        new_slates.apply(
+                            lambda d: d is not None
+                            and fetch_start_date <= d <= today_slate
+                        )
+                    ].copy()
+
+            if not new_games.empty:
+                if not existing.empty and 'date' in existing.columns:
+                    old_slates = existing['date'].apply(merger._event_slate_date)
+                    in_window = old_slates.apply(
+                        lambda d: d is not None
+                        and fetch_start_date <= d <= today_slate
+                    )
+                    old_kept = existing[~in_window].copy()
+                else:
+                    old_kept = existing.copy()
+
+                combined = pd.concat([old_kept, new_games], ignore_index=True)
+                if 'game_id' in combined.columns:
+                    combined = combined.drop_duplicates(
+                        subset=['game_id'], keep='last'
+                    )
+                if 'date' in combined.columns:
+                    order = pd.to_datetime(
+                        combined['date'], errors='coerce', utc=True
+                    )
+                    combined = combined.assign(_sort_date=order).sort_values(
+                        '_sort_date', kind='mergesort'
+                    ).drop(columns=['_sort_date']).reset_index(drop=True)
+                combined.to_csv(cache_path, index=False)
+                logger.info(
+                    f"Incremental update: {len(new_games)} new/updated games "
+                    f"→ total {len(combined)} games cached"
+                )
+                espn_games = combined
+            else:
+                # Do not touch the file mtime: no fresh data was obtained.
+                logger.info(
+                    "No new games found. Using existing cache without refreshing mtime."
+                )
+                espn_games = existing
+
+    if espn_games.empty:
+        games = espn.get_scoreboard_range(
+            full_start_slate.strftime('%Y%m%d'),
+            today_slate.strftime('%Y%m%d')
+        )
+        if games is not None and not games.empty:
+            games = _completed_regular(games)
+            if not games.empty:
+                ensure_dirs()
+                games.to_csv(cache_path, index=False)
+        espn_games = games if games is not None else pd.DataFrame()
 
     # Merge ESPN recent games with SDV historical games
-    from processing.data_merger import DataMerger
-    merger = DataMerger()
     sdv_path = 'data/raw/sdv_team_box.csv'
     sdv_df = pd.DataFrame()
     if os.path.exists(sdv_path):
@@ -421,14 +540,21 @@ def _load_game_history(espn):
 
 
 def _load_advanced_stats():
-    """Load advanced stats from cache if available."""
+    """Load advanced stats from cache if available.
+
+    Carries the snapshot timestamp from the file mtime so downstream freshness
+    checks can reject stale stats instead of trusting them silently.
+    """
     import pandas as pd
     import os
 
     cache_path = 'data/raw/nba_api_advanced.csv'
     if os.path.exists(cache_path):
         logger.info(f"Loading cached advanced stats from {cache_path}")
-        return pd.read_csv(cache_path)
+        df = pd.read_csv(cache_path)
+        mtime = os.path.getmtime(cache_path)
+        df['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
+        return df
 
     logger.info("No cached advanced stats found. Run --refresh to fetch.")
     return None
@@ -470,6 +596,8 @@ def main():
                                 help='Spread line (e.g., -5.5)')
     matchup_parser.add_argument('--ou', type=float, default=None,
                                 help='Over/Under line (e.g., 225.5)')
+    matchup_parser.add_argument('--date', '-d', type=str, default=None,
+                                help='Slate date for odds lookup (YYYYMMDD or YYYY-MM-DD)')
     matchup_parser.set_defaults(func=cmd_matchup)
 
     # --refresh

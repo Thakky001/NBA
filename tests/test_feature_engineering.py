@@ -296,6 +296,35 @@ class TestFeatureEngineering(unittest.TestCase):
         feat_other = fe.compute_matchup_features('Golden State Warriors', 'Los Angeles Lakers', game_date='2026-11-15')
         self.assertEqual(feat_other['home_games_played'], 0)
         self.assertEqual(feat_other['away_games_played'], 0)
+    def test_alias_team_names_use_canonical_rows(self):
+        """ESPN aliases like LA Clippers must resolve to the stored canonical name."""
+        alias_logs = pd.DataFrame({
+            'date': ['2026-11-01', '2026-11-03', '2026-11-05', '2026-11-07'],
+            'home_team': ['Los Angeles Clippers', 'Boston Celtics', 'Los Angeles Clippers', 'Orlando Magic'],
+            'away_team': ['Boston Celtics', 'Los Angeles Clippers', 'Orlando Magic', 'Los Angeles Clippers'],
+            'home_score': [110, 100, 90, 120],
+            'away_score': [100, 105, 105, 115],
+            'over_under': [220.0] * 4,
+        })
+        fe = FeatureEngineer(alias_logs)
+
+        alias_form = fe.get_team_recent_form('LA Clippers', n_games=10)
+        canonical_form = fe.get_team_recent_form('Los Angeles Clippers', n_games=10)
+        self.assertEqual(alias_form, canonical_form)
+        self.assertEqual(alias_form['wins'], 2)
+        self.assertEqual(alias_form['losses'], 2)
+        self.assertAlmostEqual(alias_form['avg_points_scored'], 105.0)
+
+        alias_roll = fe.rolling_average('LA Clippers', column='score', n_games=2).reset_index(drop=True)
+        canonical_roll = fe.rolling_average('Los Angeles Clippers', column='score', n_games=2).reset_index(drop=True)
+        pd.testing.assert_series_equal(alias_roll, canonical_roll)
+        self.assertAlmostEqual(alias_roll.iloc[-1], 102.5)
+
+        h2h = fe.get_head_to_head('LA Clippers', 'Boston Celtics')
+        self.assertEqual(h2h['total_games'], 2)
+        self.assertEqual(h2h['team_a_wins'], 2)
+        self.assertAlmostEqual(h2h['avg_point_diff'], 7.5)
+
 
 class TestRosterRatingProvenance(unittest.TestCase):
     """Roster features must carry the timestamp of the injury snapshot they used."""
@@ -362,6 +391,32 @@ class TestScheduleAwareFreshness(unittest.TestCase):
         self.assertFalse(fresh)
         self.assertIn('threshold', reason)
 
+    def test_date_only_latest_log_is_not_shifted_to_previous_slate(self):
+        # NBA API/SDV GAME_DATE is already a US slate date. At 04:34Z Dec 26
+        # the current US slate is still Dec 25 (Christmas games), so a Dec 23
+        # date-only log with no scheduled game between Dec 23 and Dec 25 is fresh.
+        scheduled = {'2026-12-23', '2026-12-25', '2026-12-26'}
+        fe = FeatureEngineer(
+            self._logs('2026-12-23'), scheduled_dates=scheduled
+        )
+        # 37h after the slate evening, but still US Dec 25 and no game day
+        # between Dec 23 and Dec 25 is missing.
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-25T13:00:00Z')
+        self.assertTrue(fresh, reason)
+        self.assertIn('no scheduled games', reason)
+
+        # Once the US slate rolls to Dec 26, the missing Dec 25 slate is stale.
+        fresh_late, reason_late = fe.is_data_fresh(as_of='2026-12-26T13:00:00Z')
+        self.assertFalse(fresh_late)
+        self.assertIn('2026-12-25', reason_late)
+
+    def test_date_only_latest_log_uses_slate_evening_for_wall_clock(self):
+        # Dec 23 slate tips in US evening = Dec 24 UTC. Without a calendar this
+        # should be ~24h old at Dec 25 00:00Z, not ~48h old.
+        fe = FeatureEngineer(self._logs('2026-12-23'))
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-25T00:00:00Z')
+        self.assertTrue(fresh, reason)
+
     def test_us_slate_date_mapping(self):
         self.assertEqual(
             FeatureEngineer._to_us_slate_date('2026-12-11T00:00:00Z').isoformat(),
@@ -371,6 +426,157 @@ class TestScheduleAwareFreshness(unittest.TestCase):
             FeatureEngineer._to_us_slate_date('2026-12-09T02:30:00Z').isoformat(),
             '2026-12-08',
         )
+
+
+class TestUsSlateRestDaysAndSplits(unittest.TestCase):
+    """Rest days and splits must use US slate dates and current regular season."""
+
+    def test_rest_days_use_us_slate_date_not_forecast_utc_day(self):
+        logs = pd.DataFrame({
+            'date': [
+                '2026-04-10T23:00Z',   # prior season, must not count
+                '2026-11-17T00:00Z',   # US slate Nov 16
+            ],
+            'home_team': ['Boston Celtics', 'Boston Celtics'],
+            'away_team': ['Miami Heat', 'Miami Heat'],
+            'home_score': [110, 105],
+            'away_score': [100, 99],
+            'season_type': [2, 2],
+        })
+        fe = FeatureEngineer(logs)
+        # Forecast is late Nov 18 UTC = US slate Nov 18; last game was Nov 16.
+        self.assertEqual(fe.get_rest_days('Boston Celtics', '2026-11-18T23:35:00Z'), 1)
+        self.assertEqual(fe.get_rest_days('Boston Celtics', '2026-11-18'), 1)
+
+    def test_rest_days_back_to_back_and_date_only_log(self):
+        logs = pd.DataFrame({
+            'date': ['2026-11-18T02:00Z'],  # US slate Nov 17
+            'home_team': ['Boston Celtics'],
+            'away_team': ['Miami Heat'],
+            'home_score': [110],
+            'away_score': [100],
+            'season_type': [2],
+        })
+        fe = FeatureEngineer(logs)
+        self.assertEqual(fe.get_rest_days('Boston Celtics', '2026-11-19T00:00Z'), 0)
+
+        date_only_logs = pd.DataFrame({
+            'date': ['2026-11-17'],  # already a US slate date
+            'home_team': ['Boston Celtics'],
+            'away_team': ['Miami Heat'],
+            'home_score': [110],
+            'away_score': [100],
+            'season_type': [2],
+        })
+        fe_date_only = FeatureEngineer(date_only_logs)
+        self.assertEqual(fe_date_only.get_rest_days('Boston Celtics', '2026-11-18'), 0)
+
+    def test_home_away_splits_exclude_previous_season(self):
+        logs = pd.DataFrame({
+            'date': ['2025-11-10', '2026-05-15', '2026-10-25', '2026-11-02', '2026-11-08'],
+            'home_team': ['Boston Celtics', 'Boston Celtics', 'Boston Celtics', 'Miami Heat', 'Boston Celtics'],
+            'away_team': ['Miami Heat', 'Miami Heat', 'New York Knicks', 'Boston Celtics', 'Chicago Bulls'],
+            'home_score': [120, 121, 110, 105, 108],
+            'away_score': [100, 100, 100, 112, 102],
+            'season_type': [2, 2, 2, 2, 2],
+        })
+        fe = FeatureEngineer(logs)
+        splits = fe.get_home_away_splits('Boston Celtics', before_date='2026-11-15')
+        self.assertEqual(splits['home_wins'], 2)
+        self.assertEqual(splits['home_losses'], 0)
+        self.assertEqual(splits['away_wins'], 1)
+        self.assertEqual(splits['away_losses'], 0)
+
+        h2h = fe.get_head_to_head('Boston Celtics', 'Miami Heat', before_date='2026-11-15')
+        self.assertEqual(h2h['total_games'], 1)
+
+
+class TestAuxiliaryDataFreshness(unittest.TestCase):
+    """Advanced and player snapshots must fail closed when stale or untimestamped."""
+
+    @staticmethod
+    def _logs():
+        return pd.DataFrame({
+            'date': ['2026-12-23T03:00Z'],
+            'home_team': ['Boston Celtics'],
+            'away_team': ['Miami Heat'],
+            'home_score': [110],
+            'away_score': [100],
+            'season_type': [2],
+        })
+
+    def test_stale_advanced_snapshot_is_not_fresh(self):
+        advanced = pd.DataFrame({
+            'team': ['Boston Celtics', 'Miami Heat'],
+            'GP': [20, 20],
+            'pace': [99.0, 100.0],
+            'off_rating': [115.0, 110.0],
+            'def_rating': [108.0, 112.0],
+            'net_rating': [7.0, -2.0],
+            'snapshot_at': [pd.Timestamp('2026-11-19T12:00:00Z')] * 2,
+        })
+        fe = FeatureEngineer(self._logs(), team_advanced=advanced)
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
+        self.assertFalse(fresh)
+        self.assertIn('Advanced stats snapshot', reason)
+
+        with patch.object(fe, 'get_roster_ratings', return_value={}):
+            features = fe.compute_matchup_features(
+                'Boston Celtics', 'Miami Heat', game_date='2026-12-23T12:00:00Z'
+            )
+        self.assertTrue(features['dq_stale_data'])
+        self.assertFalse(features['dq_is_reliable'])
+
+    def test_untimestamped_advanced_snapshot_is_not_fresh(self):
+        advanced = pd.DataFrame({
+            'team': ['Boston Celtics', 'Miami Heat'],
+            'GP': [1, 1],
+            'pace': [99.0, 100.0],
+            'net_rating': [1.0, -1.0],
+        })
+        fe = FeatureEngineer(self._logs(), team_advanced=advanced)
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
+        self.assertFalse(fresh)
+        self.assertIn('no timestamp', reason)
+
+    def test_fresh_advanced_snapshot_passes_when_aligned(self):
+        advanced = pd.DataFrame({
+            'team': ['Boston Celtics', 'Miami Heat'],
+            'GP': [1, 1],
+            'pace': [99.0, 100.0],
+            'net_rating': [1.0, -1.0],
+            'snapshot_at': [pd.Timestamp('2026-12-23T09:00:00Z')] * 2,
+        })
+        fe = FeatureEngineer(self._logs(), team_advanced=advanced)
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
+        self.assertTrue(fresh, reason)
+
+    def test_stale_player_snapshot_and_gp_lag_are_not_fresh(self):
+        from types import SimpleNamespace
+        logs = pd.DataFrame({
+            'date': [
+                '2026-12-20T03:00Z', '2026-12-21T03:00Z',
+                '2026-12-22T03:00Z', '2026-12-23T03:00Z',
+            ],
+            'home_team': ['Boston Celtics'] * 4,
+            'away_team': ['Miami Heat'] * 4,
+            'home_score': [110, 111, 112, 113],
+            'away_score': [100, 101, 102, 103],
+            'season_type': [2] * 4,
+        })
+        fe = FeatureEngineer(logs)
+        fe._player_engine = SimpleNamespace(
+            player_stats=pd.DataFrame({'PLAYER_NAME': ['A'], 'GP': [1]}),
+            player_stats_as_of=pd.Timestamp('2026-11-19T12:00:00Z'),
+        )
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
+        self.assertFalse(fresh)
+        self.assertIn('Player stats snapshot', reason)
+
+        fe._player_engine.player_stats_as_of = pd.Timestamp('2026-12-23T09:00:00Z')
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
+        self.assertFalse(fresh)
+        self.assertIn('Player stats max GP', reason)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,10 @@
+import os
+import shutil
+import tempfile
 import unittest
+from datetime import datetime, time as dtime, timedelta, timezone
+from unittest.mock import MagicMock, patch
+
 import pandas as pd
 from processing.data_merger import DataMerger
 
@@ -94,6 +100,138 @@ class TestDataMerger(unittest.TestCase):
         merged = self.merger.merge_game_data(espn_games, pd.DataFrame())
         self.assertEqual(len(merged), 2)
         self.assertTrue((merged['game_id'].isin(['3', '4'])).all())
+
+    def test_merge_game_data_sdv_team_box_keeps_home_and_away_distinct(self):
+        """Two-row SDV box scores must not copy the home abbreviation into away."""
+        sdv_games = pd.DataFrame({
+            'SEASON_ID': [22025, 22025],
+            'TEAM_ID': [1610612744, 1610612747],
+            'TEAM_ABBREVIATION': ['GSW', 'LAL'],
+            'TEAM_NAME': ['Golden State Warriors', 'Los Angeles Lakers'],
+            'GAME_ID': ['22500002', '22500002'],
+            'GAME_DATE': ['2025-10-21', '2025-10-21'],
+            'MATCHUP': ['GSW @ LAL', 'LAL vs. GSW'],
+            'WL': ['L', 'W'],
+            'PTS': [119, 109],
+        })
+        merged = self.merger.merge_game_data(pd.DataFrame(), sdv_games)
+        self.assertEqual(len(merged), 1)
+        row = merged.iloc[0]
+        self.assertEqual(row['home_team'], 'Los Angeles Lakers')
+        self.assertEqual(row['away_team'], 'Golden State Warriors')
+        self.assertEqual(row['home_score'], 109)
+        self.assertEqual(row['away_score'], 119)
+        self.assertEqual(row['total_points'], 228)
+        self.assertEqual(row['point_diff'], -10)
+
+
+class TestRecentGamesAutoSync(unittest.TestCase):
+    """Recent scoreboard sync must validate content, not only file mtime."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.raw = os.path.join(self.tmp, 'raw')
+        os.makedirs(self.raw)
+        self.merger = DataMerger()
+        self.raw_patch = patch('config.RAW_DIR', self.raw)
+        self.raw_patch.start()
+
+    def tearDown(self):
+        self.raw_patch.stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _stale_scheduled_cache(self):
+        now = datetime.now(timezone.utc)
+        today_slate = self.merger._us_slate_today(now)
+        stale_slate = today_slate - timedelta(days=2)
+        event_dt = datetime.combine(
+            stale_slate + timedelta(days=1), dtime(0, 30), tzinfo=timezone.utc
+        )
+        df = pd.DataFrame([{
+            'game_id': 'g-stale',
+            'date': event_dt.strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'status': 'STATUS_SCHEDULED',
+            'season_type': 2,
+            'home_team': 'Boston Celtics',
+            'away_team': 'Miami Heat',
+            'home_score': 0,
+            'away_score': 0,
+        }])
+        path = os.path.join(self.raw, 'espn_recent_games.csv')
+        df.to_csv(path, index=False)
+        return path, df, event_dt, today_slate
+
+    def test_us_slate_today_uses_us_eastern_game_day(self):
+        self.assertEqual(
+            self.merger._us_slate_today('2026-12-26T04:34:00Z').isoformat(),
+            '2026-12-25',
+        )
+        self.assertEqual(
+            self.merger._us_slate_today('2026-12-26T09:00:00Z').isoformat(),
+            '2026-12-26',
+        )
+
+    def test_fresh_mtime_with_stale_scheduled_row_triggers_sync(self):
+        path, _, event_dt, today_slate = self._stale_scheduled_cache()
+        # mtime is "fresh" (<2h) but content still has an overdue scheduled row.
+        os.utime(path, None)
+
+        final = pd.DataFrame([{
+            'game_id': 'g-stale',
+            'date': event_dt.strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'status': 'STATUS_FINAL',
+            'season_type': 2,
+            'home_team': 'Boston Celtics',
+            'away_team': 'Miami Heat',
+            'home_score': 112,
+            'away_score': 104,
+        }])
+        fake = MagicMock()
+        fake.get_scoreboard_range.return_value = final
+        with patch('collectors.espn_collector.ESPNCollector', return_value=fake):
+            self.merger.auto_sync_recent_games()
+
+        fake.get_scoreboard_range.assert_called_once_with(
+            (today_slate - timedelta(days=3)).strftime('%Y%m%d'),
+            today_slate.strftime('%Y%m%d'),
+        )
+        saved = pd.read_csv(path)
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved.iloc[0]['status'], 'STATUS_FINAL')
+        self.assertEqual(int(saved.iloc[0]['home_score']), 112)
+
+    def test_fresh_mtime_and_final_recent_content_skips_sync(self):
+        path = os.path.join(self.raw, 'espn_recent_games.csv')
+        recent = (datetime.now(timezone.utc) - timedelta(hours=1)).strftime(
+            '%Y-%m-%dT%H:%M:%SZ'
+        )
+        pd.DataFrame([{
+            'game_id': 'g-fresh',
+            'date': recent,
+            'status': 'STATUS_FINAL',
+            'season_type': 2,
+            'home_team': 'Boston Celtics',
+            'away_team': 'Miami Heat',
+            'home_score': 110,
+            'away_score': 100,
+        }]).to_csv(path, index=False)
+        os.utime(path, None)
+
+        fake_cls = MagicMock()
+        with patch('collectors.espn_collector.ESPNCollector', fake_cls):
+            self.merger.auto_sync_recent_games()
+
+        fake_cls.assert_not_called()
+
+    def test_sync_failure_is_logged_as_error(self):
+        self._stale_scheduled_cache()
+        fake = MagicMock()
+        fake.get_scoreboard_range.side_effect = RuntimeError('espn down')
+        with patch('collectors.espn_collector.ESPNCollector', return_value=fake):
+            with self.assertLogs('processing.data_merger', level='ERROR') as logs:
+                self.merger.auto_sync_recent_games()
+        self.assertTrue(any('auto_sync_recent_games failed' in line for line in logs.output))
+
 
 if __name__ == '__main__':
     unittest.main()

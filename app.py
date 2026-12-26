@@ -117,6 +117,21 @@ from processing.feature_engineering import FeatureEngineer
 from analysis.trend_analyzer import TrendAnalyzer
 from processing.player_rating import normalize_name
 
+# Streamlit Cloud can keep an imported module alive across a code push. The
+# previous OddsCollector.get_game_odds(home, away) had no ``game_id`` kwarg, so
+# a stale module turns the slate's ESPN-id call into a TypeError on every game.
+try:
+    import inspect as _inspect
+    import collectors.odds_collector as _odds_mod
+    if 'game_id' not in _inspect.signature(
+        _odds_mod.OddsCollector.get_game_odds
+    ).parameters:
+        _odds_mod = importlib.reload(_odds_mod)
+        OddsCollector = _odds_mod.OddsCollector
+        logger.warning("Reloaded stale collectors.odds_collector module")
+except Exception as _reload_exc:
+    logger.warning(f"Could not inspect/reload odds collector module: {_reload_exc}")
+
 try:
     from analysis.betting_math import calculate_live_pace_projection, evaluate_live_pick
 except (ImportError, KeyError, AttributeError):
@@ -218,7 +233,7 @@ except Exception:
         def grade_finished_games(*a, **k): return 0
         def calculate_track_record(*a, **k): return {}
         def ensure_published_columns(df, *a, **k): return df
-        MODEL_VERSION = 'nba-baseline-v3'
+        MODEL_VERSION = 'nba-baseline-v4'
         def get_available_ledger_dates(*a, **k): return []
 
 def safe_calculate_track_record(
@@ -2182,9 +2197,22 @@ st.markdown(f"""
 def get_espn_collector():
     return ESPNCollector()
 
-@st.cache_resource
 def get_odds_collector():
+    """Return a fresh OddsCollector bound to the currently loaded class.
+
+    Deliberately not ``st.cache_resource``: the instance only holds config
+    (network caches are class-level), and caching it can resurrect an object
+    from an old class after a code push until the app is manually rebooted.
+    """
     return OddsCollector()
+
+def fetch_game_odds_compat(odds_coll, home_team, away_team, game_id=None):
+    """Call with the ESPN game id, falling back for a stale collector class."""
+    gid = str(game_id) if game_id else None
+    try:
+        return odds_coll.get_game_odds(home_team, away_team, game_id=gid)
+    except TypeError:
+        return odds_coll.get_game_odds(home_team, away_team)
 
 espn = get_espn_collector()
 odds_coll = get_odds_collector()
@@ -2987,8 +3015,9 @@ def render_game_slate(selected_date, is_live_refresh):
             
                 # Fetch from cache
                 gid = game.get('game_id')
-                odds_data = odds_coll.get_game_odds(
-                    home, away, game_id=str(gid) if gid else None
+                odds_data = fetch_game_odds_compat(
+                    odds_coll, home, away,
+                    str(gid) if gid else None
                 )
                 c_spread, c_total = odds_coll.get_consensus_lines(odds_data)
             
@@ -3672,7 +3701,7 @@ def render_track_record_tab():
         key="track_clash_view",
     )
 
-    # Headline stats: v3, selected source + clash slice
+    # Headline stats: current model version, selected source + clash slice
     stats = safe_calculate_track_record(
         v3_df,
         published_only=(stat_source == "published"),
@@ -3686,7 +3715,7 @@ def render_track_record_tab():
     with col1:
         wr = stats['overall']['win_rate']
         st.metric(
-            label=f"🎯 v3 Win Rate ({MODEL_VERSION})",
+            label=f"🎯 Win Rate ({MODEL_VERSION})",
             value=f"{wr:.1f}%",
             delta=f"{stats['overall']['wins']}W - {stats['overall']['losses']}L ({stats['overall']['bets']} บิล)"
         )
@@ -3730,7 +3759,7 @@ def render_track_record_tab():
 
     source_label = "ไม้ที่ส่งจริงสู่ผู้ใช้ (Published)" if stat_source == "published" else "โมเดลดิบทั้งหมด (Raw model)"
     st.warning(
-        f"⚠️ **สถิติ v3 • {source_label} • n = {stats['overall']['bets']} ไม้** "
+        f"⚠️ **สถิติ {MODEL_VERSION} • {source_label} • n = {stats['overall']['bets']} ไม้** "
         f"— Spread ยังใช้ Policy B (ส่งทุก STRONG/LEAN) • O/U ส่งเฉพาะ STRONG "
         f"(ไม้เน้นสูงต่ำ) ส่วน LEAN เก็บเป็น shadow • clash เป็นเพียงป้ายเตือน "
         f"สลับ All / Non-clash / Clash ด้านบนได้"
@@ -3863,8 +3892,8 @@ def render_track_record_tab():
     elif filter_status == "รอผล (PENDING)":
         filtered_df = filtered_df[filtered_df['status'] == 'PENDING']
 
-    # Tier filters follow the published recommendation for v3 rows (what users
-    # actually saw) and fall back to the raw model rec for legacy rows.
+    # Tier filters follow the published recommendation for current rows (what
+    # users actually saw) and fall back to the raw model rec for legacy rows.
     def _display_rec(frame, prefix):
         pub = frame[f'{prefix}_published_recommendation'].astype(object)
         raw = frame[f'{prefix}_recommendation'].astype(object)
@@ -3978,12 +4007,12 @@ def render_track_record_tab():
         mime="text/csv"
     )
 
-    # Excel Download: one workbook split into v2 / v3 / v3 O-U LEAN sheets.
+    # Excel Download: one workbook split into legacy / current / current O-U LEAN sheets.
     try:
         from analysis.ledger_export import build_ledger_workbook
         xlsx_bytes = build_ledger_workbook(ledger_df)
         st.download_button(
-            label="📥 ดาวน์โหลด Excel (v2 / v3 / v3 O/U LEAN)",
+            label=f"📥 ดาวน์โหลด Excel (Legacy / {MODEL_VERSION} / O/U LEAN)",
             data=xlsx_bytes,
             file_name=f"nba_ledger_{datetime.now(THAI_TZ).strftime('%Y-%m-%d')}.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

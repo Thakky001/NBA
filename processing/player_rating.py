@@ -132,6 +132,8 @@ class PlayerRatingEngine:
         self.rotowire = rotowire_collector or RotoWireCollector()
         self._teams_cache = None
         self._roster_cache = {}
+        self.player_stats_as_of = None
+        self.player_stats_source = None
         self.player_stats = self._load_player_stats()
         self.draft_history = self._load_draft_history()
         self.prev_season_eff = self._load_previous_season_stats()
@@ -205,16 +207,15 @@ class PlayerRatingEngine:
                     df = pd.read_csv(cache_path)
                     if not df.empty:
                         logger.info(f"Loading cached player ratings (age: {file_age_days:.1f} days)")
+                        self.player_stats_as_of = pd.Timestamp(
+                            os.path.getmtime(cache_path), unit='s', tz='UTC'
+                        )
+                        self.player_stats_source = 'cache'
                         if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
                             df['MISSED_FG'] = df['FGA'] - df['FGM']
                             df['MISSED_FT'] = df['FTA'] - df['FTM']
                             df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
                             df['EFF_PG'] = (df['EFF_TOTAL'] / df['GP']).fillna(0.0)
-                            try:
-                                df.to_csv(cache_path, index=False)
-                                logger.info(f"Persisted calculated EFF_PG to {cache_path}")
-                            except Exception as ce:
-                                logger.warning(f"Could not save EFF_PG to cache: {ce}")
                         return df
                 else:
                     logger.info(f"Player ratings cache is {file_age_days:.1f} days old (max {max_age_days}d). Refreshing...")
@@ -235,11 +236,13 @@ class PlayerRatingEngine:
             # Calculate EFF (Efficiency) per game
             # EFF = (PTS + REB + AST + STL + BLK - Missed FG - Missed FT - TO) / GP
             if not df.empty:
-                df['MISSED_FG'] = df['FGA'] - df['FGM']
-                df['MISSED_FT'] = df['FTA'] - df['FTM']
-                df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
-                df['EFF_PG'] = df['EFF_TOTAL'] / df['GP']
-                df['EFF_PG'] = df['EFF_PG'].fillna(0.0)
+                if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
+                    df['MISSED_FG'] = df['FGA'] - df['FGM']
+                    df['MISSED_FT'] = df['FTA'] - df['FTM']
+                    df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
+                    df['EFF_PG'] = (df['EFF_TOTAL'] / df['GP']).fillna(0.0)
+                self.player_stats_as_of = pd.Timestamp.now(tz='UTC')
+                self.player_stats_source = 'nba_api'
                 
                 # Save cache
                 os.makedirs(os.path.dirname(cache_path), exist_ok=True)
@@ -253,6 +256,10 @@ class PlayerRatingEngine:
                     df = pd.read_csv(cache_path)
                     if not df.empty:
                         logger.warning(f"Falling back to existing player ratings cache: {cache_path}")
+                        self.player_stats_as_of = pd.Timestamp(
+                            os.path.getmtime(cache_path), unit='s', tz='UTC'
+                        )
+                        self.player_stats_source = 'fallback_cache'
                         if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
                             df['MISSED_FG'] = df['FGA'] - df['FGM']
                             df['MISSED_FT'] = df['FTA'] - df['FTM']

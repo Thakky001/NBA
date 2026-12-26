@@ -14,6 +14,7 @@ from analysis.ledger_export import (
     build_ledger_workbook,
     split_ledger,
 )
+from analysis.prediction_tracker import MODEL_VERSION
 
 
 def _frame():
@@ -24,12 +25,17 @@ def _frame():
             'sp_recommendation': 'STRONG HOME', 'ou_recommendation': 'STRONG OVER',
         },
         {
-            'game_id': 'v3-1', 'date': '2026-11-20', 'model_version': 'nba-baseline-v3',
+            'game_id': 'v3-legacy', 'date': '2026-11-19', 'model_version': 'nba-baseline-v3',
+            'status': 'GRADED', 'sp_result': 'LOSS', 'ou_result': 'WIN',
+            'sp_recommendation': 'STRONG AWAY', 'ou_recommendation': 'LEAN UNDER',
+        },
+        {
+            'game_id': 'v4-1', 'date': '2026-11-20', 'model_version': MODEL_VERSION,
             'status': 'GRADED', 'sp_result': 'LOSS', 'ou_result': 'WIN',
             'sp_recommendation': 'LEAN AWAY', 'ou_recommendation': 'STRONG UNDER',
         },
         {
-            'game_id': 'v3-2', 'date': '2026-11-21', 'model_version': 'nba-baseline-v3',
+            'game_id': 'v4-2', 'date': '2026-11-21', 'model_version': MODEL_VERSION,
             'status': 'GRADED', 'sp_result': 'WIN', 'ou_result': 'LOSS',
             'sp_recommendation': 'STRONG HOME', 'ou_recommendation': 'LEAN OVER',
         },
@@ -42,11 +48,11 @@ def _frame():
 
 
 class TestSplitLedger(unittest.TestCase):
-    def test_splits_v2_v3_and_lean(self):
-        v2, v3, lean = split_ledger(_frame())
-        self.assertEqual(len(v2), 2)   # v2 + blank model_version
-        self.assertEqual(len(v3), 2)
-        self.assertEqual(list(lean['game_id']), ['v3-2'])
+    def test_splits_legacy_current_and_lean(self):
+        legacy, current, lean = split_ledger(_frame())
+        self.assertEqual(len(legacy), 3)   # v2 + superseded v3 + blank model_version
+        self.assertEqual(len(current), 2)
+        self.assertEqual(list(lean['game_id']), ['v4-2'])
 
     def test_input_is_not_mutated(self):
         frame = _frame()
@@ -70,7 +76,7 @@ class TestWorkbook(unittest.TestCase):
             [SHEET_SUMMARY, SHEET_V2, SHEET_V3, SHEET_LEAN],
         )
         # max_row includes the header row.
-        self.assertEqual(wb[SHEET_V2].max_row, 3)
+        self.assertEqual(wb[SHEET_V2].max_row, 4)
         self.assertEqual(wb[SHEET_V3].max_row, 3)
         self.assertEqual(wb[SHEET_LEAN].max_row, 2)
 

@@ -13,12 +13,14 @@ from contextlib import redirect_stdout
 import numpy as np
 import pandas as pd
 
+from analysis.prediction_tracker import MODEL_VERSION
 from analysis.ou_replay import (
     closing_line_value,
     decide,
     early_season_shrinkage,
     games_played_as_of,
     implied_market_weight,
+    load_replay_frame,
     main,
     oliver_raw_total,
     plays_impossible_count,
@@ -246,6 +248,43 @@ class TestSummary(unittest.TestCase):
         self.assertFalse(flat["clv_above_zero"])
 
 
+class TestReplayFrameVersionFilter(unittest.TestCase):
+    """Shadow/CLV must not pool rows from a previous model version."""
+
+    def _write_ledger(self, tmp):
+        path = os.path.join(tmp, "ledger.csv")
+        base = {
+            "status": "GRADED", "total_line": 220.0, "ou_edge": 2.0,
+            "projected_total": 222.0, "actual_total": 220.0,
+            "ou_result": "PUSH", "total_odds": "[-110, -110]",
+            "ou_recommendation": "LEAN OVER", "ou_win_prob": 0.55,
+            "features_snapshot": '{"home_games_played": 20, "away_games_played": 20}',
+            "home_team": "Boston Celtics", "away_team": "Miami Heat",
+            "date": "2026-12-26",
+        }
+        pd.DataFrame([
+            {**base, "game_id": "v3", "model_version": "nba-baseline-v3"},
+            {**base, "game_id": "v2", "model_version": "nba-baseline-v2"},
+            {**base, "game_id": "legacy", "model_version": None},
+            {**base, "game_id": "v4", "model_version": MODEL_VERSION},
+        ]).to_csv(path, index=False)
+        return path
+
+    def test_default_load_keeps_only_current_model_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write_ledger(tmp)
+            frame = load_replay_frame(ledger_path=path, closes=pd.DataFrame())
+        self.assertEqual(list(frame["game_id"]), ["v4"])
+
+    def test_explicit_all_versions_is_available_for_research(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write_ledger(tmp)
+            frame = load_replay_frame(
+                ledger_path=path, closes=pd.DataFrame(), model_version=None
+            )
+        self.assertEqual(set(frame["game_id"]), {"v2", "v3", "legacy", "v4"})
+
+
 class TestCommandLine(unittest.TestCase):
     """A broken CLI is invisible until someone runs it, so run it here."""
 
@@ -256,6 +295,7 @@ class TestCommandLine(unittest.TestCase):
             pd.DataFrame([
                 {
                     "game_id": "g1", "date": "2026-11-10", "status": "GRADED",
+                    "model_version": MODEL_VERSION,
                     "home_team": "Boston Celtics", "away_team": "Miami Heat",
                     "total_line": 220.5, "ou_edge": 3.0, "projected_total": 223.5,
                     "actual_total": 218.0, "ou_result": "LOSS", "total_odds": "[-110, -110]",
@@ -264,6 +304,7 @@ class TestCommandLine(unittest.TestCase):
                 },
                 {
                     "game_id": "g2", "date": "2026-11-11", "status": "GRADED",
+                    "model_version": MODEL_VERSION,
                     "home_team": "Utah Jazz", "away_team": "Orlando Magic",
                     "total_line": 225.0, "ou_edge": -4.0, "projected_total": 221.0,
                     "actual_total": 230.0, "ou_result": "WIN", "total_odds": "[-110, -110]",

@@ -90,11 +90,121 @@ class TestGameLogsFallback(unittest.TestCase):
         self.assertEqual(len(df), 2)
         self.assertNotIn('Los Angeles Lakers', set(df['TEAM_NAME']))
 
+    def test_supplement_uses_us_slate_date_and_dedupes_by_slate(self):
+        self._write_cache(latest_date='2026-12-21')
+        espn = pd.DataFrame({
+            'game_id': ['g-slate-22', 'g-slate-23'],
+            # UTC Dec 23 00:30Z and Dec 24 00:30Z = US slate Dec 22 and Dec 23
+            'date': ['2026-12-23T00:30Z', '2026-12-24T00:30Z'],
+            'home_team': ['Los Angeles Lakers', 'Boston Celtics'],
+            'away_team': ['Golden State Warriors', 'Miami Heat'],
+            'home_score': [120, 111],
+            'away_score': [115, 101],
+        })
+        espn.to_csv(os.path.join(self.raw, 'espn_recent_games.csv'), index=False)
+        with patch.object(self.collector, '_retry_call', return_value=None):
+            df = self.collector.get_game_logs('T')
+
+        self.assertEqual(len(df), 6)
+        new_rows = df[df['GAME_ID'] == 'g-slate-22']
+        self.assertEqual(set(new_rows['GAME_DATE']), {'2026-12-22'})
+        new_rows2 = df[df['GAME_ID'] == 'g-slate-23']
+        self.assertEqual(set(new_rows2['GAME_DATE']), {'2026-12-23'})
+        self.assertEqual(
+            df.attrs.get('data_source'), 'fallback_cache+espn_supplement'
+        )
+
+    def test_cached_slate_same_as_espn_timestamp_is_not_duplicated(self):
+        # Cache already covers US slate Dec 23; ESPN's Dec 24 00:30Z event is
+        # that same US slate, not a newer day.
+        self._write_cache(latest_date='2026-12-23')
+        espn = pd.DataFrame({
+            'game_id': ['g-same-slate'],
+            'date': ['2026-12-24T00:30Z'],
+            'home_team': ['Los Angeles Lakers'],
+            'away_team': ['Golden State Warriors'],
+            'home_score': [120],
+            'away_score': [115],
+        })
+        espn.to_csv(os.path.join(self.raw, 'espn_recent_games.csv'), index=False)
+        with patch.object(self.collector, '_retry_call', return_value=None):
+            df = self.collector.get_game_logs('T')
+
+        self.assertEqual(len(df), 2)
+        self.assertNotIn('Los Angeles Lakers', set(df['TEAM_NAME']))
+        self.assertEqual(df.attrs.get('data_source'), 'fallback_cache')
+
     def test_no_cache_returns_empty_frame(self):
         with patch.object(self.collector, '_retry_call', return_value=None):
             df = self.collector.get_game_logs('T')
 
         self.assertTrue(df.empty)
+
+    def test_fallback_is_marked_as_cache_not_fresh_api_data(self):
+        self._write_cache()
+        with patch.object(self.collector, '_retry_call', return_value=None):
+            df = self.collector.get_game_logs('T')
+        self.assertEqual(df.attrs.get('data_source'), 'fallback_cache')
+
+    def test_save_raw_data_refuses_fallback_and_raises(self):
+        stale_path = os.path.join(self.raw, 'nba_api_advanced.csv')
+        stale_content = 'TEAM_NAME,GP\nBoston Celtics,15\n'
+        with open(stale_path, 'w', encoding='utf-8') as fh:
+            fh.write(stale_content)
+        os.utime(stale_path, (1000000000, 1000000000))
+
+        live_base = pd.DataFrame({'TEAM_NAME': ['Boston Celtics'], 'GP': [20]})
+        live_base.attrs['data_source'] = 'nba_api'
+        fallback_adv = pd.DataFrame({'TEAM_NAME': ['Boston Celtics'], 'GP': [15]})
+        fallback_adv.attrs['data_source'] = 'fallback_cache'
+        live_players = pd.DataFrame({'PLAYER_NAME': ['A'], 'GP': [20]})
+        live_players.attrs['data_source'] = 'nba_api'
+
+        data = {
+            'base': live_base,
+            'advanced': fallback_adv,
+            'four_factors': live_base,
+            'players': live_players,
+            'game_logs': live_base,
+            'draft_history': live_base,
+        }
+        with patch.object(self.collector, 'get_all_advanced_data', return_value=data):
+            with self.assertRaises(RuntimeError) as ctx:
+                self.collector.save_raw_data(output_dir=self.raw)
+
+        self.assertIn('advanced', str(ctx.exception))
+        with open(stale_path, 'r', encoding='utf-8') as fh:
+            self.assertEqual(fh.read(), stale_content)
+        self.assertEqual(int(os.path.getmtime(stale_path)), 1000000000)
+        # Live datasets are still saved.
+        self.assertTrue(os.path.exists(os.path.join(self.raw, 'nba_api_base.csv')))
+
+    def test_draft_history_fallback_is_optional_and_does_not_raise(self):
+        draft_path = os.path.join(self.raw, 'draft_history.csv')
+        stale_content = 'PERSON_ID,PLAYER_NAME,SEASON\n1,Old Rookie,2025\n'
+        with open(draft_path, 'w', encoding='utf-8') as fh:
+            fh.write(stale_content)
+        os.utime(draft_path, (1000000000, 1000000000))
+
+        live_base = pd.DataFrame({'TEAM_NAME': ['Boston Celtics'], 'GP': [20]})
+        live_base.attrs['data_source'] = 'nba_api'
+        fallback_draft = pd.DataFrame({'PLAYER_NAME': ['A']})
+        fallback_draft.attrs['data_source'] = 'fallback_cache'
+        data = {
+            'base': live_base,
+            'advanced': live_base,
+            'four_factors': live_base,
+            'players': live_base,
+            'game_logs': live_base,
+            'draft_history': fallback_draft,
+        }
+        with patch.object(self.collector, 'get_all_advanced_data', return_value=data):
+            self.collector.save_raw_data(output_dir=self.raw)
+
+        with open(draft_path, 'r', encoding='utf-8') as fh:
+            self.assertEqual(fh.read(), stale_content)
+        self.assertEqual(int(os.path.getmtime(draft_path)), 1000000000)
+        self.assertTrue(os.path.exists(os.path.join(self.raw, 'nba_api_advanced.csv')))
 
 
 if __name__ == '__main__':

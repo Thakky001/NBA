@@ -33,6 +33,25 @@ class AdvancedStatsCollector:
         'nba_api_game_logs.csv': ['SEASON_ID', 'TEAM_ID', 'TEAM_ABBREVIATION', 'TEAM_NAME', 'GAME_ID', 'GAME_DATE', 'MATCHUP', 'WL', 'MIN', 'PTS'],
     }
 
+    @staticmethod
+    def _to_us_slate_date(value):
+        """Map an ESPN UTC timestamp or date-only value to a US slate date."""
+        if value is None:
+            return None
+        try:
+            if pd.isna(value):
+                return None
+        except (TypeError, ValueError):
+            pass
+        text = str(value).strip()
+        if len(text) == 10:
+            ts = pd.to_datetime(text, errors='coerce')
+            return ts.date() if pd.notna(ts) else None
+        ts = pd.to_datetime(value, utc=True, errors='coerce')
+        if pd.isna(ts):
+            return None
+        return (ts - pd.Timedelta(hours=8)).date()
+
     def _resolve_raw_dir(self) -> str:
         """Resolve path to data/raw directory."""
         try:
@@ -61,6 +80,8 @@ class AdvancedStatsCollector:
                     for col in expected_cols:
                         if col not in df.columns:
                             df[col] = None
+                df.attrs['data_source'] = 'fallback_cache'
+                df.attrs['source_path'] = path
                 logger.warning(
                     f"API request failed; activating fallback data from {path} ({len(df)} rows)"
                 )
@@ -69,7 +90,9 @@ class AdvancedStatsCollector:
                 logger.error(f"Failed to read fallback CSV {path}: {e}")
         else:
             logger.warning(f"Fallback CSV {path} not found.")
-        return pd.DataFrame(columns=expected_cols if expected_cols else None)
+        empty = pd.DataFrame(columns=expected_cols if expected_cols else None)
+        empty.attrs['data_source'] = 'missing'
+        return empty
 
     def _retry_call(self, func, *args, **kwargs):
         """Execute a callable with retry logic and exponential backoff."""
@@ -112,6 +135,7 @@ class AdvancedStatsCollector:
             df = self._retry_call(_fetch)
             if df is not None and not df.empty:
                 logger.info(f"Got base stats for {len(df)} teams")
+                df.attrs['data_source'] = 'nba_api'
                 return df
         except Exception as e:
             logger.warning(f"Unexpected error fetching base team stats: {e}")
@@ -138,6 +162,7 @@ class AdvancedStatsCollector:
             df = self._retry_call(_fetch)
             if df is not None and not df.empty:
                 logger.info(f"Got advanced stats for {len(df)} teams")
+                df.attrs['data_source'] = 'nba_api'
                 return df
         except Exception as e:
             logger.warning(f"Unexpected error fetching advanced team stats: {e}")
@@ -164,6 +189,7 @@ class AdvancedStatsCollector:
             df = self._retry_call(_fetch)
             if df is not None and not df.empty:
                 logger.info(f"Got four factors for {len(df)} teams")
+                df.attrs['data_source'] = 'nba_api'
                 return df
         except Exception as e:
             logger.warning(f"Unexpected error fetching four factors: {e}")
@@ -195,6 +221,7 @@ class AdvancedStatsCollector:
         try:
             df = self._retry_call(_fetch)
             if df is not None and not df.empty:
+                df.attrs['data_source'] = 'nba_api'
                 return df
         except Exception as e:
             logger.warning(f"Unexpected error fetching draft history: {e}")
@@ -222,6 +249,7 @@ class AdvancedStatsCollector:
             df = self._retry_call(_fetch)
             if df is not None and not df.empty:
                 logger.info(f"Got stats for {len(df)} players")
+                df.attrs['data_source'] = 'nba_api'
                 return df
         except Exception as e:
             logger.warning(f"Unexpected error fetching player stats: {e}")
@@ -248,44 +276,88 @@ class AdvancedStatsCollector:
             df = self._retry_call(_fetch)
             if df is not None and not df.empty:
                 logger.info(f"Got {len(df)} game log entries")
+                df.attrs['data_source'] = 'nba_api'
                 return df
         except Exception as e:
             logger.warning(f"Unexpected error fetching game logs: {e}")
 
         cached = self._load_fallback_csv('nba_api_game_logs.csv')
-        # Check staleness: if nba_api_game_logs is stale > 48h compared to ESPN recent games
+        cached.attrs['data_source'] = 'fallback_cache'
+        # Supplement stale cached game logs from ESPN recent games. Both sides
+        # are compared as US slate dates: cached GAME_DATE is date-only while
+        # ESPN's date is a UTC tip-off timestamp (e.g. Dec 24 00:30Z = US Dec 23).
         try:
             espn_cache = self._load_fallback_csv('espn_recent_games.csv')
             if not espn_cache.empty and 'date' in espn_cache.columns:
-                espn_max = pd.to_datetime(espn_cache['date'], errors='coerce', utc=True).max()
-                cached_max = pd.to_datetime(cached['GAME_DATE'], errors='coerce', utc=True).max() if not cached.empty and 'GAME_DATE' in cached.columns else None
-                if cached_max is None or (pd.notna(espn_max) and pd.notna(cached_max) and (espn_max - cached_max).total_seconds() > 48 * 3600):
-                    logger.warning(
-                        f"nba_api_game_logs.csv is stale (latest: {cached_max}). "
-                        f"ESPN recent games is fresher (latest: {espn_max}). Falling back / supplementing with ESPN data."
+                espn_clean = espn_cache.copy()
+                if 'home_score' in espn_clean.columns and 'away_score' in espn_clean.columns:
+                    hs = pd.to_numeric(espn_clean['home_score'], errors='coerce')
+                    away_s = pd.to_numeric(espn_clean['away_score'], errors='coerce')
+                    espn_clean = espn_clean[(hs > 0) | (away_s > 0)].copy()
+                if 'status' in espn_clean.columns:
+                    status = espn_clean['status'].astype(str).str.upper().str.strip()
+                    has_status = espn_clean['status'].notna() & (status != '')
+                    espn_clean = espn_clean[
+                        status.str.contains('FINAL', na=False) | ~has_status
+                    ].copy()
+                espn_clean['_slate_date'] = espn_clean['date'].apply(
+                    self._to_us_slate_date
+                )
+                espn_clean = espn_clean[espn_clean['_slate_date'].notna()].copy()
+
+                cached_dates = (
+                    pd.to_datetime(cached['GAME_DATE'], errors='coerce').dt.date
+                    if not cached.empty and 'GAME_DATE' in cached.columns
+                    else pd.Series([], dtype=object)
+                )
+                cached_max_slate = cached_dates.dropna().max() if len(cached_dates) else None
+                espn_max_slate = (
+                    max(espn_clean['_slate_date'])
+                    if not espn_clean.empty
+                    else None
+                )
+
+                needs_supplement = (
+                    cached.empty
+                    or cached_max_slate is None
+                    or (
+                        espn_max_slate is not None
+                        and (espn_max_slate - cached_max_slate).days >= 2
                     )
-                    # Convert newer finished ESPN games into NBA API game log format
-                    espn_clean = espn_cache.copy()
-                    espn_clean['dt'] = pd.to_datetime(espn_clean['date'], errors='coerce', utc=True)
-                    if cached_max is not None:
-                        new_games = espn_clean[espn_clean['dt'] > cached_max]
+                )
+                if needs_supplement and not espn_clean.empty:
+                    logger.warning(
+                        f"nba_api_game_logs.csv is stale (latest: {cached_max_slate}). "
+                        f"ESPN recent games is fresher (latest slate: {espn_max_slate}). "
+                        "Supplementing with ESPN data."
+                    )
+                    if cached_max_slate is not None:
+                        new_games = espn_clean[
+                            espn_clean['_slate_date'] > cached_max_slate
+                        ]
                     else:
                         new_games = espn_clean
-
-                    # Filter for finished games with scores
-                    new_games = new_games.dropna(subset=['home_score', 'away_score'])
-                    new_games = new_games[(new_games['home_score'] > 0) | (new_games['away_score'] > 0)]
+                    if 'GAME_ID' in cached.columns and not cached.empty:
+                        cached_ids = set(cached['GAME_ID'].astype(str))
+                        new_games = new_games[
+                            ~new_games['game_id'].astype(str).isin(cached_ids)
+                        ]
+                    if 'game_id' in new_games.columns:
+                        new_games = new_games.drop_duplicates(subset=['game_id'])
 
                     supplemental_rows = []
                     for _, row in new_games.iterrows():
                         gid = str(row.get('game_id', ''))
-                        gdate = str(row.get('date', ''))[:10]
+                        # GAME_DATE must be the US slate date, not the UTC date.
+                        gdate = row['_slate_date'].isoformat()
                         h_team = str(row.get('home_team', ''))
                         a_team = str(row.get('away_team', ''))
                         try:
                             h_score = float(row.get('home_score', 0))
                             a_score = float(row.get('away_score', 0))
                         except (ValueError, TypeError):
+                            continue
+                        if h_score <= 0 and a_score <= 0:
                             continue
 
                         # Home row
@@ -313,10 +385,12 @@ class AdvancedStatsCollector:
 
                     if supplemental_rows:
                         supp_df = pd.DataFrame(supplemental_rows)
-                        if not cached.empty:
-                            cached = pd.concat([cached, supp_df], ignore_index=True)
-                        else:
-                            cached = supp_df
+                        cached = pd.concat([cached, supp_df], ignore_index=True)
+                        if 'GAME_ID' in cached.columns and 'TEAM_NAME' in cached.columns:
+                            cached = cached.drop_duplicates(
+                                subset=['GAME_ID', 'TEAM_NAME'], keep='last'
+                            ).reset_index(drop=True)
+                        cached.attrs['data_source'] = 'fallback_cache+espn_supplement'
                         logger.info(f"Successfully supplemented {len(supplemental_rows) // 2} finished games from ESPN into game logs.")
         except Exception as ex:
             logger.warning(f"Error checking fallback freshness: {ex}")
@@ -347,18 +421,57 @@ class AdvancedStatsCollector:
         return data
 
     def save_raw_data(self, output_dir: str = None):
-        """Download and save all advanced stats to disk."""
+        """Download and save all advanced stats to disk.
+
+        Cached fallback data is never written back: doing so would refresh the
+        file mtime and make old stats look freshly collected. If any dataset
+        could not be fetched from nba_api, raise after leaving that cached file
+        untouched.
+        """
         if output_dir is None:
             output_dir = self._resolve_raw_dir()
         os.makedirs(output_dir, exist_ok=True)
 
         data = self.get_all_advanced_data()
+        # Draft history is a yearly reference snapshot (rookie evaluation) and
+        # its nba_api endpoint is routinely slow/unreachable. Failing the whole
+        # refresh over it would block game/player freshness updates, so it is
+        # left untouched with a warning instead of raising. Every live dataset
+        # still fails the refresh when it falls back to stale cache.
+        optional_datasets = {'draft_history'}
+        failures = []
         for name, df in data.items():
-            if df is not None and not df.empty:
-                fname = f'draft_history.csv' if name == 'draft_history' else f'nba_api_{name}.csv'
-                path = os.path.join(output_dir, fname)
-                try:
-                    df.to_csv(path, index=False)
-                    logger.info(f"Saved {name} to {path} ({len(df)} rows)")
-                except Exception as e:
-                    logger.error(f"Failed to save {name} to {path}: {e}")
+            fname = f'draft_history.csv' if name == 'draft_history' else f'nba_api_{name}.csv'
+            if df is None or df.empty:
+                if name in optional_datasets:
+                    logger.warning(
+                        f"No fresh data for optional {name}; leaving {fname} untouched"
+                    )
+                    continue
+                failures.append(f"{name} (empty)")
+                logger.warning(f"No fresh data for {name}; leaving {fname} untouched")
+                continue
+            source = (df.attrs or {}).get('data_source')
+            if source in ('fallback_cache', 'fallback_cache+espn_supplement', 'missing'):
+                if name in optional_datasets:
+                    logger.warning(
+                        f"Optional {name} fell back to {source}; leaving {fname} untouched"
+                    )
+                    continue
+                failures.append(f"{name} ({source})")
+                logger.warning(f"Refusing to save fallback data for {name}; leaving {fname} untouched")
+                continue
+            path = os.path.join(output_dir, fname)
+            try:
+                df.to_csv(path, index=False)
+                logger.info(f"Saved {name} to {path} ({len(df)} rows)")
+            except Exception as e:
+                failures.append(f"{name} (write failed: {e})")
+                logger.error(f"Failed to save {name} to {path}: {e}")
+
+        if failures:
+            raise RuntimeError(
+                "Advanced stats refresh did not update from nba_api for: "
+                + ", ".join(failures)
+                + ". Cached files for failed datasets were left untouched."
+            )

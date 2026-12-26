@@ -38,6 +38,8 @@ class OddsCollector:
     _shared_espn_odds: Dict[str, Dict[str, Any]] = {}
     _shared_espn_scoreboard_events: Optional[list] = None
     _shared_espn_scoreboard_time: float = 0.0
+    # Date-keyed scoreboard events for resolving a game id on another slate.
+    _shared_espn_scoreboard_by_date: Dict[str, Dict[str, Any]] = {}
 
     def __init__(self, max_retries: int = 3, retry_delay: float = 0.1, backoff_factor: float = 2.0):
         try:
@@ -70,6 +72,7 @@ class OddsCollector:
         OddsCollector._shared_espn_odds = {}
         OddsCollector._shared_espn_scoreboard_events = None
         OddsCollector._shared_espn_scoreboard_time = 0.0
+        OddsCollector._shared_espn_scoreboard_by_date = {}
 
     @classmethod
     def reset_circuit_breaker(cls) -> None:
@@ -82,6 +85,7 @@ class OddsCollector:
         cls._shared_espn_odds = {}
         cls._shared_espn_scoreboard_events = None
         cls._shared_espn_scoreboard_time = 0.0
+        cls._shared_espn_scoreboard_by_date = {}
 
     def _resolve_raw_dir(self) -> str:
         """Resolve path to data/raw directory."""
@@ -400,9 +404,39 @@ class OddsCollector:
         }
         return chosen
 
-    def _find_espn_game_id(self, home_team: str, away_team: str) -> Optional[str]:
-        """Resolve an ESPN event id from today's scoreboard by team names."""
+    @staticmethod
+    def _normalize_scoreboard_date(game_date: Any) -> Optional[str]:
+        """Convert a slate date to ESPN's YYYYMMDD query key, or None."""
+        if game_date is None:
+            return None
+        if hasattr(game_date, 'strftime'):
+            try:
+                return game_date.strftime('%Y%m%d')
+            except Exception:
+                pass
+        raw = str(game_date).strip()
+        if not raw or raw.lower() in {'none', 'nan'}:
+            return None
+        digits = raw.replace('-', '').replace('/', '')
+        if len(digits) >= 8 and digits[:8].isdigit():
+            return digits[:8]
+        return None
+
+    def _get_espn_scoreboard_events(self, game_date: Any = None) -> List[Dict[str, Any]]:
+        """Return ESPN scoreboard events for today or a specific slate date."""
         now = self.time.time()
+        date_key = self._normalize_scoreboard_date(game_date)
+        if date_key:
+            cached = OddsCollector._shared_espn_scoreboard_by_date.get(date_key)
+            if cached is not None and (now - cached.get('ts', 0.0)) < ESPN_ODDS_TTL:
+                return cached.get('events') or []
+            board = self._http_get_json(f"{ESPN_SCOREBOARD_URL}?dates={date_key}")
+            events = board.get('events', []) if isinstance(board, dict) else []
+            OddsCollector._shared_espn_scoreboard_by_date[date_key] = {
+                'ts': now, 'events': events,
+            }
+            return events
+
         if (
             OddsCollector._shared_espn_scoreboard_events is None
             or (now - OddsCollector._shared_espn_scoreboard_time) >= ESPN_ODDS_TTL
@@ -411,7 +445,12 @@ class OddsCollector:
             events = board.get('events', []) if isinstance(board, dict) else []
             OddsCollector._shared_espn_scoreboard_events = events
             OddsCollector._shared_espn_scoreboard_time = now
-        events = OddsCollector._shared_espn_scoreboard_events or []
+        return OddsCollector._shared_espn_scoreboard_events or []
+
+    def _find_espn_game_id(self, home_team: str, away_team: str,
+                           game_date: Any = None) -> Optional[str]:
+        """Resolve an ESPN event id by team names on today's or a given slate."""
+        events = self._get_espn_scoreboard_events(game_date)
 
         try:
             from config import normalize_team_name
@@ -441,14 +480,18 @@ class OddsCollector:
         return None
 
     def get_game_odds(self, home_team: str, away_team: str,
-                      game_id: Optional[str] = None) -> Dict:
+                      game_id: Optional[str] = None,
+                      game_date: Any = None) -> Dict:
         """Fetch odds for a matchup; ESPN keyless feed first, The Odds API fallback."""
         try:
             gid = str(game_id).strip() if game_id is not None else ''
             # Only resolve by team names when The Odds API cache is not being
-            # explicitly pinned by a caller/test.
-            if not gid and self._cached_games is None:
-                gid = self._find_espn_game_id(home_team, away_team) or ''
+            # explicitly pinned by a caller/test. An explicit slate date is a
+            # deliberate lookup even when that cache is non-empty.
+            if not gid and (self._cached_games is None or game_date):
+                gid = self._find_espn_game_id(
+                    home_team, away_team, game_date=game_date
+                ) or ''
             if gid:
                 espn_odds = self._fetch_espn_game_odds(gid)
                 if espn_odds and (espn_odds.get('spreads') or espn_odds.get('totals')):

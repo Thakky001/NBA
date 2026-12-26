@@ -98,7 +98,9 @@ def _metrics(edges: pd.Series, frame: pd.DataFrame) -> dict:
 
 
 def main() -> int:
-    frame = R.load_replay_frame(closes=R.load_closes())
+    frame = R.load_replay_frame(
+        closes=R.load_closes(), model_version=None
+    )
     ratings = R.load_ratings_pit()
     logs = R.load_team_game_log()
 

@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import logging
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional, List, Dict
 
 logger = logging.getLogger(__name__)
@@ -40,12 +41,29 @@ class DataMerger:
                     a_rows = df_std[df_std[matchup_col].astype(str).str.contains('@', case=False, na=False)].copy()
                     if not h_rows.empty and not a_rows.empty:
                         m_box = pd.merge(h_rows, a_rows, on=gid_col, suffixes=('_h', '_a'))
-                        # Extract paired fields
-                        date_col_h = next((c for c in m_box.columns if 'game_date' in str(c).lower() or 'date' in str(c).lower()), None)
-                        team_col_h = next((c for c in m_box.columns if 'team_name_h' in str(c).lower() or 'team_h' in str(c).lower()), None)
-                        team_col_a = next((c for c in m_box.columns if 'team_name_a' in str(c).lower() or 'team_a' in str(c).lower()), None)
-                        pts_col_h = next((c for c in m_box.columns if 'pts_h' in str(c).lower()), None)
-                        pts_col_a = next((c for c in m_box.columns if 'pts_a' in str(c).lower()), None)
+                        # Pick paired fields by exact column name. Substring matching
+                        # would let ``'team_a'`` match ``TEAM_ABBREVIATION_h`` and
+                        # copy the home team into the away slot.
+                        def _pick_col(candidates):
+                            lowered = {str(c).lower(): c for c in m_box.columns}
+                            for candidate in candidates:
+                                if candidate in lowered:
+                                    return lowered[candidate]
+                            return None
+
+                        date_col_h = _pick_col(('game_date_h', 'date_h', 'game_date', 'date')) or next(
+                            (c for c in m_box.columns if str(c).lower().endswith('_h')
+                             and ('game_date' in str(c).lower() or 'date' in str(c).lower())),
+                            None,
+                        )
+                        team_col_h = _pick_col((
+                            'team_name_h', 'team_h', 'home_team', 'home_team_h',
+                        ))
+                        team_col_a = _pick_col((
+                            'team_name_a', 'team_a', 'away_team', 'away_team_a',
+                        ))
+                        pts_col_h = _pick_col(('pts_h', 'home_score', 'home_score_h'))
+                        pts_col_a = _pick_col(('pts_a', 'away_score', 'away_score_a'))
                         
                         df_std = pd.DataFrame({
                             'game_id': m_box[gid_col].astype(str),
@@ -221,55 +239,201 @@ class DataMerger:
         from config import normalize_team_name as central_normalize
         return central_normalize(name)
 
+    @staticmethod
+    def _event_slate_date(value):
+        """Map an ESPN UTC timestamp or date-only string to its US slate date."""
+        if value is None:
+            return None
+        try:
+            if pd.isna(value):
+                return None
+        except (TypeError, ValueError):
+            pass
+        if isinstance(value, str) and len(value.strip()) == 10:
+            ts = pd.to_datetime(value.strip(), errors='coerce')
+            return ts.date() if pd.notna(ts) else None
+        if isinstance(value, datetime):
+            if value.tzinfo is None and (
+                value.hour == 0 and value.minute == 0
+                and value.second == 0 and value.microsecond == 0
+            ):
+                return value.date()
+        elif isinstance(value, date):
+            return value
+        ts = pd.to_datetime(value, utc=True, errors='coerce')
+        if pd.isna(ts):
+            return None
+        return (ts - pd.Timedelta(hours=8)).date()
+
+    @staticmethod
+    def _us_slate_today(now=None) -> date:
+        """Return the current US slate date (ESPN's date parameter)."""
+        if now is None:
+            now_utc = pd.Timestamp.now(tz='UTC')
+        else:
+            now_ts = pd.Timestamp(now)
+            now_utc = (
+                now_ts.tz_localize('UTC')
+                if now_ts.tzinfo is None
+                else now_ts.tz_convert('UTC')
+            )
+        return (now_utc - pd.Timedelta(hours=8)).date()
+
+    @classmethod
+    def _recent_games_cache_needs_sync(cls, df: Optional[pd.DataFrame],
+                                       file_age_hours: Optional[float] = None,
+                                       max_age_hours: float = 2.0,
+                                       now=None) -> bool:
+        """Decide whether the cached scoreboard needs a fresh ESPN sync.
+
+        File mtime alone is not enough: a cache can be written recently while
+        still holding old SCHEDULED/IN_PROGRESS rows for games that have since
+        finished, or old finished games with a touched timestamp.
+        """
+        if df is None or df.empty or 'date' not in df.columns:
+            return True
+        if file_age_hours is not None and file_age_hours >= max_age_hours:
+            return True
+
+        now_utc = pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
+        now_utc = (
+            now_utc.tz_localize('UTC')
+            if now_utc.tzinfo is None
+            else now_utc.tz_convert('UTC')
+        )
+        dates = pd.to_datetime(df['date'], errors='coerce', utc=True)
+        status = (
+            df['status'].astype(str).str.upper()
+            if 'status' in df.columns
+            else pd.Series('', index=df.index)
+        )
+        final_from_status = status.str.contains('FINAL', na=False)
+        final_from_score = pd.Series(False, index=df.index)
+        if 'home_score' in df.columns and 'away_score' in df.columns:
+            hs = pd.to_numeric(df['home_score'], errors='coerce')
+            aw = pd.to_numeric(df['away_score'], errors='coerce')
+            final_from_score = (hs > 0) & (aw > 0)
+        terminal_from_status = status.str.contains(
+            r'FINAL|POSTPONED|CANCELED|CANCELLED', regex=True, na=False
+        )
+        settled = final_from_status | final_from_score | terminal_from_status
+
+        # A non-final row whose scheduled start is hours in the past means the
+        # cache has not been refreshed since that game ended.
+        overdue = (~settled) & dates.notna() & (
+            dates < now_utc - pd.Timedelta(hours=6)
+        )
+        if overdue.any():
+            return True
+
+        latest = dates.max()
+        if pd.isna(latest):
+            return True
+        if latest < now_utc - pd.Timedelta(hours=48):
+            return True
+        return False
+
     def auto_sync_recent_games(self) -> None:
-        """Automatically fetch and append finished games from recent days to espn_recent_games.csv."""
+        """Refresh recent ESPN games using content freshness, not mtime alone."""
         import os
-        from datetime import datetime, timedelta
         from config import RAW_DIR
-        
+
         espn_path = os.path.join(RAW_DIR, 'espn_recent_games.csv')
-        
-        # Check staleness (if older than 2 hours or missing)
-        needs_sync = True
+        existing = None
+        file_age_hours = None
         if os.path.exists(espn_path):
-            file_age_hours = (datetime.now().timestamp() - os.path.getmtime(espn_path)) / 3600.0
-            if file_age_hours < 2.0:
-                needs_sync = False
-                
-        if not needs_sync:
+            try:
+                existing = pd.read_csv(espn_path)
+                file_age_hours = max(
+                    0.0,
+                    (
+                        datetime.now(timezone.utc).timestamp()
+                        - os.path.getmtime(espn_path)
+                    ) / 3600.0,
+                )
+            except Exception as exc:
+                logger.warning(f"Could not read cached {espn_path}: {exc}")
+                existing = None
+
+        if not self._recent_games_cache_needs_sync(
+            existing, file_age_hours=file_age_hours, max_age_hours=2.0
+        ):
             return
 
         try:
             from collectors.espn_collector import ESPNCollector
             collector = ESPNCollector()
-            end_d = datetime.now()
-            start_d = end_d - timedelta(days=3)
-            new_games = collector.get_scoreboard_range(
-                start_d.strftime('%Y%m%d'),
-                end_d.strftime('%Y%m%d')
+            end_slate = self._us_slate_today()
+            start_slate = end_slate - timedelta(days=3)
+            fetched = collector.get_scoreboard_range(
+                start_slate.strftime('%Y%m%d'),
+                end_slate.strftime('%Y%m%d'),
             )
-            if not new_games.empty:
-                # Keep completed games with scores > 0
-                finished = new_games[
-                    (new_games['status'].astype(str).str.contains('FINAL', case=False, na=False)) &
-                    (pd.to_numeric(new_games['home_score'], errors='coerce') > 0)
+            if fetched is None or fetched.empty:
+                logger.warning(
+                    "auto_sync_recent_games: ESPN returned no games; keeping existing cache"
+                )
+                return
+
+            fetched = fetched.copy()
+            if 'season_type' in fetched.columns:
+                fetched = fetched[~fetched['season_type'].isin(
+                    [1, 1.0, '1', '1.0', 3, 3.0, '3', '3.0']
+                )].copy()
+            if 'date' in fetched.columns:
+                fetched_slates = fetched['date'].apply(self._event_slate_date)
+                fetched = fetched[
+                    fetched_slates.apply(
+                        lambda d: d is not None and start_slate <= d <= end_slate
+                    )
                 ].copy()
-                if 'season_type' in finished.columns:
-                    finished = finished[~finished['season_type'].isin([1, 1.0, '1', '1.0', 3, 3.0, '3', '3.0'])].copy()
-                    
-                if not finished.empty:
-                    if os.path.exists(espn_path):
-                        existing = pd.read_csv(espn_path)
-                        combined = pd.concat([existing, finished], ignore_index=True)
-                    else:
-                        combined = finished
-                        
-                    if 'game_id' in combined.columns:
-                        combined = combined.drop_duplicates(subset=['game_id'], keep='last')
-                    combined.to_csv(espn_path, index=False)
-                    logger.info(f"Auto-synced {len(finished)} finished games to {espn_path}")
+            if fetched.empty:
+                logger.warning(
+                    "auto_sync_recent_games: ESPN returned no regular-season games in "
+                    f"{start_slate}..{end_slate}; keeping existing cache"
+                )
+                return
+
+            if existing is not None and not existing.empty:
+                keep = existing.copy()
+                if 'date' in keep.columns:
+                    old_slates = keep['date'].apply(self._event_slate_date)
+                    in_window = old_slates.apply(
+                        lambda d: d is not None and start_slate <= d <= end_slate
+                    )
+                    status = (
+                        keep['status'].astype(str).str.upper()
+                        if 'status' in keep.columns
+                        else pd.Series('', index=keep.index)
+                    )
+                    final = status.str.contains('FINAL', na=False)
+                    if 'home_score' in keep.columns and 'away_score' in keep.columns:
+                        hs = pd.to_numeric(keep['home_score'], errors='coerce')
+                        aw = pd.to_numeric(keep['away_score'], errors='coerce')
+                        final = final | ((hs > 0) & (aw > 0))
+                    # Drop stale non-final rows and any rows superseded by fetched.
+                    keep = keep[~(in_window & ~final)]
+                    if 'game_id' in keep.columns and 'game_id' in fetched.columns:
+                        fetched_ids = set(fetched['game_id'].astype(str))
+                        keep = keep[~keep['game_id'].astype(str).isin(fetched_ids)]
+                combined = pd.concat([keep, fetched], ignore_index=True)
+            else:
+                combined = fetched
+
+            if 'game_id' in combined.columns:
+                combined = combined.drop_duplicates(subset=['game_id'], keep='last')
+            if 'date' in combined.columns:
+                order = pd.to_datetime(combined['date'], errors='coerce', utc=True)
+                combined = combined.assign(_sort_date=order).sort_values(
+                    '_sort_date', kind='mergesort'
+                ).drop(columns=['_sort_date']).reset_index(drop=True)
+            combined.to_csv(espn_path, index=False)
+            logger.info(
+                f"Auto-synced {len(fetched)} recent games "
+                f"({start_slate}..{end_slate}) to {espn_path}"
+            )
         except Exception as e:
-            logger.warning(f"auto_sync_recent_games failed gracefully: {e}")
+            logger.error(f"auto_sync_recent_games failed: {e}", exc_info=True)
 
     def load_all_games(self) -> pd.DataFrame:
         """Load and merge all game records from ESPN recent games and SDV historical games."""
