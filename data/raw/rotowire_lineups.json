@@ -51,7 +51,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -105,7 +105,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -169,7 +169,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -233,7 +233,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Charlotte Hornets": {
     "team": "Charlotte Hornets",
@@ -292,7 +292,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "CHA": {
     "team": "Charlotte Hornets",
@@ -351,7 +351,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -420,7 +420,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -489,7 +489,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -543,7 +543,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -597,7 +597,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -651,7 +651,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -705,7 +705,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "New Orleans Pelicans": {
     "team": "New Orleans Pelicans",
@@ -743,7 +743,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -781,7 +781,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -825,7 +825,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -869,7 +869,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -928,7 +928,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -987,7 +987,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -1051,6 +1051,11 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Kevin Porter",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Jase Richardson",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -1061,7 +1066,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -1125,6 +1130,11 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Kevin Porter",
+        "position": "G",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Jase Richardson",
         "position": "G",
         "status": "Very Unlikely To Play"
@@ -1135,7 +1145,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -1169,10 +1179,15 @@
       {
         "name": "John Collins",
         "position": "C",
-        "status": "Very Likely To Play"
+        "status": "Very Unlikely To Play"
       }
     ],
     "injuries": [
+      {
+        "name": "John Collins",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
       {
         "name": "Cade Cunningham",
         "position": "G",
@@ -1189,7 +1204,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -1223,10 +1238,15 @@
       {
         "name": "John Collins",
         "position": "C",
-        "status": "Very Likely To Play"
+        "status": "Very Unlikely To Play"
       }
     ],
     "injuries": [
+      {
+        "name": "John Collins",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
       {
         "name": "Cade Cunningham",
         "position": "G",
@@ -1243,7 +1263,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -1292,7 +1312,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -1341,7 +1361,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Phoenix Suns": {
     "team": "Phoenix Suns",
@@ -1395,7 +1415,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -1449,7 +1469,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -1513,7 +1533,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -1577,7 +1597,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Memphis Grizzlies": {
     "team": "Memphis Grizzlies",
@@ -1585,8 +1605,8 @@
     "opponent": "Los Angeles Clippers",
     "opponent_abbr": "LAC",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Cam Spencer",
@@ -1636,7 +1656,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "MEM": {
     "team": "Memphis Grizzlies",
@@ -1644,8 +1664,8 @@
     "opponent": "Los Angeles Clippers",
     "opponent_abbr": "LAC",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Cam Spencer",
@@ -1695,7 +1715,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -1754,7 +1774,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -1813,6 +1833,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-27 00:41:27"
+    "scraped_at": "2026-12-27 03:16:21"
   }
 }
