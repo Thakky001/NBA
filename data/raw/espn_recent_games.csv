@@ -526,9 +526,21 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401909101,2026-12-26T03:30Z,STATUS_FINAL,4,12:00,Final,2,Golden State Warriors,9,108,Denver Nuggets,7,116,,,,,Chase Center
 401910187,2026-12-26T18:00Z,STATUS_FINAL,4,12:00,Final,2,Washington Wizards,27,123,Portland Trail Blazers,22,113,,,,,Capital One Arena
 401910188,2026-12-26T20:30Z,STATUS_FINAL,4,12:00,Final,2,Atlanta Hawks,1,107,Charlotte Hornets,30,111,,,,,State Farm Arena
-401910189,2026-12-26T22:00Z,STATUS_FINAL,4,0.0,Final,2,Utah Jazz,26,114,Indiana Pacers,11,118,,,,,Delta Center
-401910190,2026-12-26T23:00Z,STATUS_IN_PROGRESS,3,4:17,4:17 - 3rd Quarter,2,Brooklyn Nets,17,70,New Orleans Pelicans,3,72,,,,,Barclays Center
-401910191,2026-12-27T00:00Z,STATUS_END_PERIOD,1,0.0,End of 1st Quarter,2,Orlando Magic,19,25,Toronto Raptors,28,22,,,,,Kia Center
-401910192,2026-12-27T01:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 26th at 8:00 PM EST",2,Chicago Bulls,4,0,Detroit Pistons,8,0,DET -4.5,225.5,,,United Center
-401910193,2026-12-27T01:00Z,STATUS_SCHEDULED,0,0.0,"Sat, December 26th at 8:00 PM EST",2,Dallas Mavericks,6,0,Phoenix Suns,21,0,DAL -2.5,220.5,,,American Airlines Center
-401910194,2026-12-27T03:30Z,STATUS_SCHEDULED,0,0.0,"Sat, December 26th at 10:30 PM EST",2,LA Clippers,12,0,Memphis Grizzlies,29,0,MEM -9.5,221.5,,,Intuit Dome
+401910189,2026-12-26T22:00Z,STATUS_FINAL,4,12:00,Final,2,Utah Jazz,26,114,Indiana Pacers,11,118,,,,,Delta Center
+401910190,2026-12-26T23:00Z,STATUS_FINAL,4,12:00,Final,2,Brooklyn Nets,17,113,New Orleans Pelicans,3,110,,,,,Barclays Center
+401910191,2026-12-27T00:00Z,STATUS_FINAL,4,12:00,Final,2,Orlando Magic,19,94,Toronto Raptors,28,84,,,,,Kia Center
+401910192,2026-12-27T01:00Z,STATUS_FINAL,4,12:00,Final,2,Chicago Bulls,4,106,Detroit Pistons,8,115,,,,,United Center
+401910193,2026-12-27T01:00Z,STATUS_FINAL,4,12:00,Final,2,Dallas Mavericks,6,117,Phoenix Suns,21,109,,,,,American Airlines Center
+401910194,2026-12-27T03:30Z,STATUS_FINAL,4,12:00,Final,2,LA Clippers,12,100,Memphis Grizzlies,29,122,,,,,Intuit Dome
+401910195,2026-12-27T20:30Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 3:30 PM EST",2,Houston Rockets,10,0,Oklahoma City Thunder,25,0,HOU -17.5,218.5,,,Toyota Center (Houston)
+401910196,2026-12-27T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 6:00 PM EST",2,Cleveland Cavaliers,5,0,Washington Wizards,27,0,CLE -10.5,227.5,,,Rocket Arena
+401910197,2026-12-27T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 6:00 PM EST",2,Miami Heat,14,0,Charlotte Hornets,30,0,MIA -10.5,216.5,,,Kaseya Center
+401910198,2026-12-27T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 6:00 PM EST",2,New York Knicks,18,0,Brooklyn Nets,17,0,NY -10.5,212.5,,,Madison Square Garden
+401910199,2026-12-27T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 6:00 PM EST",2,Orlando Magic,19,0,Milwaukee Bucks,15,0,ORL -8.5,221.5,,,Kia Center
+401910200,2026-12-27T23:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 6:00 PM EST",2,Sacramento Kings,23,0,Utah Jazz,26,0,UTAH -2.5,234.5,,,Golden 1 Center
+401910201,2026-12-28T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 7:00 PM EST",2,Detroit Pistons,8,0,Portland Trail Blazers,22,0,DET -1.5,218.5,,,Little Caesars Arena
+401910202,2026-12-28T00:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 7:00 PM EST",2,San Antonio Spurs,24,0,Atlanta Hawks,1,0,SA -4.5,219.5,,,Frost Bank Center
+401910203,2026-12-28T01:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 8:00 PM EST",2,Denver Nuggets,7,0,Indiana Pacers,11,0,DEN -10.5,233.5,,,Ball Arena
+401910204,2026-12-28T01:30Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 8:30 PM EST",2,Golden State Warriors,9,0,Minnesota Timberwolves,16,0,MIN -1.5,230.5,,,Chase Center
+401910205,2026-12-28T02:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 9:00 PM EST",2,LA Clippers,12,0,Philadelphia 76ers,20,0,PHI -9.5,220.5,,,Intuit Dome
+401910206,2026-12-28T02:00Z,STATUS_SCHEDULED,0,0.0,"Sun, December 27th at 9:00 PM EST",2,Los Angeles Lakers,13,0,Memphis Grizzlies,29,0,LAL -2.5,221.5,,,crypto.com Arena
