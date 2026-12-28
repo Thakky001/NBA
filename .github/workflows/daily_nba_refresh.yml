@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-nba-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   daily-refresh:
     runs-on: ubuntu-latest
@@ -57,6 +61,17 @@ jobs:
           git add data/raw/
           if ! git diff --staged --quiet; then
             git commit -m "chore: daily NBA data refresh [skip ci]"
-            git pull --rebase origin main || git rebase --abort
-            git push origin main
+            pushed=0
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push origin main; then
+                pushed=1
+                break
+              fi
+              git rebase --abort || true
+              sleep 5
+            done
+            if [ "$pushed" -ne 1 ]; then
+              echo "git push failed after 3 attempts" >&2
+              exit 1
+            fi
           fi

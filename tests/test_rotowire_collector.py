@@ -133,6 +133,18 @@ class TestRotoWireCollector(unittest.TestCase):
                     res = self.collector.get_todays_lineups(force_refresh=True)
                     self.assertEqual(res, {})
 
+    def test_cache_uses_snapshot_metadata_not_mtime(self):
+        data = {'MIA': {'team': 'Miami Heat'}}
+        self.collector._save_cache(data)
+        self.assertEqual(self.collector._load_cache(), data)
+
+        from processing import snapshot_metadata
+        os.remove(snapshot_metadata.metadata_path(self.temp_dir.name))
+        self.collector._memory_cache = None
+        # Fresh checkout mtime alone must not make an untimestamped cache usable.
+        self.assertIsNone(self.collector._load_cache())
+        self.assertIsNone(self.collector._load_cache(allow_expired=True))
+
 
 if __name__ == '__main__':
     unittest.main()

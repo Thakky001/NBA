@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 import pandas as pd
 
 from collectors.advanced_stats_collector import AdvancedStatsCollector
+from processing.snapshot_metadata import record_snapshots
 from processing.data_health import (
     CACHE_MAX_AGE_HOURS,
     evaluate_alert_kill_switch,
@@ -118,8 +119,8 @@ class TestCacheHealth(unittest.TestCase):
         stale_path = os.path.join(self.tmp, stale_name)
         with open(stale_path, 'w', encoding='utf-8') as fh:
             fh.write('x')
-        old = (datetime.now(timezone.utc) - timedelta(hours=48)).timestamp()
-        os.utime(stale_path, (old, old))
+        old = datetime.now(timezone.utc) - timedelta(hours=48)
+        record_snapshots([stale_name], snapshot_at=old, raw_dir=self.tmp)
 
         report = measure_cache_health(
             raw_dir=self.tmp,
@@ -130,13 +131,28 @@ class TestCacheHealth(unittest.TestCase):
         self.assertGreater(report[stale_name]['age_hours'], 1.0)
         self.assertTrue(report['not_there.csv']['missing'])
 
+    def test_missing_metadata_fails_closed_even_with_fresh_mtime(self):
+        name = next(iter(CACHE_MAX_AGE_HOURS))
+        path = os.path.join(self.tmp, name)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write('x')
+        os.utime(path, None)
+
+        report = measure_cache_health(
+            raw_dir=self.tmp, thresholds={name: 36.0}
+        )
+        info = report[name]
+        self.assertTrue(info['stale'])
+        self.assertTrue(info['timestamp_missing'])
+        self.assertIsNone(info['age_hours'])
+
     def test_log_cache_health_warns_on_stale_and_missing(self):
         stale_name = next(iter(CACHE_MAX_AGE_HOURS))
         stale_path = os.path.join(self.tmp, stale_name)
         with open(stale_path, 'w', encoding='utf-8') as fh:
             fh.write('x')
-        old = (datetime.now(timezone.utc) - timedelta(hours=48)).timestamp()
-        os.utime(stale_path, (old, old))
+        old = datetime.now(timezone.utc) - timedelta(hours=48)
+        record_snapshots([stale_name], snapshot_at=old, raw_dir=self.tmp)
         with patch.dict(
             CACHE_MAX_AGE_HOURS,
             {stale_name: 1.0, 'missing.csv': 1.0},

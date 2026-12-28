@@ -311,6 +311,7 @@ def cmd_matchup(args):
 def cmd_refresh(args):
     """Refresh all cached data."""
     from processing.data_health import log_cache_health
+    from processing.snapshot_metadata import record_snapshots
 
     ensure_dirs()
 
@@ -365,6 +366,7 @@ def cmd_refresh(args):
         )
         if not recent.empty:
             recent.to_csv('data/raw/espn_recent_games.csv', index=False)
+            record_snapshots(['espn_recent_games.csv'], raw_dir='data/raw')
             logger.info(f"Saved {len(recent)} recent games")
         else:
             failed_sources.append('espn_recent_games')
@@ -422,6 +424,7 @@ def _load_game_history(espn):
     """
     import pandas as pd
     from processing.data_merger import DataMerger
+    from processing.snapshot_metadata import record_snapshots
 
     cache_path = 'data/raw/espn_recent_games.csv'
     max_age_hours = 6
@@ -457,6 +460,9 @@ def _load_game_history(espn):
             ensure_dirs()
             if not games.empty:
                 games.to_csv(cache_path, index=False)
+                record_snapshots(
+                    [os.path.basename(cache_path)], raw_dir=os.path.dirname(cache_path)
+                )
                 logger.info(f"Cached {len(games)} games to {cache_path}")
         espn_games = games if games is not None else pd.DataFrame()
 
@@ -543,6 +549,9 @@ def _load_game_history(espn):
                         '_sort_date', kind='mergesort'
                     ).drop(columns=['_sort_date']).reset_index(drop=True)
                 combined.to_csv(cache_path, index=False)
+                record_snapshots(
+                    [os.path.basename(cache_path)], raw_dir=os.path.dirname(cache_path)
+                )
                 logger.info(
                     f"Incremental update: {len(new_games)} new/updated games "
                     f"→ total {len(combined)} games cached"
@@ -565,6 +574,10 @@ def _load_game_history(espn):
             if not games.empty:
                 ensure_dirs()
                 games.to_csv(cache_path, index=False)
+                record_snapshots(
+                    [os.path.basename(cache_path)],
+                    raw_dir=os.path.dirname(cache_path),
+                )
         espn_games = games if games is not None else pd.DataFrame()
 
     # Merge ESPN recent games with SDV historical games

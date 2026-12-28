@@ -20,6 +20,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from config import RAW_DIR, resolve_team_info, normalize_team_name
+from processing.snapshot_metadata import get_snapshot_timestamp, record_snapshots
 
 logger = logging.getLogger(__name__)
 
@@ -77,13 +78,25 @@ class RotoWireCollector:
         if not os.path.exists(cache_path):
             return None
         try:
-            mtime = os.path.getmtime(cache_path)
-            if allow_expired or (time.time() - mtime) < self.cache_ttl:
+            snap_ts = get_snapshot_timestamp(
+                os.path.basename(cache_path),
+                raw_dir=os.path.dirname(cache_path) or None,
+            )
+            if snap_ts is None:
+                # Checkout mtime is not evidence of freshness. Allow the
+                # explicit expired-cache fallback only when the cache has a
+                # recorded timestamp.
+                logger.debug(
+                    "RotoWire cache has no recorded snapshot timestamp; treating as expired"
+                )
+                return None
+            cache_age = max(0.0, time.time() - snap_ts.timestamp())
+            if allow_expired or cache_age < self.cache_ttl:
                 with open(cache_path, "r", encoding="utf-8") as f:
                     data = json.load(f)
                 if data:
                     self._memory_cache = data
-                    self._cache_mtime = mtime
+                    self._cache_mtime = snap_ts.timestamp()
                     logger.debug(f"Loaded RotoWire lineups from cache ({len(data)} teams)")
                     return data
         except Exception as e:
@@ -96,10 +109,15 @@ class RotoWireCollector:
             return
         cache_path = self._get_cache_path()
         try:
+            now_ts = time.time()
             with open(cache_path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
+            record_snapshots(
+                [os.path.basename(cache_path)],
+                raw_dir=os.path.dirname(cache_path) or None,
+            )
             self._memory_cache = data
-            self._cache_mtime = time.time()
+            self._cache_mtime = now_ts
         except Exception as e:
             logger.warning(f"Error saving RotoWire cache: {e}")
 

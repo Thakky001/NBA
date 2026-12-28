@@ -337,6 +337,7 @@ class DataMerger:
         """Refresh recent ESPN games using content freshness, not mtime alone."""
         import os
         from config import RAW_DIR
+        from processing.snapshot_metadata import record_snapshots
 
         espn_path = os.path.join(RAW_DIR, 'espn_recent_games.csv')
         existing = None
@@ -428,6 +429,9 @@ class DataMerger:
                     '_sort_date', kind='mergesort'
                 ).drop(columns=['_sort_date']).reset_index(drop=True)
             combined.to_csv(espn_path, index=False)
+            record_snapshots(
+                [os.path.basename(espn_path)], raw_dir=RAW_DIR
+            )
             logger.info(
                 f"Auto-synced {len(fetched)} recent games "
                 f"({start_slate}..{end_slate}) to {espn_path}"

@@ -12,6 +12,7 @@ from unittest.mock import patch
 import pandas as pd
 
 import main
+from collectors.espn_collector import ESPNCollector
 from processing import snapshot_metadata
 from processing.data_health import measure_cache_health
 from processing.player_rating import PlayerRatingEngine
@@ -172,6 +173,52 @@ class TestPlayerStatsCacheTimestamp(unittest.TestCase):
         self.assertIsNone(engine_no_meta.player_stats_as_of)
         self.assertEqual(engine_no_meta.player_stats_source, 'cache')
 
+    def test_stale_player_cache_does_not_call_nba_api(self):
+        old = pd.Timestamp.now(tz='UTC') - pd.Timedelta(days=8)
+        snapshot_metadata.record_snapshots(
+            ['nba_api_players.csv'],
+            snapshot_at=old,
+            raw_dir=self.raw,
+        )
+        with patch(
+            'nba_api.stats.endpoints.leaguedashplayerstats.LeagueDashPlayerStats',
+            side_effect=AssertionError('cloud must not call stats.nba.com'),
+        ):
+            engine, df = self._load_with_data_dir(self.tmp)
+        self.assertFalse(df.empty)
+        self.assertEqual(engine.player_stats_as_of, old)
+        self.assertEqual(engine.player_stats_source, 'cache')
+
+
+class TestInjuryCollectorMetadata(unittest.TestCase):
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_live_injury_fetch_records_snapshot_metadata(self):
+        collector = ESPNCollector()
+        payload = {
+            'injuries': [{
+                'displayName': 'Boston Celtics',
+                'injuries': [{
+                    'athlete': {'displayName': 'Test Player'},
+                    'status': 'Out',
+                    'details': {'detail': 'Knee'},
+                }],
+            }]
+        }
+        with patch.object(collector, '_get', return_value=payload), \
+                patch.object(collector, '_resolve_raw_dir', return_value=self.tmp):
+            df = collector.get_injuries()
+        self.assertEqual(len(df), 1)
+        snap = snapshot_metadata.get_snapshot_timestamp(
+            'espn_injuries.csv', raw_dir=self.tmp
+        )
+        self.assertIsNotNone(snap)
+
 
 class TestRefreshCliAndWorkflow(unittest.TestCase):
 
@@ -198,6 +245,14 @@ class TestRefreshCliAndWorkflow(unittest.TestCase):
         with open(workflow, 'r', encoding='utf-8') as fh:
             content = fh.read()
         self.assertIn('python main.py refresh --skip-advanced-stats', content)
+        self.assertIn('pushed=0', content)
+        self.assertIn('git pull --rebase --autostash origin main', content)
+
+        alerts = os.path.join(repo_root, '.github', 'workflows', 'nba_alerts.yml')
+        with open(alerts, 'r', encoding='utf-8') as fh:
+            alerts_content = fh.read()
+        self.assertIn('pushed=0', alerts_content)
+        self.assertIn('git pull --rebase --autostash origin main', alerts_content)
 
         script = os.path.join(repo_root, 'scripts', 'local_nba_refresh.ps1')
         with open(script, 'r', encoding='utf-8') as fh:

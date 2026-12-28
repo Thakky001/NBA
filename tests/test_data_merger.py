@@ -199,6 +199,10 @@ class TestRecentGamesAutoSync(unittest.TestCase):
         self.assertEqual(len(saved), 1)
         self.assertEqual(saved.iloc[0]['status'], 'STATUS_FINAL')
         self.assertEqual(int(saved.iloc[0]['home_score']), 112)
+        from processing.snapshot_metadata import get_snapshot_timestamp
+        self.assertIsNotNone(
+            get_snapshot_timestamp('espn_recent_games.csv', raw_dir=self.raw)
+        )
 
     def test_fresh_mtime_and_final_recent_content_skips_sync(self):
         path = os.path.join(self.raw, 'espn_recent_games.csv')

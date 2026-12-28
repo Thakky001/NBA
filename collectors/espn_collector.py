@@ -7,6 +7,8 @@ from typing import Optional, Dict, List, Any, Union, Set
 import requests
 import pandas as pd
 
+from processing.snapshot_metadata import record_snapshots
+
 logger = logging.getLogger(__name__)
 
 
@@ -798,8 +800,11 @@ class ESPNCollector:
                 try:
                     os.makedirs(raw_dir, exist_ok=True)
                     df.to_csv(cache_path, index=False)
-                except Exception:
-                    pass
+                    record_snapshots(
+                        [os.path.basename(cache_path)], raw_dir=raw_dir
+                    )
+                except Exception as exc:
+                    logger.warning(f"Could not record injury snapshot metadata: {exc}")
                 return df
             return self._load_fallback_csv('espn_injuries.csv')
         except Exception as e:

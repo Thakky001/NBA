@@ -194,40 +194,56 @@ class PlayerRatingEngine:
         return _load_cached_draft_history()
 
     def _load_player_stats(self) -> pd.DataFrame:
-        """Load player stats from cache or fetch from nba_api.
-        Auto-refreshes if cache is older than 7 days."""
+        """Load player stats from the committed nba_api snapshot.
+
+        nba_api snapshots are refreshed by ``main.py refresh
+        --advanced-stats-only`` from a residential IP. This class must not call
+        stats.nba.com from a cloud/CI process: a stale cache is returned with
+        its recorded timestamp (or None when metadata is missing) so the
+        freshness gate fails closed instead of hanging until timeout.
+        """
         # Reuse the API dump from advanced_stats_collector
         cache_path = os.path.join(DATA_DIR, 'raw', 'nba_api_players.csv')
         max_age_days = 7
-        
+
         if os.path.exists(cache_path):
             try:
                 snap_ts = get_snapshot_timestamp(
                     os.path.basename(cache_path),
                     raw_dir=os.path.dirname(cache_path),
                 )
-                age_ref = snap_ts.timestamp() if snap_ts is not None else os.path.getmtime(cache_path)
-                file_age_days = (time.time() - age_ref) / 86400
-                
-                if file_age_days < max_age_days:
-                    df = pd.read_csv(cache_path)
-                    if not df.empty:
-                        logger.info(f"Loading cached player ratings (age: {file_age_days:.1f} days)")
-                        # Recorded timestamp only; a missing sidecar stays None
-                        # so the freshness gate fails closed.
-                        self.player_stats_as_of = snap_ts
-                        self.player_stats_source = 'cache'
-                        if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
-                            df['MISSED_FG'] = df['FGA'] - df['FGM']
-                            df['MISSED_FT'] = df['FTA'] - df['FTM']
-                            df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
-                            df['EFF_PG'] = (df['EFF_TOTAL'] / df['GP']).fillna(0.0)
-                        return df
-                else:
-                    logger.info(f"Player ratings cache is {file_age_days:.1f} days old (max {max_age_days}d). Refreshing...")
+                df = pd.read_csv(cache_path)
+                if not df.empty:
+                    if snap_ts is None:
+                        logger.warning(
+                            "Player ratings cache has no recorded snapshot timestamp; "
+                            "freshness gate will mark it stale"
+                        )
+                    else:
+                        file_age_days = max(0.0, (time.time() - snap_ts.timestamp()) / 86400)
+                        if file_age_days >= max_age_days:
+                            logger.warning(
+                                f"Player ratings cache is {file_age_days:.1f} days old "
+                                f"(max {max_age_days}d); keeping cached snapshot and "
+                                "waiting for the scheduled residential-IP refresh"
+                            )
+                        else:
+                            logger.info(
+                                f"Loading cached player ratings (age: {file_age_days:.1f} days)"
+                            )
+                    # Recorded timestamp only; a missing sidecar stays None so
+                    # the freshness gate fails closed.
+                    self.player_stats_as_of = snap_ts
+                    self.player_stats_source = 'cache'
+                    if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
+                        df['MISSED_FG'] = df['FGA'] - df['FGM']
+                        df['MISSED_FT'] = df['FTA'] - df['FTM']
+                        df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
+                        df['EFF_PG'] = (df['EFF_TOTAL'] / df['GP']).fillna(0.0)
+                    return df
             except Exception as e:
                 logger.error(f"Error reading player ratings cache: {e}")
-        
+
         logger.info("Fetching base player stats to calculate ratings...")
         try:
             from nba_api.stats.endpoints import leaguedashplayerstats

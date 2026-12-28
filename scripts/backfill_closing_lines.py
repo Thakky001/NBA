@@ -27,6 +27,7 @@ import pandas as pd
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from config import RAW_DIR  # noqa: E402
+from processing.snapshot_metadata import record_snapshots  # noqa: E402
 
 logger = logging.getLogger("backfill_closing_lines")
 
@@ -92,6 +93,11 @@ def main() -> int:
         todo = todo[: args.limit]
     logger.info(f"to fetch: {len(todo)}")
     if not todo:
+        if os.path.exists(args.output):
+            record_snapshots(
+                [os.path.basename(args.output)],
+                raw_dir=os.path.dirname(os.path.abspath(args.output)),
+            )
         return 0
 
     from collectors.espn_collector import ESPNCollector
@@ -112,6 +118,10 @@ def main() -> int:
 
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     merged.to_csv(args.output, index=False)
+    record_snapshots(
+        [os.path.basename(args.output)],
+        raw_dir=os.path.dirname(os.path.abspath(args.output)),
+    )
 
     covered = int(merged["close_total"].notna().sum())
     logger.info(f"wrote {len(merged)} rows to {args.output}")

@@ -72,11 +72,21 @@ def measure_cache_health(
             snap_ts = get_snapshot_timestamp(name, raw_dir=raw_dir)
         except Exception:
             snap_ts = None
-        if snap_ts is not None:
-            ref_ts = datetime.fromtimestamp(now_ts, tz=timezone.utc)
-            age_hours = max(0.0, (ref_ts - snap_ts).total_seconds() / 3600.0)
-        else:
-            age_hours = max(0.0, (now_ts - os.path.getmtime(path)) / 3600.0)
+        if snap_ts is None:
+            # Checkout resets mtimes, so a missing committed timestamp cannot
+            # prove freshness. Fail closed instead of trusting os.path.getmtime.
+            report[name] = {
+                'path': path,
+                'exists': True,
+                'age_hours': None,
+                'threshold_hours': max_age,
+                'stale': True,
+                'missing': False,
+                'timestamp_missing': True,
+            }
+            continue
+        ref_ts = datetime.fromtimestamp(now_ts, tz=timezone.utc)
+        age_hours = max(0.0, (ref_ts - snap_ts).total_seconds() / 3600.0)
         report[name] = {
             'path': path,
             'exists': True,
@@ -84,6 +94,7 @@ def measure_cache_health(
             'threshold_hours': max_age,
             'stale': age_hours > max_age,
             'missing': False,
+            'timestamp_missing': False,
         }
     return report
 
@@ -101,11 +112,16 @@ def log_cache_health(
         log.warning("HEALTH cache check failed: %s", exc)
         return {}
     missing = [name for name, info in report.items() if info['missing']]
-    stale = [
-        f"{name} ({info['age_hours']:.1f}h > {info['threshold_hours']:.0f}h)"
-        for name, info in report.items()
-        if info['stale']
-    ]
+    stale = []
+    for name, info in report.items():
+        if not info['stale']:
+            continue
+        if info.get('timestamp_missing'):
+            stale.append(f"{name} (no recorded snapshot timestamp)")
+        else:
+            stale.append(
+                f"{name} ({info['age_hours']:.1f}h > {info['threshold_hours']:.0f}h)"
+            )
     for name in missing:
         log.warning("HEALTH cache missing: %s", name)
     for detail in stale:
