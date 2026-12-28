@@ -81,7 +81,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "OKC": {
     "team": "Oklahoma City Thunder",
@@ -165,7 +165,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -203,7 +203,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -241,7 +241,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -280,6 +280,11 @@
     ],
     "injuries": [
       {
+        "name": "Will Riley",
+        "position": "F",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Justin Champagnie",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -300,7 +305,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -339,6 +344,11 @@
     ],
     "injuries": [
       {
+        "name": "Will Riley",
+        "position": "F",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "Justin Champagnie",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -359,7 +369,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -408,7 +418,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -457,7 +467,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Charlotte Hornets": {
     "team": "Charlotte Hornets",
@@ -516,7 +526,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "CHA": {
     "team": "Charlotte Hornets",
@@ -575,7 +585,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Miami Heat": {
     "team": "Miami Heat",
@@ -613,7 +623,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "MIA": {
     "team": "Miami Heat",
@@ -651,7 +661,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Brooklyn Nets": {
     "team": "Brooklyn Nets",
@@ -695,7 +705,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "BKN": {
     "team": "Brooklyn Nets",
@@ -739,7 +749,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -788,7 +798,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -837,7 +847,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Milwaukee Bucks": {
     "team": "Milwaukee Bucks",
@@ -896,7 +906,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "MIL": {
     "team": "Milwaukee Bucks",
@@ -955,7 +965,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -1029,7 +1039,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -1103,7 +1113,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -1162,7 +1172,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -1221,7 +1231,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Sacramento Kings": {
     "team": "Sacramento Kings",
@@ -1275,7 +1285,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "SAC": {
     "team": "Sacramento Kings",
@@ -1329,7 +1339,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Portland Trail Blazers": {
     "team": "Portland Trail Blazers",
@@ -1388,7 +1398,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "POR": {
     "team": "Portland Trail Blazers",
@@ -1447,7 +1457,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -1511,7 +1521,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -1575,7 +1585,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Atlanta Hawks": {
     "team": "Atlanta Hawks",
@@ -1649,7 +1659,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "ATL": {
     "team": "Atlanta Hawks",
@@ -1723,7 +1733,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "San Antonio Spurs": {
     "team": "San Antonio Spurs",
@@ -1787,7 +1797,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -1851,7 +1861,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Indiana Pacers": {
     "team": "Indiana Pacers",
@@ -1920,7 +1930,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "IND": {
     "team": "Indiana Pacers",
@@ -1989,7 +1999,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -2048,7 +2058,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -2107,7 +2117,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -2115,8 +2125,8 @@
     "opponent": "Golden State Warriors",
     "opponent_abbr": "GSW",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "LaMelo Ball",
@@ -2131,7 +2141,7 @@
       {
         "name": "Jonathan Kuminga",
         "position": "SF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Jaden McDaniels",
@@ -2145,11 +2155,6 @@
       }
     ],
     "injuries": [
-      {
-        "name": "Jonathan Kuminga",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Joan Beringer",
         "position": "C",
@@ -2181,7 +2186,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -2189,8 +2194,8 @@
     "opponent": "Golden State Warriors",
     "opponent_abbr": "GSW",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "LaMelo Ball",
@@ -2205,7 +2210,7 @@
       {
         "name": "Jonathan Kuminga",
         "position": "SF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Jaden McDaniels",
@@ -2219,11 +2224,6 @@
       }
     ],
     "injuries": [
-      {
-        "name": "Jonathan Kuminga",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Joan Beringer",
         "position": "C",
@@ -2255,7 +2255,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -2263,13 +2263,13 @@
     "opponent": "Minnesota Timberwolves",
     "opponent_abbr": "MIN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Stephen Curry",
         "position": "PG",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Brandin Podziemski",
@@ -2314,7 +2314,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -2322,13 +2322,13 @@
     "opponent": "Minnesota Timberwolves",
     "opponent_abbr": "MIN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Stephen Curry",
         "position": "PG",
-        "status": "Likely To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Brandin Podziemski",
@@ -2373,7 +2373,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -2427,7 +2427,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -2481,7 +2481,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -2550,7 +2550,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -2619,7 +2619,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Memphis Grizzlies": {
     "team": "Memphis Grizzlies",
@@ -2646,9 +2646,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kris Murray",
+        "name": "Cameron Boozer",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Zach Edey",
@@ -2657,16 +2657,6 @@
       }
     ],
     "injuries": [
-      {
-        "name": "Kris Murray",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Scotty Pippen",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "GG Jackson",
         "position": "F",
@@ -2683,12 +2673,17 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Kris Murray",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Quinten Post",
         "position": "C",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "MEM": {
     "team": "Memphis Grizzlies",
@@ -2715,9 +2710,9 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Kris Murray",
+        "name": "Cameron Boozer",
         "position": "PF",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       },
       {
         "name": "Zach Edey",
@@ -2726,16 +2721,6 @@
       }
     ],
     "injuries": [
-      {
-        "name": "Kris Murray",
-        "position": "F",
-        "status": "Toss Up To Play"
-      },
-      {
-        "name": "Scotty Pippen",
-        "position": "G",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "GG Jackson",
         "position": "F",
@@ -2752,12 +2737,17 @@
         "status": "Very Unlikely To Play"
       },
       {
+        "name": "Kris Murray",
+        "position": "F",
+        "status": "Very Unlikely To Play"
+      },
+      {
         "name": "Quinten Post",
         "position": "C",
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "Los Angeles Lakers": {
     "team": "Los Angeles Lakers",
@@ -2811,7 +2801,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   },
   "LAL": {
     "team": "Los Angeles Lakers",
@@ -2865,6 +2855,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-28 00:46:20"
+    "scraped_at": "2026-12-28 01:16:16"
   }
 }
