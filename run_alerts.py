@@ -64,7 +64,7 @@ logger = logging.getLogger('nba_alerts')
 
 THAI_TZ = timezone(timedelta(hours=7))
 ALERT_LEDGER_PATH = os.path.join(RAW_DIR, 'alerted_games.json')
-DEFAULT_DASHBOARD_URL = os.getenv('STREAMLIT_APP_URL', 'https://hetu8dr75jdcavumnqk6jz.streamlit.app/')
+DEFAULT_DASHBOARD_URL = (os.getenv('STREAMLIT_APP_URL') or '').strip() or 'https://courtiqvip.streamlit.app/'
 ENABLE_AI_RESIDUAL = False  # Disabled during early season: base math outperforms residual model (MAE 13.62 vs 14.39)
 BETTING_PAUSED = os.getenv('NBA_BETTING_PAUSED', 'true').lower() in ('true', '1', 'yes')  # Paper mode until go-live criteria met
 
@@ -584,6 +584,7 @@ def run_alert_cycle(
             f"━━━━━━━━━━━━━━━━━━━━\n"
         )
     separator = "\n────────────────────\n"
+    dashboard_url = (dashboard_url or '').strip() or DEFAULT_DASHBOARD_URL
     footer = (
         f"\n━━━━━━━━━━━━━━━━━━━━\n"
         f"📊 <b>เปิดดู Dashboard วิเคราะห์สดเต็มรูปแบบ:</b>\n"

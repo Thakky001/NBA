@@ -263,6 +263,14 @@ class TestTelegramAlerts(unittest.TestCase):
         self.assertTrue(summary['is_published'])
         self.assertEqual(summary['reasons'], [])
 
+    def test_default_dashboard_url_when_env_blank_or_unset(self):
+        import importlib
+        import run_alerts
+        with patch.dict(os.environ, {'STREAMLIT_APP_URL': ''}, clear=False):
+            importlib.reload(run_alerts)
+            self.assertEqual(run_alerts.DEFAULT_DASHBOARD_URL, 'https://courtiqvip.streamlit.app/')
+        importlib.reload(run_alerts)
+
 
 if __name__ == '__main__':
     unittest.main()
