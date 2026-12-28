@@ -110,6 +110,31 @@ def normalize_name(name: str) -> str:
     return re.sub(r'\s+', ' ', clean)
 
 
+def ensure_eff_pg_column(df: pd.DataFrame) -> pd.DataFrame:
+    """Populate EFF_PG (and EFF_TOTAL, MISSED_FG, MISSED_FT) when absent or incomplete."""
+    required = {'PTS', 'REB', 'AST', 'STL', 'BLK', 'FGA', 'FGM', 'FTA', 'FTM', 'TOV', 'GP'}
+    if df is None or df.empty or not required.issubset(df.columns):
+        return df
+    if 'EFF_PG' in df.columns and not df['EFF_PG'].isna().any():
+        return df
+
+    out = df.copy()
+    out['MISSED_FG'] = out['FGA'] - out['FGM']
+    out['MISSED_FT'] = out['FTA'] - out['FTM']
+    out['EFF_TOTAL'] = (
+        out['PTS'] + out['REB'] + out['AST'] + out['STL'] + out['BLK']
+        - out['MISSED_FG'] - out['MISSED_FT'] - out['TOV']
+    )
+    gp = pd.to_numeric(out['GP'], errors='coerce').fillna(0.0)
+    eff_total = pd.to_numeric(out['EFF_TOTAL'], errors='coerce').fillna(0.0)
+    computed = eff_total.div(gp.where(gp > 0)).fillna(0.0)
+    if 'EFF_PG' in out.columns:
+        out['EFF_PG'] = pd.to_numeric(out['EFF_PG'], errors='coerce').fillna(computed)
+    else:
+        out['EFF_PG'] = computed
+    return out
+
+
 class PlayerRatingEngine:
     """Evaluates team strength based on individual player ratings (EFF/PIE)."""
 
@@ -235,12 +260,7 @@ class PlayerRatingEngine:
                     # the freshness gate fails closed.
                     self.player_stats_as_of = snap_ts
                     self.player_stats_source = 'cache'
-                    if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
-                        df['MISSED_FG'] = df['FGA'] - df['FGM']
-                        df['MISSED_FT'] = df['FTA'] - df['FTM']
-                        df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
-                        df['EFF_PG'] = (df['EFF_TOTAL'] / df['GP']).fillna(0.0)
-                    return df
+                    return ensure_eff_pg_column(df)
             except Exception as e:
                 logger.error(f"Error reading player ratings cache: {e}")
 
@@ -258,11 +278,7 @@ class PlayerRatingEngine:
             # Calculate EFF (Efficiency) per game
             # EFF = (PTS + REB + AST + STL + BLK - Missed FG - Missed FT - TO) / GP
             if not df.empty:
-                if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
-                    df['MISSED_FG'] = df['FGA'] - df['FGM']
-                    df['MISSED_FT'] = df['FTA'] - df['FTM']
-                    df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
-                    df['EFF_PG'] = (df['EFF_TOTAL'] / df['GP']).fillna(0.0)
+                df = ensure_eff_pg_column(df)
                 now_ts = pd.Timestamp.now(tz='UTC')
                 self.player_stats_as_of = now_ts
                 self.player_stats_source = 'nba_api'

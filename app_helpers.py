@@ -10,7 +10,7 @@ from typing import Any, Dict, Optional
 
 import pandas as pd
 
-from processing.player_rating import normalize_name
+from processing.player_rating import ensure_eff_pg_column, normalize_name
 
 POS_ORDER = {'PG': 1, 'SG': 2, 'G': 2.5, 'SF': 3, 'F': 3.5, 'PF': 4, 'C': 5}
 
@@ -52,7 +52,7 @@ def get_player_stats_and_injuries_map(as_of: str = "", data_dir: Optional[str] =
     p_path = os.path.join(data_dir, 'raw', 'nba_api_players.csv')
     if os.path.exists(p_path):
         try:
-            p_df = pd.read_csv(p_path)
+            p_df = ensure_eff_pg_column(pd.read_csv(p_path))
             for _, r in p_df.iterrows():
                 p_name = r.get('PLAYER_NAME')
                 if p_name and pd.notna(p_name):
@@ -61,7 +61,8 @@ def get_player_stats_and_injuries_map(as_of: str = "", data_dir: Optional[str] =
                     pts = round(float(r.get('PTS', 0)) / max(gp, 1), 1) if gp > 0 else 0.0
                     reb = round(float(r.get('REB', 0)) / max(gp, 1), 1) if gp > 0 else 0.0
                     ast = round(float(r.get('AST', 0)) / max(gp, 1), 1) if gp > 0 else 0.0
-                    eff = round(float(r.get('EFF_PG', 0)), 1)
+                    eff_raw = r.get('EFF_PG', 0)
+                    eff = round(float(eff_raw), 1) if pd.notna(eff_raw) else 0.0
                     stats_map[norm] = {'pts': pts, 'reb': reb, 'ast': ast, 'eff': eff}
         except Exception:
             pass

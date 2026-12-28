@@ -1,5 +1,8 @@
+import os
+import tempfile
 import unittest
-from app_helpers import format_and_sort_starters
+import pandas as pd
+from app_helpers import format_and_sort_starters, get_player_stats_and_injuries_map
 
 class TestStarterLineups(unittest.TestCase):
     def setUp(self):
@@ -71,6 +74,39 @@ class TestStarterLineups(unittest.TestCase):
         self.assertEqual(result[0]['status_icon'], '🟡')
         self.assertEqual(result[1]['status_code'], 'OK')
         self.assertEqual(result[1]['status_icon'], '🟢')
+
+    def test_stats_map_computes_eff_pg_when_column_missing(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            raw_dir = os.path.join(tmpdir, 'raw')
+            os.makedirs(raw_dir, exist_ok=True)
+            pd.DataFrame([{
+                'PLAYER_NAME': 'Zion Williamson',
+                'GP': 29,
+                'PTS': 658,
+                'REB': 159,
+                'AST': 87,
+                'STL': 45,
+                'BLK': 26,
+                'FGM': 240,
+                'FGA': 419,
+                'FTM': 163,
+                'FTA': 218,
+                'TOV': 65,
+            }]).to_csv(os.path.join(raw_dir, 'nba_api_players.csv'), index=False)
+
+            stats_map, _ = get_player_stats_and_injuries_map(data_dir=tmpdir)
+            self.assertIn('zion williamson', stats_map)
+            self.assertEqual(stats_map['zion williamson']['pts'], 22.7)
+            self.assertEqual(stats_map['zion williamson']['reb'], 5.5)
+            self.assertEqual(stats_map['zion williamson']['eff'], 23.3)
+
+            formatted = format_and_sort_starters(
+                [{'name': 'Zion Williamson', 'position': 'PF'}],
+                {'zion williamson': 'PF'},
+                stats_map,
+                {},
+            )
+            self.assertEqual(formatted[0]['stat_chip'], '22.7p 5.5r | EFF 23.3')
 
 if __name__ == '__main__':
     unittest.main()
