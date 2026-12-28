@@ -66,7 +66,17 @@ def measure_cache_health(
                 'missing': True,
             }
             continue
-        age_hours = max(0.0, (now_ts - os.path.getmtime(path)) / 3600.0)
+        snap_ts = None
+        try:
+            from processing.snapshot_metadata import get_snapshot_timestamp
+            snap_ts = get_snapshot_timestamp(name, raw_dir=raw_dir)
+        except Exception:
+            snap_ts = None
+        if snap_ts is not None:
+            ref_ts = datetime.fromtimestamp(now_ts, tz=timezone.utc)
+            age_hours = max(0.0, (ref_ts - snap_ts).total_seconds() / 3600.0)
+        else:
+            age_hours = max(0.0, (now_ts - os.path.getmtime(path)) / 3600.0)
         report[name] = {
             'path': path,
             'exists': True,

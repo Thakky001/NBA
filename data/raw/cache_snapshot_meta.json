@@ -1,0 +1,11 @@
+{
+  "datasets": {
+    "nba_api_advanced.csv": "2026-12-28T07:24:03.390938Z",
+    "nba_api_base.csv": "2026-12-28T07:24:03.390938Z",
+    "nba_api_four_factors.csv": "2026-12-28T07:24:03.390938Z",
+    "nba_api_game_logs.csv": "2026-12-28T07:24:03.390938Z",
+    "nba_api_players.csv": "2026-12-28T07:24:03.390938Z"
+  },
+  "updated_at": "2026-12-28T07:24:03.390938Z",
+  "version": 1
+}

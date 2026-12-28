@@ -10,6 +10,7 @@ from collectors.espn_collector import ESPNCollector
 from collectors.advanced_stats_collector import AdvancedStatsCollector
 from collectors.rotowire_collector import RotoWireCollector
 from config import DATA_DIR
+from processing.snapshot_metadata import get_snapshot_timestamp, record_snapshots
 
 from functools import lru_cache
 
@@ -201,15 +202,20 @@ class PlayerRatingEngine:
         
         if os.path.exists(cache_path):
             try:
-                file_age_days = (time.time() - os.path.getmtime(cache_path)) / 86400
+                snap_ts = get_snapshot_timestamp(
+                    os.path.basename(cache_path),
+                    raw_dir=os.path.dirname(cache_path),
+                )
+                age_ref = snap_ts.timestamp() if snap_ts is not None else os.path.getmtime(cache_path)
+                file_age_days = (time.time() - age_ref) / 86400
                 
                 if file_age_days < max_age_days:
                     df = pd.read_csv(cache_path)
                     if not df.empty:
                         logger.info(f"Loading cached player ratings (age: {file_age_days:.1f} days)")
-                        self.player_stats_as_of = pd.Timestamp(
-                            os.path.getmtime(cache_path), unit='s', tz='UTC'
-                        )
+                        # Recorded timestamp only; a missing sidecar stays None
+                        # so the freshness gate fails closed.
+                        self.player_stats_as_of = snap_ts
                         self.player_stats_source = 'cache'
                         if 'EFF_PG' not in df.columns and 'PTS' in df.columns:
                             df['MISSED_FG'] = df['FGA'] - df['FGM']
@@ -241,12 +247,23 @@ class PlayerRatingEngine:
                     df['MISSED_FT'] = df['FTA'] - df['FTM']
                     df['EFF_TOTAL'] = df['PTS'] + df['REB'] + df['AST'] + df['STL'] + df['BLK'] - df['MISSED_FG'] - df['MISSED_FT'] - df['TOV']
                     df['EFF_PG'] = (df['EFF_TOTAL'] / df['GP']).fillna(0.0)
-                self.player_stats_as_of = pd.Timestamp.now(tz='UTC')
+                now_ts = pd.Timestamp.now(tz='UTC')
+                self.player_stats_as_of = now_ts
                 self.player_stats_source = 'nba_api'
                 
-                # Save cache
+                # Save cache and record its honest collection timestamp.
                 os.makedirs(os.path.dirname(cache_path), exist_ok=True)
                 df.to_csv(cache_path, index=False)
+                try:
+                    record_snapshots(
+                        [os.path.basename(cache_path)],
+                        snapshot_at=now_ts,
+                        raw_dir=os.path.dirname(cache_path),
+                    )
+                except Exception as meta_err:
+                    logger.warning(
+                        f"Could not write player stats snapshot metadata: {meta_err}"
+                    )
                 
             return df
         except Exception as e:
@@ -256,8 +273,9 @@ class PlayerRatingEngine:
                     df = pd.read_csv(cache_path)
                     if not df.empty:
                         logger.warning(f"Falling back to existing player ratings cache: {cache_path}")
-                        self.player_stats_as_of = pd.Timestamp(
-                            os.path.getmtime(cache_path), unit='s', tz='UTC'
+                        self.player_stats_as_of = get_snapshot_timestamp(
+                            os.path.basename(cache_path),
+                            raw_dir=os.path.dirname(cache_path),
                         )
                         self.player_stats_source = 'fallback_cache'
                         if 'EFF_PG' not in df.columns and 'PTS' in df.columns:

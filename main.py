@@ -310,79 +310,95 @@ def cmd_matchup(args):
 
 def cmd_refresh(args):
     """Refresh all cached data."""
-    from collectors.espn_collector import ESPNCollector
     from processing.data_health import log_cache_health
 
     ensure_dirs()
 
+    advanced_only = bool(getattr(args, 'advanced_stats_only', False))
+    skip_advanced = bool(getattr(args, 'skip_advanced_stats', False))
+    if advanced_only and skip_advanced:
+        raise ValueError(
+            "--advanced-stats-only and --skip-advanced-stats cannot be combined"
+        )
+
     logger.info("Refreshing data from all sources...")
     failed_sources = []
 
-    # ESPN data
-    logger.info("=== ESPN Data ===")
-    espn = ESPNCollector()
+    if not advanced_only:
+        from collectors.espn_collector import ESPNCollector
 
-    teams = espn.get_all_teams()
-    if not teams.empty:
-        teams.to_csv('data/raw/espn_teams.csv', index=False)
-        logger.info(f"Saved {len(teams)} teams")
+        # ESPN data
+        logger.info("=== ESPN Data ===")
+        espn = ESPNCollector()
+
+        teams = espn.get_all_teams()
+        if not teams.empty:
+            teams.to_csv('data/raw/espn_teams.csv', index=False)
+            logger.info(f"Saved {len(teams)} teams")
+        else:
+            failed_sources.append('espn_teams')
+            logger.warning("HEALTH refresh: espn_teams returned empty; cache left untouched")
+
+        standings = espn.get_standings()
+        if not standings.empty:
+            standings.to_csv('data/raw/espn_standings.csv', index=False)
+            logger.info(f"Saved standings for {len(standings)} teams")
+        else:
+            failed_sources.append('espn_standings')
+            logger.warning("HEALTH refresh: espn_standings returned empty; cache left untouched")
+
+        rosters = espn.get_all_rosters()
+        if not rosters.empty:
+            rosters.to_csv('data/raw/espn_rosters.csv', index=False)
+            logger.info(f"Saved {len(rosters)} player records")
+        else:
+            failed_sources.append('espn_rosters')
+            logger.warning("HEALTH refresh: espn_rosters returned empty; cache left untouched")
+
+        # Recent games (last 180 days for full season).
+        # ESPN's `dates` parameter uses the US slate date, not server-local time.
+        end = datetime.now(timezone.utc) - timedelta(hours=8)
+        start = end - timedelta(days=180)
+        recent = espn.get_scoreboard_range(
+            start.strftime('%Y%m%d'),
+            end.strftime('%Y%m%d')
+        )
+        if not recent.empty:
+            recent.to_csv('data/raw/espn_recent_games.csv', index=False)
+            logger.info(f"Saved {len(recent)} recent games")
+        else:
+            failed_sources.append('espn_recent_games')
+            logger.warning("HEALTH refresh: espn_recent_games returned empty; cache left untouched")
+
+        # SDV historical data
+        logger.info("=== SportsDataverse Historical Data ===")
+        try:
+            from collectors.sdv_collector import SDVCollector
+            sdv = SDVCollector()
+            sdv.save_raw_data()
+            logger.info("SDV historical data refresh completed")
+        except Exception as e:
+            failed_sources.append('sdv')
+            logger.warning(f"SDV data refresh failed (may need pip install sportsdataverse): {e}")
+
+    if skip_advanced:
+        logger.info(
+            "Skipping nba_api advanced stats refresh (--skip-advanced-stats); "
+            "freshness gate will stay fail-closed until a residential-IP refresh runs"
+        )
     else:
-        failed_sources.append('espn_teams')
-        logger.warning("HEALTH refresh: espn_teams returned empty; cache left untouched")
-
-    standings = espn.get_standings()
-    if not standings.empty:
-        standings.to_csv('data/raw/espn_standings.csv', index=False)
-        logger.info(f"Saved standings for {len(standings)} teams")
-    else:
-        failed_sources.append('espn_standings')
-        logger.warning("HEALTH refresh: espn_standings returned empty; cache left untouched")
-
-    rosters = espn.get_all_rosters()
-    if not rosters.empty:
-        rosters.to_csv('data/raw/espn_rosters.csv', index=False)
-        logger.info(f"Saved {len(rosters)} player records")
-    else:
-        failed_sources.append('espn_rosters')
-        logger.warning("HEALTH refresh: espn_rosters returned empty; cache left untouched")
-
-    # Recent games (last 180 days for full season).
-    # ESPN's `dates` parameter uses the US slate date, not server-local time.
-    end = datetime.now(timezone.utc) - timedelta(hours=8)
-    start = end - timedelta(days=180)
-    recent = espn.get_scoreboard_range(
-        start.strftime('%Y%m%d'),
-        end.strftime('%Y%m%d')
-    )
-    if not recent.empty:
-        recent.to_csv('data/raw/espn_recent_games.csv', index=False)
-        logger.info(f"Saved {len(recent)} recent games")
-    else:
-        failed_sources.append('espn_recent_games')
-        logger.warning("HEALTH refresh: espn_recent_games returned empty; cache left untouched")
-
-    # SDV historical data
-    logger.info("=== SportsDataverse Historical Data ===")
-    try:
-        from collectors.sdv_collector import SDVCollector
-        sdv = SDVCollector()
-        sdv.save_raw_data()
-        logger.info("SDV historical data refresh completed")
-    except Exception as e:
-        failed_sources.append('sdv')
-        logger.warning(f"SDV data refresh failed (may need pip install sportsdataverse): {e}")
-
-    # Advanced stats
-    logger.info("=== Advanced Stats (nba_api) ===")
-    try:
-        from collectors.advanced_stats_collector import AdvancedStatsCollector
-        adv = AdvancedStatsCollector(season=NBA_API_SEASON)
-        adv.save_raw_data()
-        logger.info("Advanced stats refresh completed")
-    except Exception as e:
-        failed_sources.append('advanced_stats')
-        logger.error(f"HEALTH refresh failed: advanced stats: {e}")
-        raise
+        # Advanced stats (stats.nba.com blocks cloud/CI IPs such as GitHub
+        # Actions; run this path locally or with --advanced-stats-only).
+        logger.info("=== Advanced Stats (nba_api) ===")
+        try:
+            from collectors.advanced_stats_collector import AdvancedStatsCollector
+            adv = AdvancedStatsCollector(season=NBA_API_SEASON)
+            adv.save_raw_data()
+            logger.info("Advanced stats refresh completed")
+        except Exception as e:
+            failed_sources.append('advanced_stats')
+            logger.error(f"HEALTH refresh failed: advanced stats: {e}")
+            raise
 
     cache_health = log_cache_health(log=logger)
     fresh_count = sum(
@@ -393,7 +409,7 @@ def cmd_refresh(args):
         "Refresh summary: failed_datasets=%s, fresh_cache_files=%d/%d",
         failed_sources or 'none', fresh_count, len(cache_health),
     )
-    logger.info("✅ Data refresh complete!")
+    logger.info("Data refresh complete!")
 
 
 def _load_game_history(espn):
@@ -575,18 +591,28 @@ def _load_game_history(espn):
 def _load_advanced_stats():
     """Load advanced stats from cache if available.
 
-    Carries the snapshot timestamp from the file mtime so downstream freshness
-    checks can reject stale stats instead of trusting them silently.
+    Carries the committed snapshot timestamp (not file mtime, which git
+    checkout resets) so downstream freshness checks fail closed when the
+    snapshot is old or has no recorded timestamp.
     """
     import pandas as pd
     import os
+    from processing.snapshot_metadata import get_snapshot_timestamp
 
     cache_path = 'data/raw/nba_api_advanced.csv'
     if os.path.exists(cache_path):
         logger.info(f"Loading cached advanced stats from {cache_path}")
         df = pd.read_csv(cache_path)
-        mtime = os.path.getmtime(cache_path)
-        df['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
+        snap = get_snapshot_timestamp(
+            os.path.basename(cache_path), raw_dir=os.path.dirname(cache_path)
+        )
+        if snap is not None:
+            df['snapshot_at'] = snap
+        else:
+            logger.warning(
+                "HEALTH advanced stats snapshot has no recorded timestamp; "
+                "freshness gate will mark it stale"
+            )
         return df
 
     logger.info("No cached advanced stats found. Run --refresh to fetch.")
@@ -635,6 +661,16 @@ def main():
 
     # --refresh
     refresh_parser = subparsers.add_parser('refresh', help='Refresh all cached data')
+    refresh_parser.add_argument(
+        '--skip-advanced-stats',
+        action='store_true',
+        help='Skip nba_api stats (stats.nba.com blocks cloud/CI runners)'
+    )
+    refresh_parser.add_argument(
+        '--advanced-stats-only',
+        action='store_true',
+        help='Only refresh nba_api datasets (run from a residential IP)'
+    )
     refresh_parser.set_defaults(func=cmd_refresh)
 
     args = parser.parse_args()

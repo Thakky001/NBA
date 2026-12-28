@@ -37,7 +37,12 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
-          python main.py refresh
+          # stats.nba.com drops cloud/CI IPs (including GitHub-hosted runners)
+          # until they time out. nba_api snapshots are refreshed from a
+          # residential-IP machine via scripts/local_nba_refresh.ps1 and
+          # committed with cache_snapshot_meta.json; the freshness gate fails
+          # closed (SUPPRESSED_STALE_DATA) whenever that snapshot ages out.
+          python main.py refresh --skip-advanced-stats
 
       # Keep closing lines current so O/U shadow CLV is measured on recent
       # games, not just the historical block. Only new game ids are fetched.

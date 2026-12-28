@@ -2734,9 +2734,19 @@ def get_analyzer(cache_version: str = CACHE_VERSION_KEY, day_key: str = ""):
     advanced_path = 'data/raw/nba_api_advanced.csv'
     if os.path.exists(advanced_path):
         try:
+            from processing.snapshot_metadata import get_snapshot_timestamp
             team_advanced = pd.read_csv(advanced_path)
-            mtime = os.path.getmtime(advanced_path)
-            team_advanced['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
+            snap = get_snapshot_timestamp(
+                os.path.basename(advanced_path),
+                raw_dir=os.path.dirname(advanced_path) or None,
+            )
+            if snap is not None:
+                team_advanced['snapshot_at'] = snap
+            else:
+                logger.warning(
+                    "Advanced stats snapshot has no recorded timestamp; "
+                    "freshness gate will mark it stale"
+                )
         except Exception as exc:
             logger.warning(f"Could not load advanced team stats: {exc}")
             team_advanced = None

@@ -441,9 +441,18 @@ def run_alert_cycle(
     game_history = merger.load_all_games()
     adv_path = os.path.join(DATA_DIR, 'raw', 'nba_api_advanced.csv')
     if os.path.exists(adv_path):
+        from processing.snapshot_metadata import get_snapshot_timestamp
         team_adv = pd.read_csv(adv_path)
-        mtime = os.path.getmtime(adv_path)
-        team_adv['snapshot_at'] = pd.to_datetime(mtime, unit='s', utc=True)
+        snap = get_snapshot_timestamp(
+            os.path.basename(adv_path), raw_dir=os.path.dirname(adv_path)
+        )
+        if snap is not None:
+            team_adv['snapshot_at'] = snap
+        else:
+            logger.warning(
+                "HEALTH advanced stats snapshot has no recorded timestamp; "
+                "freshness gate will mark it stale"
+            )
     else:
         team_adv = None
     fe = FeatureEngineer(

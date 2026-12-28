@@ -178,6 +178,38 @@ class TestGameLogsFallback(unittest.TestCase):
         self.assertEqual(int(os.path.getmtime(stale_path)), 1000000000)
         # Live datasets are still saved.
         self.assertTrue(os.path.exists(os.path.join(self.raw, 'nba_api_base.csv')))
+        # Snapshot metadata covers live files only; the failed fallback dataset
+        # is not stamped as fresh.
+        from processing.snapshot_metadata import load_metadata
+        meta = load_metadata(self.raw)
+        self.assertIn('nba_api_base.csv', meta)
+        self.assertNotIn('nba_api_advanced.csv', meta)
+
+    def test_save_raw_data_records_snapshot_metadata(self):
+        live_base = pd.DataFrame({'TEAM_NAME': ['Boston Celtics'], 'GP': [20]})
+        live_base.attrs['data_source'] = 'nba_api'
+        live_players = pd.DataFrame({'PLAYER_NAME': ['A'], 'GP': [20]})
+        live_players.attrs['data_source'] = 'nba_api'
+        data = {
+            'base': live_base,
+            'advanced': live_base,
+            'four_factors': live_base,
+            'players': live_players,
+            'game_logs': live_base,
+            'draft_history': live_base,
+        }
+        with patch.object(self.collector, 'get_all_advanced_data', return_value=data):
+            self.collector.save_raw_data(output_dir=self.raw)
+
+        from processing.snapshot_metadata import get_snapshot_timestamp
+        for name in (
+            'nba_api_base.csv',
+            'nba_api_advanced.csv',
+            'nba_api_four_factors.csv',
+            'nba_api_players.csv',
+            'nba_api_game_logs.csv',
+        ):
+            self.assertIsNotNone(get_snapshot_timestamp(name, raw_dir=self.raw))
 
     def test_draft_history_fallback_is_optional_and_does_not_raise(self):
         draft_path = os.path.join(self.raw, 'draft_history.csv')

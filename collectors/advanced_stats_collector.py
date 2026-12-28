@@ -4,6 +4,8 @@ import logging
 from typing import Optional, Dict, Any, List
 import pandas as pd
 
+from processing.snapshot_metadata import record_snapshots
+
 logger = logging.getLogger(__name__)
 
 
@@ -457,6 +459,7 @@ class AdvancedStatsCollector:
         # still fails the refresh when it falls back to stale cache.
         optional_datasets = {'draft_history'}
         failures = []
+        saved_files = []
         for name, df in data.items():
             fname = f'draft_history.csv' if name == 'draft_history' else f'nba_api_{name}.csv'
             if df is None or df.empty:
@@ -482,9 +485,20 @@ class AdvancedStatsCollector:
             try:
                 df.to_csv(path, index=False)
                 logger.info(f"Saved {name} to {path} ({len(df)} rows)")
+                saved_files.append(fname)
             except Exception as e:
                 failures.append(f"{name} (write failed: {e})")
                 logger.error(f"Failed to save {name} to {path}: {e}")
+
+        # The committed timestamp is the honest freshness source: git checkout
+        # resets filesystem mtimes, so downstream freshness gates must read
+        # this sidecar instead of trusting file mtime.
+        if saved_files:
+            try:
+                record_snapshots(saved_files, raw_dir=output_dir)
+            except Exception as e:
+                failures.append(f"snapshot metadata ({e})")
+                logger.error(f"Failed to write snapshot metadata in {output_dir}: {e}")
 
         if failures:
             raise RuntimeError(
