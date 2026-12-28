@@ -20,7 +20,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4433188,Devin Carter,99,Guard,"6' 2""",188 lbs,24,3,Providence,2,Boston Celtics
 5142621,Chris Cenac Jr.,12,Forward,"6' 11""",240 lbs,19,0,Houston,2,Boston Celtics
 3195,Mike Conley,45,Guard,"6' 1""",175 lbs,39,20,Ohio State,2,Boston Celtics
-4277951,Luka Garza,52,Center,"6' 10""",243 lbs,27,6,Iowa,2,Boston Celtics
+4277951,Luka Garza,52,Center,"6' 10""",243 lbs,28,6,Iowa,2,Boston Celtics
 4251,Paul George,13,Forward,"6' 8""",221 lbs,36,17,Fresno State,2,Boston Celtics
 5175647,Hugo Gonzalez,28,Guard,"6' 6""",205 lbs,20,2,,2,Boston Celtics
 4397251,Ron Harper Jr.,8,Guard,"6' 5""",233 lbs,26,5,Rutgers,2,Boston Celtics
@@ -299,7 +299,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4591725,Ryan Rollins,13,Guard,"6' 3""",180 lbs,24,5,Toledo,15,Milwaukee Bucks
 4397114,Cormac Ryan,30,Guard,"6' 5""",195 lbs,28,2,North Carolina,15,Milwaukee Bucks
 4277922,Jericho Sims,00,Center,"6' 10""",250 lbs,28,6,Texas,15,Milwaukee Bucks
-4277843,Gary Trent Jr.,5,Guard,"6' 5""",204 lbs,27,9,Duke,15,Milwaukee Bucks
 3133628,Myles Turner,3,Center,"6' 11""",250 lbs,30,12,Texas,15,Milwaukee Bucks
 5105623,Kel'el Ware,9,Center,"7' 0""",250 lbs,22,3,Indiana,15,Milwaukee Bucks
 4432816,LaMelo Ball,1,Guard,"6' 7""",180 lbs,25,7,,16,Minnesota Timberwolves
@@ -333,7 +332,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5061589,Yves Missi,21,Center,"6' 11""",235 lbs,22,3,Baylor,3,New Orleans Pelicans
 4703115,Jaron Pierre Jr.,10,Guard,"6' 6""",210 lbs,24,0,SMU,3,New Orleans Pelicans
 4278104,Michael Porter Jr.,5,Forward,"6' 10""",218 lbs,28,8,Missouri,3,New Orleans Pelicans
-4869780,Derik Queen,22,Center,"6' 9""",250 lbs,21,2,Maryland,3,New Orleans Pelicans
+4869780,Derik Queen,22,Center,"6' 9""",250 lbs,22,2,Maryland,3,New Orleans Pelicans
 4683742,Julian Reese,13,Forward,"6' 9""",252 lbs,23,2,Maryland,3,New Orleans Pelicans
 4431675,Trendon Watford,9,Forward,"6' 8""",237 lbs,26,6,LSU,3,New Orleans Pelicans
 4395628,Zion Williamson,1,Forward,"6' 6""",284 lbs,26,7,Duke,3,New Orleans Pelicans
@@ -365,7 +364,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4683778,Jared McCain,3,Guard,"6' 3""",195 lbs,22,3,Duke,25,Oklahoma City Thunder
 4900671,Ajay Mitchell,25,Guard,"6' 4""",190 lbs,24,3,UC Santa Barbara,25,Oklahoma City Thunder
 4432185,Micah Peavy,16,Guard,"6' 7""",220 lbs,25,2,Georgetown,25,Oklahoma City Thunder
-5061603,Thomas Sorber,12,Center,"6' 9""",250 lbs,20,0,Georgetown,25,Oklahoma City Thunder
+5061603,Thomas Sorber,12,Center,"6' 9""",250 lbs,21,0,Georgetown,25,Oklahoma City Thunder
 5241364,Bennett Stirtz,14,Guard,"6' 4""",190 lbs,23,0,Iowa,25,Oklahoma City Thunder
 5159925,Nikola Topic,44,Guard,"6' 6""",200 lbs,21,2,,25,Oklahoma City Thunder
 4683692,Cason Wallace,22,Guard,"6' 3""",195 lbs,23,4,Kentucky,25,Oklahoma City Thunder
@@ -438,7 +437,8 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4279888,Ja Morant,1,Guard,"6' 2""",174 lbs,27,8,Murray State,22,Portland Trail Blazers
 4066399,Micah Potter,9,Center,"6' 9""",248 lbs,28,6,Wisconsin,22,Portland Trail Blazers
 4914336,Shaedon Sharpe,17,Guard,"6' 5""",210 lbs,23,5,Kentucky,22,Portland Trail Blazers
-4593043,John Tonje,2,Forward,"6' 5""",225 lbs,25,2,Wisconsin,22,Portland Trail Blazers
+4593043,John Tonje,4,Forward,"6' 5""",225 lbs,25,2,Wisconsin,22,Portland Trail Blazers
+4277843,Gary Trent Jr.,2,Guard,"6' 5""",204 lbs,27,9,Duke,22,Portland Trail Blazers
 4066211,Robert Williams III,35,Center,"6' 9""",249 lbs,29,9,Texas A&M,22,Portland Trail Blazers
 4706557,Chris Youngblood,11,Guard,"6' 4""",221 lbs,24,2,Alabama,22,Portland Trail Blazers
 4431679,Precious Achiuwa,9,Forward,"6' 8""",243 lbs,27,7,Memphis,23,Sacramento Kings
@@ -485,7 +485,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4431684,Trayce Jackson-Davis,32,Forward,"6' 9""",245 lbs,26,4,Indiana,28,Toronto Raptors
 4279143,Tyreke Key,11,Guard,"6' 2""",207 lbs,28,2,Tennessee,28,Toronto Raptors
 6450,Kawhi Leonard,2,Forward,"6' 6""",225 lbs,35,16,San Diego State,28,Toronto Raptors
-4702656,Alijah Martin,55,Guard,"6' 2""",212 lbs,24,2,Florida,28,Toronto Raptors
+4702656,Alijah Martin,55,Guard,"6' 2""",212 lbs,25,2,Florida,28,Toronto Raptors
 4411057,Kevin McCullar Jr.,9,Guard,"6' 6""",210 lbs,25,2,Kansas,28,Toronto Raptors
 5093267,Collin Murray-Boyles,30,Forward,"6' 7""",245 lbs,21,2,South Carolina,28,Toronto Raptors
 3134908,Jakob Poeltl,19,Center,"7' 0""",253 lbs,31,11,Utah,28,Toronto Raptors
