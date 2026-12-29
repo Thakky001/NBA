@@ -35,7 +35,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -73,7 +73,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -127,7 +127,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -181,7 +181,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "Cleveland Cavaliers": {
     "team": "Cleveland Cavaliers",
@@ -230,7 +230,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "CLE": {
     "team": "Cleveland Cavaliers",
@@ -279,7 +279,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "Boston Celtics": {
     "team": "Boston Celtics",
@@ -317,7 +317,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -355,7 +355,7 @@
       }
     ],
     "injuries": [],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -429,7 +429,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -503,7 +503,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "Phoenix Suns": {
     "team": "Phoenix Suns",
@@ -557,7 +557,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -611,7 +611,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "Minnesota Timberwolves": {
     "team": "Minnesota Timberwolves",
@@ -619,8 +619,8 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "LaMelo Ball",
@@ -633,12 +633,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaden McDaniels",
+        "name": "Cody Williams",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Trey Lyles",
+        "name": "Jaden McDaniels",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -680,7 +680,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "MIN": {
     "team": "Minnesota Timberwolves",
@@ -688,8 +688,8 @@
     "opponent": "Denver Nuggets",
     "opponent_abbr": "DEN",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "LaMelo Ball",
@@ -702,12 +702,12 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaden McDaniels",
+        "name": "Cody Williams",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Trey Lyles",
+        "name": "Jaden McDaniels",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -749,7 +749,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "Denver Nuggets": {
     "team": "Denver Nuggets",
@@ -757,8 +757,8 @@
     "opponent": "Minnesota Timberwolves",
     "opponent_abbr": "MIN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -788,12 +788,12 @@
     ],
     "injuries": [
       {
-        "name": "Rui Hachimura",
+        "name": "Trevon Brazile",
         "position": "F",
-        "status": "Unlikely To Play"
+        "status": "Very Unlikely To Play"
       },
       {
-        "name": "Trevon Brazile",
+        "name": "Rui Hachimura",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
@@ -803,7 +803,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   },
   "DEN": {
     "team": "Denver Nuggets",
@@ -811,8 +811,8 @@
     "opponent": "Minnesota Timberwolves",
     "opponent_abbr": "MIN",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jamal Murray",
@@ -842,12 +842,12 @@
     ],
     "injuries": [
       {
-        "name": "Rui Hachimura",
+        "name": "Trevon Brazile",
         "position": "F",
-        "status": "Unlikely To Play"
+        "status": "Very Unlikely To Play"
       },
       {
-        "name": "Trevon Brazile",
+        "name": "Rui Hachimura",
         "position": "F",
         "status": "Very Unlikely To Play"
       },
@@ -857,6 +857,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-29 01:46:15"
+    "scraped_at": "2026-12-29 03:16:09"
   }
 }
