@@ -58,6 +58,8 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git config merge.snapshot-meta.name 'merge snapshot metadata by dataset'
+          git config merge.snapshot-meta.driver 'python scripts/merge_snapshot_metadata.py %O %A %B'
           git add data/raw/
           if ! git diff --staged --quiet; then
             git commit -m "chore: daily NBA data refresh [skip ci]"

@@ -56,6 +56,8 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git config merge.snapshot-meta.name 'merge snapshot metadata by dataset'
+          git config merge.snapshot-meta.driver 'python scripts/merge_snapshot_metadata.py %O %A %B'
           git add data/raw/
           if [ -d data/snapshots ]; then git add data/snapshots/; fi
           if ! git diff --staged --quiet; then

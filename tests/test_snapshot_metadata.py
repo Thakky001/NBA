@@ -3,6 +3,7 @@
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -65,6 +66,75 @@ class TestSnapshotMetadata(unittest.TestCase):
             fh.write('{not valid json')
         self.assertIsNone(
             snapshot_metadata.get_snapshot_timestamp('a.csv', raw_dir=self.tmp)
+        )
+
+    def test_merge_metadata_keeps_newest_timestamp_per_dataset(self):
+        origin = {
+            'version': 1,
+            'updated_at': '2026-12-29T04:32:27.209333Z',
+            'datasets': {
+                'espn_injuries.csv': '2026-12-29T03:16:09.898833Z',
+                'nba_api_players.csv': '2026-12-28T07:49:09.700859Z',
+            },
+        }
+        local = {
+            'version': 1,
+            'updated_at': '2026-12-29T02:08:00.590021Z',
+            'datasets': {
+                'nba_api_players.csv': '2026-12-29T02:08:00.590021Z',
+                'nba_api_game_logs.csv': '2026-12-29T02:08:00.590021Z',
+            },
+        }
+        merged = snapshot_metadata.merge_metadata_payloads(origin, local)
+        self.assertEqual(
+            merged['datasets'],
+            {
+                'espn_injuries.csv': '2026-12-29T03:16:09.898833Z',
+                'nba_api_game_logs.csv': '2026-12-29T02:08:00.590021Z',
+                'nba_api_players.csv': '2026-12-29T02:08:00.590021Z',
+            },
+        )
+        self.assertEqual(merged['updated_at'], '2026-12-29T04:32:27.209333Z')
+
+    def test_merge_driver_cli_writes_merged_ours(self):
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        ours = os.path.join(self.tmp, 'ours.json')
+        theirs = os.path.join(self.tmp, 'theirs.json')
+        base = os.path.join(self.tmp, 'base.json')
+        with open(base, 'w', encoding='utf-8') as fh:
+            json.dump({'datasets': {}}, fh)
+        with open(ours, 'w', encoding='utf-8') as fh:
+            json.dump({
+                'version': 1,
+                'updated_at': '2026-12-29T04:00:00Z',
+                'datasets': {'espn_injuries.csv': '2026-12-29T03:00:00Z'},
+            }, fh)
+        with open(theirs, 'w', encoding='utf-8') as fh:
+            json.dump({
+                'version': 1,
+                'updated_at': '2026-12-29T02:00:00Z',
+                'datasets': {
+                    'espn_injuries.csv': '2026-12-28T01:00:00Z',
+                    'nba_api_players.csv': '2026-12-29T02:00:00Z',
+                },
+            }, fh)
+        script = os.path.join(repo_root, 'scripts', 'merge_snapshot_metadata.py')
+        result = subprocess.run(
+            [sys.executable, script, base, ours, theirs],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with open(ours, 'r', encoding='utf-8') as fh:
+            merged = json.load(fh)
+        self.assertEqual(
+            merged['datasets']['espn_injuries.csv'],
+            '2026-12-29T03:00:00Z',
+        )
+        self.assertEqual(
+            merged['datasets']['nba_api_players.csv'],
+            '2026-12-29T02:00:00Z',
         )
 
     def test_cache_health_uses_recorded_timestamp_not_checkout_mtime(self):
@@ -254,11 +324,27 @@ class TestRefreshCliAndWorkflow(unittest.TestCase):
         self.assertIn('pushed=0', alerts_content)
         self.assertIn('git pull --rebase --autostash origin main', alerts_content)
 
+        self.assertIn('merge.snapshot-meta.driver', content)
+        self.assertIn('merge.snapshot-meta.driver', alerts_content)
+
+        attributes = os.path.join(repo_root, '.gitattributes')
+        with open(attributes, 'r', encoding='utf-8') as fh:
+            attributes_content = fh.read()
+        self.assertIn(
+            'data/raw/cache_snapshot_meta.json merge=snapshot-meta',
+            attributes_content,
+        )
+
         script = os.path.join(repo_root, 'scripts', 'local_nba_refresh.ps1')
         with open(script, 'r', encoding='utf-8') as fh:
             script_content = fh.read()
         self.assertIn('--advanced-stats-only', script_content)
         self.assertIn('cache_snapshot_meta.json', script_content)
+        self.assertIn('merge.snapshot-meta.driver', script_content)
+        self.assertLess(
+            script_content.index("'pull', '--rebase', '--autostash', 'origin', 'main'"),
+            script_content.index("'main.py', 'refresh', '--advanced-stats-only'"),
+        )
 
 
 if __name__ == '__main__':

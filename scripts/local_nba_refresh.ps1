@@ -30,19 +30,67 @@ function Invoke-LoggedExternal {
     # Python logging writes to stderr. Windows PowerShell 5.1 treats native
     # stderr as a terminating error when ErrorActionPreference is Stop, so
     # relax it only around external commands and check the exit code ourselves.
+    # Capture output and append it as UTF-8 so the log does not mix encodings
+    # (PowerShell 5.1's native *>> redirection writes UTF-16LE).
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        & $FilePath @Arguments *>> $logFile
+        $output = & $FilePath @Arguments 2>&1
         $code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $previous
+    }
+    foreach ($line in @($output)) {
+        $text = [string]$line
+        if ($text.Length -gt 0) {
+            Add-Content -Path $logFile -Value $text -Encoding utf8
+        }
     }
     return $code
 }
 
 try {
     Write-Log "Starting local nba_api refresh"
+
+    if (-not $NoPush) {
+        $code = Invoke-LoggedExternal -FilePath 'git' -Arguments @(
+            'config', 'merge.snapshot-meta.name', 'merge snapshot metadata by dataset'
+        )
+        if ($code -ne 0) {
+            throw "git config merge driver name failed with exit code $code"
+        }
+        $code = Invoke-LoggedExternal -FilePath 'git' -Arguments @(
+            'config', 'merge.snapshot-meta.driver',
+            'python scripts/merge_snapshot_metadata.py %O %A %B'
+        )
+        if ($code -ne 0) {
+            throw "git config merge driver failed with exit code $code"
+        }
+
+        $code = Invoke-LoggedExternal -FilePath 'git' -Arguments @(
+            'fetch', 'origin', 'main'
+        )
+        if ($code -ne 0) {
+            throw "git fetch failed with exit code $code"
+        }
+        # Start from the latest committed sidecar so this run does not commit
+        # unrelated local metadata edits alongside nba_api timestamps.
+        $code = Invoke-LoggedExternal -FilePath 'git' -Arguments @(
+            'checkout', '--', 'data/raw/cache_snapshot_meta.json'
+        )
+        if ($code -ne 0) {
+            throw "git checkout metadata failed with exit code $code"
+        }
+        $code = Invoke-LoggedExternal -FilePath 'git' -Arguments @(
+            'pull', '--rebase', '--autostash', 'origin', 'main'
+        )
+        if ($code -ne 0) {
+            [void](Invoke-LoggedExternal -FilePath 'git' -Arguments @('rebase', '--abort'))
+            throw "git pull --rebase before refresh failed with exit code $code"
+        }
+        Write-Log "Synced with origin/main before refresh"
+    }
+
     $code = Invoke-LoggedExternal -FilePath 'python' -Arguments @(
         'main.py', 'refresh', '--advanced-stats-only'
     )
@@ -88,6 +136,7 @@ try {
 
     $pushed = $false
     for ($attempt = 1; $attempt -le 3; $attempt++) {
+        Write-Log "Push attempt $attempt/3"
         $code = Invoke-LoggedExternal -FilePath 'git' -Arguments @(
             'pull', '--rebase', '--autostash', 'origin', 'main'
         )

@@ -68,6 +68,52 @@ def load_metadata(raw_dir: Optional[str] = None) -> Dict[str, str]:
     }
 
 
+def merge_metadata_payloads(*payloads) -> Dict[str, object]:
+    """Merge metadata documents, keeping the newest timestamp per dataset.
+
+    Both the local refresh task and GitHub Actions commit the sidecar. A
+    textual JSON merge conflicts even when they updated different datasets,
+    so the repository's custom git merge driver uses this semantic merge.
+    """
+    datasets: Dict[str, str] = {}
+    latest_updated = None
+    latest_updated_ts = None
+    for payload in payloads:
+        if not isinstance(payload, dict):
+            continue
+        entries = payload.get('datasets')
+        if isinstance(entries, dict):
+            for name, ts in entries.items():
+                parsed = _parse_timestamp(ts)
+                if parsed is None:
+                    continue
+                key = str(name)
+                current = datasets.get(key)
+                if current is None or parsed > _parse_timestamp(current):
+                    datasets[key] = str(ts)
+        updated = payload.get('updated_at')
+        parsed_updated = _parse_timestamp(updated)
+        if parsed_updated is not None and (
+            latest_updated_ts is None or parsed_updated > latest_updated_ts
+        ):
+            latest_updated = str(updated)
+            latest_updated_ts = parsed_updated
+
+    if latest_updated is None and datasets:
+        latest_updated = max(
+            datasets.values(), key=lambda value: _parse_timestamp(value)
+        )
+    if latest_updated is None:
+        latest_updated = (
+            pd.Timestamp.now(tz='UTC').isoformat().replace('+00:00', 'Z')
+        )
+    return {
+        'version': 1,
+        'updated_at': latest_updated,
+        'datasets': dict(sorted(datasets.items())),
+    }
+
+
 def record_snapshots(
     filenames: Iterable[str],
     snapshot_at=None,
