@@ -121,6 +121,8 @@ from app_helpers import (
     fetch_game_odds_compat,
     format_and_sort_starters,
     get_player_stats_and_injuries_map as _load_player_stats_and_injuries_map,
+    render_season_team_card,
+    select_season_team_profile,
 )
 
 # Streamlit Cloud can keep an imported module alive across a code push. The
@@ -1328,6 +1330,11 @@ st.markdown("""
         background: rgba(56, 189, 248, 0.1);
         color: #38BDF8;
         border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .stat-chip.allowed {
+        background: rgba(148, 163, 184, 0.1);
+        color: #CBD5E1;
+        border: 1px solid rgba(148, 163, 184, 0.2);
     }
     .team-form-vs-badge {
         font-size: 0.7rem;
@@ -2795,6 +2802,15 @@ def get_analyzer(cache_version: str = CACHE_VERSION_KEY, day_key: str = ""):
     fe = FeatureEngineer(game_history, **fe_kwargs)
     return TrendAnalyzer(fe)
 
+@st.cache_data(ttl=300)
+def get_cached_standings():
+    """Load ESPN season standings for the team summary card (5-minute cache)."""
+    try:
+        return espn.get_standings()
+    except Exception as exc:
+        logger.warning(f"Could not load ESPN standings for team card: {exc}")
+        return pd.DataFrame()
+
 @st.cache_data(ttl=10)
 def get_cached_line_movement(game_id: str):
     """Fetch line movement with 10-second caching for real-time live odds."""
@@ -2886,6 +2902,7 @@ def render_game_slate(selected_date, is_live_refresh):
                     return abbr_info.get('abbreviation') == full_info.get('abbreviation')
                 return abbr.strip().lower() == full_name.strip().lower()
 
+            standings_df = get_cached_standings()
             for _, game in scoreboard.iterrows():
                 raw_home = game.get('home_team', 'Unknown')
                 raw_away = game.get('away_team', 'Unknown')
@@ -2940,6 +2957,25 @@ def render_game_slate(selected_date, is_live_refresh):
                     open_spread=open_spread, open_line=open_total,
                     is_live=is_live,
                     cache_version=f"{CACHE_VERSION_KEY}:{datetime.now(THAI_TZ).strftime('%Y-%m-%d')}",
+                )
+
+                home_logs_season = None
+                away_logs_season = None
+                try:
+                    if hasattr(analyzer.fe, 'get_team_season_profile'):
+                        home_logs_season = analyzer.fe.get_team_season_profile(
+                            home, before_date=selected_date
+                        )
+                        away_logs_season = analyzer.fe.get_team_season_profile(
+                            away, before_date=selected_date
+                        )
+                except Exception as exc:
+                    logger.warning(f"Could not compute season profiles from game logs: {exc}")
+                home_season_profile = select_season_team_profile(
+                    home, home_logs_season, standings_df
+                )
+                away_season_profile = select_season_team_profile(
+                    away, away_logs_season, standings_df
                 )
             
                 sp_feat = (analysis.get('spread') or {}).get('features') or {}
@@ -3012,37 +3048,13 @@ def render_game_slate(selected_date, is_live_refresh):
                         except Exception:
                             pass
                 
-                    # --- TEAM PROFILES BAR (Head-to-Head Comparison) ---
-                    if 'home_profile' in analysis and 'away_profile' in analysis:
-                        hp = analysis['home_profile']
-                        ap = analysis['away_profile']
-                        h_rec = f"{hp['wins']}-{hp['losses']}"
-                        a_rec = f"{ap['wins']}-{ap['losses']}"
-                        render_html(f"""
-                        <div class="team-form-grid">
-                            <div class="team-form-card away">
-                                <div class="team-form-header">
-                                    <span class="team-role-tag">เยือน</span>
-                                    <span class="team-name-label">{away}</span>
-                                </div>
-                                <div class="team-stat-badges">
-                                    <span class="stat-chip record">สถิติ {a_rec}</span>
-                                    <span class="stat-chip scoring">{ap['avg_points_scored']:.1f} PTS/G</span>
-                                </div>
-                            </div>
-                            <div class="team-form-vs-badge">VS</div>
-                            <div class="team-form-card home">
-                                <div class="team-form-header">
-                                    <span class="team-name-label">{home}</span>
-                                    <span class="team-role-tag home">เหย้า</span>
-                                </div>
-                                <div class="team-stat-badges">
-                                    <span class="stat-chip record">สถิติ {h_rec}</span>
-                                    <span class="stat-chip scoring">{hp['avg_points_scored']:.1f} PTS/G</span>
-                                </div>
-                            </div>
-                        </div>
-                        """)
+                    # --- TEAM PROFILES BAR (Full-Season Head-to-Head) ---
+                    render_html(render_season_team_card(
+                        home_team=home,
+                        away_team=away,
+                        home_profile=home_season_profile,
+                        away_profile=away_season_profile,
+                    ))
 
                     # --- INJURY REPORT CARD ---
                     spread_dict = analysis.get('spread') or {}

@@ -4,12 +4,15 @@ Kept in a lightweight module so unit tests can import them without executing
 the Streamlit script (whose startup builds the analyzer and refreshes caches).
 """
 
+import html
+import math
 import os
 import re
 from typing import Any, Dict, Optional
 
 import pandas as pd
 
+from config import normalize_team_name
 from processing.player_rating import ensure_eff_pg_column, normalize_name
 
 POS_ORDER = {'PG': 1, 'SG': 2, 'G': 2.5, 'SF': 3, 'F': 3.5, 'PF': 4, 'C': 5}
@@ -161,3 +164,127 @@ def format_and_sort_starters(starters_list, pos_map, stats_map=None, injuries_ma
 
     formatted.sort(key=lambda x: POS_ORDER.get(x['position'], 9))
     return formatted
+
+
+def _finite_nonnegative(value: Any) -> Optional[float]:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(number) or number < 0:
+        return None
+    return number
+
+
+def _standings_season_profile(team: str, standings_df: Optional[pd.DataFrame]) -> Optional[dict]:
+    """Build a season profile row from ESPN standings totals, if usable."""
+    if standings_df is None or standings_df.empty or 'team' not in standings_df.columns:
+        return None
+
+    norm_team = normalize_team_name(team) or str(team).strip()
+    match = standings_df[
+        standings_df['team'].apply(
+            lambda name: (normalize_team_name(name) or str(name).strip()) == norm_team
+            if pd.notna(name) else False
+        )
+    ]
+    if match.empty:
+        return None
+
+    row = match.iloc[0]
+    wins = _finite_nonnegative(row.get('wins'))
+    losses = _finite_nonnegative(row.get('losses'))
+    points_for = _finite_nonnegative(row.get('points_for'))
+    points_against = _finite_nonnegative(row.get('points_against'))
+    if None in (wins, losses, points_for, points_against):
+        return None
+    games_played = int(round(wins + losses))
+    if games_played <= 0:
+        return None
+
+    return {
+        'wins': int(round(wins)),
+        'losses': int(round(losses)),
+        'games_played': games_played,
+        'avg_points_scored': round(points_for / games_played, 1),
+        'avg_points_allowed': round(points_against / games_played, 1),
+        'source': 'ESPN standings',
+    }
+
+
+def select_season_team_profile(
+    team: str,
+    game_logs_profile: Optional[dict],
+    standings_df: Optional[pd.DataFrame],
+) -> Optional[dict]:
+    """Pick the fuller season profile: game logs unless ESPN has more games."""
+    logs = None
+    if game_logs_profile:
+        try:
+            games_played = int(game_logs_profile.get('games_played', 0))
+        except (TypeError, ValueError):
+            games_played = 0
+        if games_played > 0:
+            logs = {
+                'wins': int(game_logs_profile['wins']),
+                'losses': int(game_logs_profile['losses']),
+                'games_played': games_played,
+                'avg_points_scored': float(game_logs_profile['avg_points_scored']),
+                'avg_points_allowed': float(game_logs_profile['avg_points_allowed']),
+                'source': 'game logs',
+            }
+
+    standings = _standings_season_profile(team, standings_df)
+    if standings is not None and (logs is None or standings['games_played'] > logs['games_played']):
+        return standings
+    if logs is not None:
+        return logs
+    return standings
+
+
+def _season_profile_chips(profile: Optional[dict]) -> str:
+    if not profile:
+        return (
+            '<span class="stat-chip record">ฤดูกาล —</span>'
+            '<span class="stat-chip scoring">ทำได้ —</span>'
+            '<span class="stat-chip allowed">เสีย —</span>'
+        )
+    record = f"{int(profile['wins'])}-{int(profile['losses'])}"
+    return (
+        f'<span class="stat-chip record">ฤดูกาล {record}</span>'
+        f'<span class="stat-chip scoring">ทำได้ {float(profile["avg_points_scored"]):.1f}</span>'
+        f'<span class="stat-chip allowed">เสีย {float(profile["avg_points_allowed"]):.1f}</span>'
+    )
+
+
+def render_season_team_card(
+    home_team: str,
+    away_team: str,
+    home_profile: Optional[dict],
+    away_profile: Optional[dict],
+) -> str:
+    """Render the head-to-head full-season team summary card."""
+    def _title(profile: Optional[dict]) -> str:
+        if profile and profile.get('source'):
+            return f' title="ที่มา: {html.escape(str(profile["source"]))}"'
+        return ' title="ไม่พบข้อมูลสถิติฤดูกาล"'
+
+    return f"""
+    <div class="team-form-grid">
+        <div class="team-form-card away"{_title(away_profile)}>
+            <div class="team-form-header">
+                <span class="team-role-tag">เยือน</span>
+                <span class="team-name-label">{html.escape(str(away_team))}</span>
+            </div>
+            <div class="team-stat-badges">{_season_profile_chips(away_profile)}</div>
+        </div>
+        <div class="team-form-vs-badge">VS</div>
+        <div class="team-form-card home"{_title(home_profile)}>
+            <div class="team-form-header">
+                <span class="team-name-label">{html.escape(str(home_team))}</span>
+                <span class="team-role-tag home">เหย้า</span>
+            </div>
+            <div class="team-stat-badges">{_season_profile_chips(home_profile)}</div>
+        </div>
+    </div>
+    """

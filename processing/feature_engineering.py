@@ -357,6 +357,65 @@ class FeatureEngineer:
         
         return result
 
+    def get_team_season_profile(self, team: str, before_date: Optional[str] = None) -> Optional[dict]:
+        """Current regular-season record and scoring averages from game logs.
+
+        Returns ``None`` when the team has no current-season games before the
+        cutoff so callers can fall back to another source instead of showing
+        baseline placeholder numbers.
+        """
+        target_date = None
+        if before_date:
+            target_date = pd.to_datetime(before_date)
+            if hasattr(target_date, 'tz') and target_date.tz is not None:
+                target_date = target_date.tz_convert(None)
+        games = self._get_team_games(
+            team,
+            before_date=target_date,
+            current_season_only=True,
+            regular_season_only=True,
+        )
+        if games.empty:
+            return None
+
+        from config import normalize_team_name
+        norm_team = normalize_team_name(team) or team
+        wins = 0
+        losses = 0
+        scored_values = []
+        allowed_values = []
+        for _, row in games.iterrows():
+            is_home = row['home_team'] == norm_team
+            scored = pd.to_numeric(
+                row['home_score'] if is_home else row['away_score'],
+                errors='coerce',
+            )
+            allowed = pd.to_numeric(
+                row['away_score'] if is_home else row['home_score'],
+                errors='coerce',
+            )
+            if pd.isna(scored) or pd.isna(allowed):
+                continue
+            scored_values.append(float(scored))
+            allowed_values.append(float(allowed))
+            if scored > allowed:
+                wins += 1
+            elif scored < allowed:
+                losses += 1
+
+        if not scored_values:
+            return None
+
+        games_played = wins + losses
+        return {
+            'wins': wins,
+            'losses': losses,
+            'games_played': games_played,
+            'avg_points_scored': round(float(np.mean(scored_values)), 1),
+            'avg_points_allowed': round(float(np.mean(allowed_values)), 1),
+            'source': 'game logs',
+        }
+
     def get_home_away_splits(self, team: str, before_date: Optional[str] = None) -> dict:
         """Calculate home vs away performance splits."""
         from config import normalize_team_name
