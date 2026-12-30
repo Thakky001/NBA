@@ -548,12 +548,12 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910208,2026-12-29T01:00Z,STATUS_FINAL,4,12:00,Final,2,Boston Celtics,2,134,Cleveland Cavaliers,5,120,,,,,TD Garden
 401910209,2026-12-29T02:00Z,STATUS_FINAL,4,12:00,Final,2,Phoenix Suns,21,110,Golden State Warriors,9,107,,,,,Mortgage Matchup Center
 401910210,2026-12-29T03:30Z,STATUS_FINAL,4,0.0,Final,2,Denver Nuggets,7,101,Minnesota Timberwolves,16,113,,,,,Ball Arena
-401910211,2026-12-30T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 7:00 PM EST",2,Atlanta Hawks,1,0,Chicago Bulls,4,0,ATL -5.5,233.5,,,State Farm Arena
-401910212,2026-12-30T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 7:00 PM EST",2,Charlotte Hornets,30,0,Orlando Magic,19,0,CHA -1.5,202.5,,,Spectrum Center
-401910213,2026-12-30T00:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 7:00 PM EST",2,Indiana Pacers,11,0,LA Clippers,12,0,IND -7.5,224.5,,,Gainbridge Fieldhouse
-401910214,2026-12-30T01:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 8:00 PM EST",2,Dallas Mavericks,6,0,Miami Heat,14,0,MIA -1.5,233.5,,,American Airlines Center
-401910215,2026-12-30T01:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 8:00 PM EST",2,Memphis Grizzlies,29,0,San Antonio Spurs,24,0,SA -4.5,217.5,,,FedExForum
-401910216,2026-12-30T01:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 8:00 PM EST",2,Oklahoma City Thunder,25,0,Milwaukee Bucks,15,0,OKC -12.5,226.5,,,Paycom Center
-401910217,2026-12-30T03:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 10:00 PM EST",2,Portland Trail Blazers,22,0,Brooklyn Nets,17,0,POR -8.5,221.5,,,Moda Center
-401910218,2026-12-30T03:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 10:00 PM EST",2,Sacramento Kings,23,0,Philadelphia 76ers,20,0,PHI -9.5,228.5,,,Golden 1 Center
-401910219,2026-12-30T03:30Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 10:30 PM EST",2,Los Angeles Lakers,13,0,Houston Rockets,10,0,HOU -3.5,226.5,,,crypto.com Arena
+401910211,2026-12-30T00:00Z,STATUS_FINAL,4,12:00,Final,2,Atlanta Hawks,1,112,Chicago Bulls,4,111,,,,,State Farm Arena
+401910212,2026-12-30T00:00Z,STATUS_FINAL,4,12:00,Final,2,Charlotte Hornets,30,102,Orlando Magic,19,79,,,,,Spectrum Center
+401910213,2026-12-30T00:00Z,STATUS_FINAL,4,12:00,Final,2,Indiana Pacers,11,120,LA Clippers,12,118,,,,,Gainbridge Fieldhouse
+401910214,2026-12-30T01:00Z,STATUS_IN_PROGRESS,4,10:56,10:56 - 4th Quarter,2,Dallas Mavericks,6,94,Miami Heat,14,80,,,,,American Airlines Center
+401910215,2026-12-30T01:00Z,STATUS_IN_PROGRESS,4,6:33,6:33 - 4th Quarter,2,Memphis Grizzlies,29,86,San Antonio Spurs,24,108,,,,,FedExForum
+401910216,2026-12-30T01:00Z,STATUS_IN_PROGRESS,4,2:41,2:41 - 4th Quarter,2,Oklahoma City Thunder,25,109,Milwaukee Bucks,15,98,,,,,Paycom Center
+401910217,2026-12-30T03:00Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 10:00 PM EST",2,Portland Trail Blazers,22,0,Brooklyn Nets,17,0,POR -10.5,223.5,,,Moda Center
+401910218,2026-12-30T03:00Z,STATUS_IN_PROGRESS,1,11:44,11:44 - 1st Quarter,2,Sacramento Kings,23,0,Philadelphia 76ers,20,0,,,,,Golden 1 Center
+401910219,2026-12-30T03:30Z,STATUS_SCHEDULED,0,0.0,"Tue, December 29th at 10:30 PM EST",2,Los Angeles Lakers,13,0,Houston Rockets,10,0,HOU -1.5,225.5,,,crypto.com Arena

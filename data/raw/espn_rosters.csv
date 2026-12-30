@@ -81,7 +81,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4395626,Tre Jones,30,Guard,"6' 1""",185 lbs,26,7,Duke,4,Chicago Bulls
 5044385,Leonard Miller,11,Forward,"6' 10""",220 lbs,23,4,,4,Chicago Bulls
 4432822,Isaac Okoro,35,Forward,"6' 4""",225 lbs,25,7,Auburn,4,Chicago Bulls
-4397689,Drew Peterson,13,Forward,"6' 8""",205 lbs,27,4,USC,4,Chicago Bulls
 2595516,Norman Powell,24,Guard,"6' 4""",215 lbs,33,12,UCLA,4,Chicago Bulls
 4898010,Jaylin Sellers,22,Guard,"6' 5""",205 lbs,23,0,Providence,4,Chicago Bulls
 4397189,Jalen Smith,25,Forward,"6' 8""",215 lbs,26,7,Maryland,4,Chicago Bulls
@@ -162,17 +161,15 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 6430,Jimmy Butler III,10,Forward,"6' 6""",230 lbs,37,16,Marquette,9,Golden State Warriors
 4433149,LJ Cryer,18,Guard,"6' 0""",200 lbs,25,2,Houston,9,Golden State Warriors
 3975,Stephen Curry,30,Guard,"6' 2""",185 lbs,38,18,Davidson,9,Golden State Warriors
-6589,Draymond Green,23,Forward,"6' 6""",230 lbs,36,15,Michigan State,9,Golden State Warriors
+6583,Anthony Davis,,Forward,"6' 10""",253 lbs,33,15,Kentucky,9,Golden State Warriors
 3213,Al Horford,20,Center,"6' 8""",240 lbs,40,20,Florida,9,Golden State Warriors
 4703396,Graham Ike,45,Forward,"6' 9""",250 lbs,24,0,Gonzaga,9,Golden State Warriors
 5175737,Yaxel Lendeborg,1,Forward,"6' 9""",241 lbs,24,0,Michigan,9,Golden State Warriors
 4897449,Malevy Leons,33,Forward,"6' 9""",203 lbs,27,3,Bradley,9,Golden State Warriors
 4066436,De'Anthony Melton,8,Guard,"6' 2""",200 lbs,28,9,USC,9,Golden State Warriors
-4432171,Moses Moody,4,Guard,"6' 5""",211 lbs,24,6,Arkansas,9,Golden State Warriors
 2990969,Georges Niang,32,Forward,"6' 6""",230 lbs,33,11,Iowa State,9,Golden State Warriors
 3134903,Gary Payton II,0,Guard,"6' 2""",195 lbs,34,11,Oregon State,9,Golden State Warriors
 4709138,Brandin Podziemski,2,Guard,"6' 4""",205 lbs,23,4,Santa Clara,9,Golden State Warriors
-3102531,Kristaps Porzingis,7,Center,"7' 2""",240 lbs,31,12,,9,Golden State Warriors
 4897262,Will Richard,3,Guard,"6' 3""",206 lbs,24,2,Florida,9,Golden State Warriors
 4997536,Gui Santos,15,Forward,"6' 7""",185 lbs,24,4,,9,Golden State Warriors
 4397040,Brandon Williams,12,Guard,"6' 1""",190 lbs,27,5,Arizona,9,Golden State Warriors
@@ -495,12 +492,12 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4684682,Jonas Aidoo,13,Center,"6' 11""",240 lbs,24,0,Arkansas,26,Utah Jazz
 4873138,Ace Bailey,19,Guard,"6' 9""",200 lbs,20,2,Rutgers,26,Utah Jazz
 4277919,Mo Bamba,44,Center,"7' 0""",231 lbs,28,9,Texas,26,Utah Jazz
-4683736,Kobe Bufkin,0,Guard,"6' 4""",195 lbs,23,4,Michigan,26,Utah Jazz
 4683766,Isaiah Collier,8,Guard,"6' 4""",210 lbs,22,3,USC,26,Utah Jazz
 4684793,Kyle Filipowski,2,Forward,"6' 11""",250 lbs,23,3,Duke,26,Utah Jazz
 4433627,Keyonte George,3,Guard,"6' 4""",185 lbs,23,4,Baylor,26,Utah Jazz
 4432811,Josh Green,5,Guard,"6' 6""",200 lbs,26,7,Arizona,26,Utah Jazz
 4397077,Jaxson Hayes,11,Center,"7' 0""",220 lbs,26,8,Texas,26,Utah Jazz
+4590360,Chucky Hepburn,,Guard,"6' 0""",193 lbs,23,2,Louisville,26,Utah Jazz
 4433618,Harrison Ingram,00,Forward,"6' 5""",230 lbs,24,3,North Carolina,26,Utah Jazz
 4277961,Jaren Jackson Jr.,20,Forward,"6' 10""",242 lbs,27,9,Michigan State,26,Utah Jazz
 4066336,Lauri Markkanen,23,Forward,"7' 1""",240 lbs,29,10,Arizona,26,Utah Jazz
@@ -514,14 +511,16 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4845374,Bub Carrington,7,Guard,"6' 4""",190 lbs,21,3,Pittsburgh,27,Washington Wizards
 4432907,Justin Champagnie,9,Forward,"6' 6""",206 lbs,25,6,Pittsburgh,27,Washington Wizards
 5104155,Bilal Coulibaly,0,Guard,"6' 7""",195 lbs,22,4,,27,Washington Wizards
-6583,Anthony Davis,23,Forward,"6' 10""",253 lbs,33,15,Kentucky,27,Washington Wizards
 5142718,AJ Dybantsa,4,Forward,"6' 9""",217 lbs,19,0,BYU,27,Washington Wizards
 5174563,Kyshawn George,18,Forward,"6' 8""",200 lbs,23,3,Miami,27,Washington Wizards
 2581184,Anthony Gill,16,Forward,"6' 7""",230 lbs,34,7,Virginia,27,Washington Wizards
+6589,Draymond Green,,Power Forward,"6' 6""",230 lbs,36,15,Michigan State,27,Washington Wizards
 5238230,Tre Johnson,12,Guard,"6' 5""",190 lbs,20,2,Texas,27,Washington Wizards
 4432819,Tre Mann,1,Guard,"6' 4""",178 lbs,25,6,Florida,27,Washington Wizards
 6609,Khris Middleton,22,Forward,"6' 7""",222 lbs,35,15,Texas A&M,27,Washington Wizards
+4432171,Moses Moody,,Guard,"6' 5""",211 lbs,24,6,Arkansas,27,Washington Wizards
 5105841,Felix Okpara,34,Forward,"6' 11""",237 lbs,22,0,Tennessee,27,Washington Wizards
+3102531,Kristaps Porzingis,,Center,"7' 2""",240 lbs,31,12,,27,Washington Wizards
 5144126,Will Riley,27,Guard,"6' 9""",180 lbs,20,2,Illinois,27,Washington Wizards
 5160992,Alex Sarr,20,Center,"7' 0""",205 lbs,21,3,,27,Washington Wizards
 5106708,John Ukomadu,14,Forward,"6' 7""",195 lbs,25,2,Eastern Kentucky,27,Washington Wizards
