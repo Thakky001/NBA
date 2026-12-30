@@ -4,6 +4,8 @@ import os
 import unittest
 from unittest.mock import patch, MagicMock
 
+import requests
+
 from notifications.telegram_bot import TelegramNotifier
 from run_alerts import (
     load_alerted_ledger,
@@ -77,6 +79,81 @@ class TestTelegramAlerts(unittest.TestCase):
         self.assertIn("https://api.telegram.org/botfake_token/sendMessage", args[0])
         self.assertEqual(kwargs['json']['chat_id'], "fake_chat")
         self.assertIn("NBA Matchup Alert", kwargs['json']['text'])
+
+    @patch('requests.post')
+    def test_send_message_retries_connection_reset_and_succeeds(self, mock_post):
+        """Transient ConnectionResetError is retried within the same cycle."""
+        ok_resp = MagicMock()
+        ok_resp.ok = True
+        ok_resp.status_code = 200
+        reset = requests.exceptions.ConnectionError(
+            ConnectionResetError(104, 'Connection reset by peer')
+        )
+        mock_post.side_effect = [reset, ok_resp]
+
+        bot = TelegramNotifier(
+            bot_token="fake_token", chat_id="fake_chat",
+            max_attempts=3, retry_delay=0,
+        )
+        result = bot.send_message("<b>NBA Matchup Alert</b>")
+
+        self.assertTrue(result)
+        self.assertEqual(mock_post.call_count, 2)
+
+    @patch('requests.post')
+    def test_send_message_exhausts_retries_on_network_error(self, mock_post):
+        """Persistent network failure returns False after max_attempts."""
+        mock_post.side_effect = requests.exceptions.ConnectionError(
+            ConnectionResetError(104, 'Connection reset by peer')
+        )
+
+        bot = TelegramNotifier(
+            bot_token="fake_token", chat_id="fake_chat",
+            max_attempts=3, retry_delay=0,
+        )
+        result = bot.send_message("<b>NBA Matchup Alert</b>")
+
+        self.assertFalse(result)
+        self.assertEqual(mock_post.call_count, 3)
+
+    @patch('requests.post')
+    def test_send_message_does_not_retry_permanent_400(self, mock_post):
+        """A 400 parse error is permanent and must not be retried."""
+        bad_resp = MagicMock()
+        bad_resp.ok = False
+        bad_resp.status_code = 400
+        bad_resp.text = "Bad Request: can't parse entities"
+        mock_post.return_value = bad_resp
+
+        bot = TelegramNotifier(
+            bot_token="fake_token", chat_id="fake_chat",
+            max_attempts=3, retry_delay=0,
+        )
+        result = bot.send_message("<b>broken")
+
+        self.assertFalse(result)
+        self.assertEqual(mock_post.call_count, 1)
+
+    @patch('requests.post')
+    def test_send_message_retries_502_then_succeeds(self, mock_post):
+        """Telegram 5xx responses are retried."""
+        bad_resp = MagicMock()
+        bad_resp.ok = False
+        bad_resp.status_code = 502
+        bad_resp.text = "Bad Gateway"
+        ok_resp = MagicMock()
+        ok_resp.ok = True
+        ok_resp.status_code = 200
+        mock_post.side_effect = [bad_resp, ok_resp]
+
+        bot = TelegramNotifier(
+            bot_token="fake_token", chat_id="fake_chat",
+            max_attempts=3, retry_delay=0,
+        )
+        result = bot.send_message("<b>NBA Matchup Alert</b>")
+
+        self.assertTrue(result)
+        self.assertEqual(mock_post.call_count, 2)
 
     def test_format_game_card_output(self):
         """format_game_card builds clean HTML with expected badges and info."""
