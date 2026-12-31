@@ -557,9 +557,18 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910217,2026-12-30T03:00Z,STATUS_FINAL,4,12:00,Final,2,Portland Trail Blazers,22,132,Brooklyn Nets,17,118,,,,,Moda Center
 401910218,2026-12-30T03:00Z,STATUS_FINAL,4,12:00,Final,2,Sacramento Kings,23,85,Philadelphia 76ers,20,128,,,,,Golden 1 Center
 401910219,2026-12-30T03:30Z,STATUS_FINAL,4,12:00,Final,2,Los Angeles Lakers,13,131,Houston Rockets,10,113,,,,,crypto.com Arena
-401910220,2026-12-31T00:00Z,STATUS_FINAL,4,0.0,Final,2,Detroit Pistons,8,115,New Orleans Pelicans,3,97,,,,,Little Caesars Arena
-401910221,2026-12-31T00:30Z,STATUS_FINAL,4,0.0,Final,2,Toronto Raptors,28,113,Washington Wizards,27,100,,,,,Scotiabank Arena
-401910222,2026-12-31T01:00Z,STATUS_IN_PROGRESS,4,2:51,2:51 - 4th Quarter,2,Chicago Bulls,4,98,Boston Celtics,2,113,,,,,United Center
-401910223,2026-12-31T02:00Z,STATUS_HALFTIME,2,0.0,Halftime,2,Phoenix Suns,21,55,Philadelphia 76ers,20,58,,,,,Mortgage Matchup Center
-401910224,2026-12-31T02:00Z,STATUS_HALFTIME,2,0.0,Halftime,2,Utah Jazz,26,57,New York Knicks,18,67,,,,,Delta Center
-401910225,2026-12-31T03:00Z,STATUS_IN_PROGRESS,1,7:49,7:49 - 1st Quarter,2,Golden State Warriors,9,14,Houston Rockets,10,12,,,,,Chase Center
+401910220,2026-12-31T00:00Z,STATUS_FINAL,4,12:00,Final,2,Detroit Pistons,8,115,New Orleans Pelicans,3,97,,,,,Little Caesars Arena
+401910221,2026-12-31T00:30Z,STATUS_FINAL,4,12:00,Final,2,Toronto Raptors,28,113,Washington Wizards,27,100,,,,,Scotiabank Arena
+401910222,2026-12-31T01:00Z,STATUS_FINAL,4,12:00,Final,2,Chicago Bulls,4,100,Boston Celtics,2,115,,,,,United Center
+401910223,2026-12-31T02:00Z,STATUS_FINAL,4,12:00,Final,2,Phoenix Suns,21,123,Philadelphia 76ers,20,117,,,,,Mortgage Matchup Center
+401910224,2026-12-31T02:00Z,STATUS_FINAL,4,12:00,Final,2,Utah Jazz,26,111,New York Knicks,18,115,,,,,Delta Center
+401910225,2026-12-31T03:00Z,STATUS_FINAL,4,12:00,Final,2,Golden State Warriors,9,106,Houston Rockets,10,105,,,,,Chase Center
+401910226,2026-12-31T18:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 1:00 PM EST",2,Charlotte Hornets,30,0,San Antonio Spurs,24,0,SA -8.5,205.5,,,Spectrum Center
+401910227,2026-12-31T20:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 3:00 PM EST",2,Atlanta Hawks,1,0,Milwaukee Bucks,15,0,ATL -10.5,228.5,,,State Farm Arena
+401910228,2026-12-31T20:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 3:00 PM EST",2,Cleveland Cavaliers,5,0,LA Clippers,12,0,CLE -11.5,229.5,,,Rocket Arena
+401910229,2026-12-31T20:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 3:00 PM EST",2,Indiana Pacers,11,0,Orlando Magic,19,0,IND -2.5,218.5,,,Gainbridge Fieldhouse
+401910230,2026-12-31T21:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 4:00 PM EST",2,Minnesota Timberwolves,16,0,Denver Nuggets,7,0,DEN -2.5,230.5,,,Target Center
+401910231,2026-12-31T23:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 6:00 PM EST",2,Sacramento Kings,23,0,Brooklyn Nets,17,0,BKN -4.5,224.5,,,Golden 1 Center
+401910232,2027-01-01T01:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 8:00 PM EST",2,New Orleans Pelicans,3,0,Los Angeles Lakers,13,0,LAL -12.5,226.5,,,Smoothie King Center
+401910233,2027-01-01T01:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 8:00 PM EST",2,Oklahoma City Thunder,25,0,Miami Heat,14,0,OKC -2.5,228.5,,,Paycom Center
+401910234,2027-01-01T02:00Z,STATUS_SCHEDULED,0,0.0,"Thu, December 31st at 9:00 PM EST",2,Phoenix Suns,21,0,New York Knicks,18,0,NY -2.5,214.5,,,Mortgage Matchup Center
