@@ -46,7 +46,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -95,7 +95,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -149,7 +149,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -203,7 +203,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -282,7 +282,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -361,7 +361,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -420,7 +420,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -479,7 +479,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Boston Celtics": {
     "team": "Boston Celtics",
@@ -487,8 +487,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -523,7 +523,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -531,8 +531,8 @@
     "opponent": "Chicago Bulls",
     "opponent_abbr": "CHI",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -567,7 +567,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -575,8 +575,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
@@ -611,7 +611,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -619,8 +619,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Josh Giddey",
@@ -655,7 +655,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -709,7 +709,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -763,7 +763,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Phoenix Suns": {
     "team": "Phoenix Suns",
@@ -817,7 +817,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -871,7 +871,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -920,7 +920,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -969,7 +969,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -1028,7 +1028,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -1087,7 +1087,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -1146,7 +1146,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -1205,7 +1205,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -1274,7 +1274,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -1343,6 +1343,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 00:16:23"
+    "scraped_at": "2026-12-31 00:46:06"
   }
 }
