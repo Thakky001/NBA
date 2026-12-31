@@ -46,7 +46,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "NOP": {
     "team": "New Orleans Pelicans",
@@ -95,7 +95,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -149,7 +149,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -203,7 +203,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -282,7 +282,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -361,7 +361,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -420,7 +420,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -479,7 +479,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Boston Celtics": {
     "team": "Boston Celtics",
@@ -523,7 +523,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -567,7 +567,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Chicago Bulls": {
     "team": "Chicago Bulls",
@@ -611,7 +611,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "CHI": {
     "team": "Chicago Bulls",
@@ -655,7 +655,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -709,7 +709,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -763,7 +763,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Phoenix Suns": {
     "team": "Phoenix Suns",
@@ -817,7 +817,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "PHX": {
     "team": "Phoenix Suns",
@@ -871,7 +871,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "New York Knicks": {
     "team": "New York Knicks",
@@ -920,7 +920,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "NYK": {
     "team": "New York Knicks",
@@ -969,7 +969,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -1028,7 +1028,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -1087,7 +1087,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -1095,8 +1095,8 @@
     "opponent": "Golden State Warriors",
     "opponent_abbr": "GSW",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Reed Sheppard",
@@ -1121,15 +1121,10 @@
       {
         "name": "Alperen Sengun",
         "position": "C",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
-      {
-        "name": "Alperen Sengun",
-        "position": "C",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Kevin Durant",
         "position": "F",
@@ -1146,7 +1141,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -1154,8 +1149,8 @@
     "opponent": "Golden State Warriors",
     "opponent_abbr": "GSW",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Reed Sheppard",
@@ -1180,15 +1175,10 @@
       {
         "name": "Alperen Sengun",
         "position": "C",
-        "status": "Toss Up To Play"
+        "status": "Very Likely To Play"
       }
     ],
     "injuries": [
-      {
-        "name": "Alperen Sengun",
-        "position": "C",
-        "status": "Toss Up To Play"
-      },
       {
         "name": "Kevin Durant",
         "position": "F",
@@ -1205,7 +1195,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "Golden State Warriors": {
     "team": "Golden State Warriors",
@@ -1213,8 +1203,8 @@
     "opponent": "Houston Rockets",
     "opponent_abbr": "HOU",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Brandin Podziemski",
@@ -1222,7 +1212,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Will Richard",
+        "name": "Malevy Leons",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -1269,7 +1259,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   },
   "GSW": {
     "team": "Golden State Warriors",
@@ -1277,8 +1267,8 @@
     "opponent": "Houston Rockets",
     "opponent_abbr": "HOU",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Brandin Podziemski",
@@ -1286,7 +1276,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Will Richard",
+        "name": "Malevy Leons",
         "position": "SG",
         "status": "Very Likely To Play"
       },
@@ -1333,6 +1323,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2026-12-31 01:46:12"
+    "scraped_at": "2026-12-31 02:46:19"
   }
 }
