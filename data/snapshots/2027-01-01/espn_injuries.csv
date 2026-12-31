@@ -1,4 +1,5 @@
 team_name,player_name,status,detail,side,type,return_date
+Atlanta Hawks,Jock Landale,Out,Inflammation,Left,Knee,2027-01-02
 Atlanta Hawks,Mouhamed Gueye,Out,Fracture,Left,Foot,2027-01-11
 Atlanta Hawks,Aaron Wiggins,Out,Tendinitis,Left,Achilles,2027-01-07
 Atlanta Hawks,Jalen Johnson,Out,Sprain,Left,Ankle,2027-01-07
@@ -13,11 +14,11 @@ Chicago Bulls,Tobe Awaka,Day-To-Day,Sprain,Right,Shoulder,2027-01-01
 Chicago Bulls,Jalen Smith,Out,Strain,Left,Calf,2027-01-04
 Cleveland Cavaliers,Jaylon Tyson,Out,,Right,Ankle,2027-01-07
 Cleveland Cavaliers,Nae'Qwan Tomlin,Out,,,Back,2027-01-06
+Dallas Mavericks,Kyrie Irving,Out,Not Specified,Left,Knee,2027-01-02
 Dallas Mavericks,Cooper Flagg,Day-To-Day,Strain,Right,Arm,2027-01-01
-Dallas Mavericks,Dereck Lively II,Out,Surgery,Right,Foot,2027-01-01
+Dallas Mavericks,Dereck Lively II,Out,Surgery,Right,Foot,2027-01-02
 Dallas Mavericks,Tobi Lawal,Out,Pinched Nerve,Right,Ankle,2027-01-01
 Dallas Mavericks,P.J. Washington,Out,Sprain,Left,Finger,2027-01-04
-Dallas Mavericks,Kyrie Irving,Out,Not Specified,Left,Knee,2027-01-01
 Dallas Mavericks,Jett Howard,Out,Sprain,Right,Knee,2027-01-04
 Denver Nuggets,Rui Hachimura,Out,,,Illness,2027-01-02
 Denver Nuggets,Derrick Jones Jr.,Out,Strain,Right,Groin,2027-01-02
@@ -37,17 +38,15 @@ Houston Rockets,Fred VanVleet,Day-To-Day,,,Knee,2027-01-01
 Houston Rockets,Tari Eason,Day-To-Day,,Left,Thigh,2027-01-01
 Houston Rockets,Kevin Durant,Day-To-Day,,,Rest,2027-01-01
 Houston Rockets,Julian Phillips,Day-To-Day,Strain,,Hamstring,2027-01-02
-Indiana Pacers,T.J. McConnell,Day-To-Day,,Left,Hamstring,2026-12-31
+Indiana Pacers,Quenton Jackson,Out,Fracture,Left,Foot,2027-03-22
 Indiana Pacers,Tyrese Haliburton,Out,Strain,Left,Hamstring,2027-01-09
-Indiana Pacers,Quenton Jackson,Out,Fracture,,Foot,2027-03-02
 Indiana Pacers,Ben Sheppard,Out,,Left,Knee,2027-01-04
-LA Clippers,Baba Miller,Day-To-Day,,,Foot,2026-12-31
-LA Clippers,Keaton Wagler,Day-To-Day,,,Shoulder,2026-12-31
-LA Clippers,Darius Garland,Out,Sprain,Left,Ankle,2026-12-31
+LA Clippers,Baba Miller,Out,,,Foot,2027-01-01
+LA Clippers,Darius Garland,Out,,,,
 LA Clippers,Bradley Beal,Out,Inflammation,Right,Knee,2027-01-05
 LA Clippers,Jordan Miller,Out,Surgery,Left,Shoulder,2027-03-02
+Los Angeles Lakers,Walker Kessler,Day-To-Day,,,Illness,2026-12-31
 Los Angeles Lakers,Chris Manon,Day-To-Day,,Left,Knee,2027-01-03
-Los Angeles Lakers,Cameron Carr,Day-To-Day,Bruise,Right,Hip,2026-12-31
 Memphis Grizzlies,Kris Murray,Day-To-Day,Soreness,,Back,2027-01-03
 Memphis Grizzlies,Quinten Post,Out,Sprain,Left,Ankle,2027-01-05
 Memphis Grizzlies,Karim Lopez,Out,Strain,Right,Hamstring,2027-01-05
@@ -55,6 +54,7 @@ Memphis Grizzlies,Lawson Lovering,Day-To-Day,Sprain,Right,Toe,2027-01-02
 Memphis Grizzlies,Ty Jerome,Out,Strain,Right,Hamstring,2027-01-05
 Memphis Grizzlies,GG Jackson,Out,Surgery,Left,Foot,2027-01-18
 Memphis Grizzlies,Richie Saunders,Out,Surgery,Right,Knee,2027-01-18
+Miami Heat,Tim Hardaway Jr.,Day-To-Day,,,Illness,2026-12-31
 Milwaukee Bucks,Ryan Rollins,Out,,,Back,2027-01-01
 Milwaukee Bucks,Kyle Kuzma,Out,Soreness,Not Specified,Abdomen,2027-01-01
 Milwaukee Bucks,Jaime Jaquez Jr.,Out,Inflammation,Left,Ankle,2027-01-05
@@ -65,8 +65,10 @@ Minnesota Timberwolves,Jonathan Kuminga,Out,Sprain,Right,Shoulder,2027-01-27
 Minnesota Timberwolves,Joan Beringer,Out,Sprain,Left,Knee,2027-01-05
 Minnesota Timberwolves,Terrence Shannon Jr.,Out,Bruise,Left,Wrist,2027-01-05
 Minnesota Timberwolves,Anthony Edwards,Out,Surgery,Right,Knee,2027-01-18
-New Orleans Pelicans,Michael Porter Jr.,Day-To-Day,,,Illness,2026-12-31
+New Orleans Pelicans,Herbert Jones,Day-To-Day,Soreness,Right,Ankle,2026-12-31
+New Orleans Pelicans,Zion Williamson,Out,,,Back,2027-01-02
 New Orleans Pelicans,Saddiq Bey,Day-To-Day,,,Illness,2026-12-31
+New Orleans Pelicans,Michael Porter Jr.,Day-To-Day,,,Illness,2026-12-31
 New York Knicks,Miles McBride,Out,,Left,Groin,2027-01-09
 New York Knicks,Mohamed Diawara,Out,Strain,Left,Calf,2027-01-06
 New York Knicks,Tyler Nickel,Day-To-Day,,Left,Hamstring,2027-01-01
@@ -91,10 +93,9 @@ Phoenix Suns,Mark Williams,Out,Surgery,Left,Shoulder,2027-02-03
 Portland Trail Blazers,Chris Youngblood,Day-To-Day,,Right,Ankle,2026-12-31
 Portland Trail Blazers,Vit Krejci,Out,,Left,Ankle,2027-01-12
 Portland Trail Blazers,Shaedon Sharpe,Out,Surgery,Right,Knee,2027-03-02
+Sacramento Kings,De'Andre Hunter,Out,Soreness,Right,Hip,2027-01-02
 Sacramento Kings,Leaky Black,Out,Soreness,Left,Foot,2027-01-08
 Sacramento Kings,Gabe Vincent,Out,,Right,Knee,2027-01-15
-Sacramento Kings,De'Andre Hunter,Day-To-Day,Soreness,Right,Hip,2026-12-31
-Sacramento Kings,Keegan Murray,Out,,Left,Ankle,2026-12-31
 Sacramento Kings,Ben Simmons,Out,Surgery,Right,Achilles,2027-10-01
 San Antonio Spurs,Jayden Quaintance,Out,Surgery,Right,Knee,2027-01-07
 San Antonio Spurs,Keldon Johnson,Out,Strain,Right,Hamstring,2027-01-06
