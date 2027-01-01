@@ -190,7 +190,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5105837,Bruce Thornton,2,Guard,"6' 0""",229 lbs,23,0,Ohio State,10,Houston Rockets
 4432827,Oscar Tshiebwe,9,Center,"6' 8""",255 lbs,27,4,Kentucky,10,Houston Rockets
 2991230,Fred VanVleet,5,Guard,"6' 0""",197 lbs,32,11,Wichita State,10,Houston Rockets
-4431752,Kobe Brown,24,Guard,"6' 7""",250 lbs,26,4,Missouri,11,Indiana Pacers
+4431752,Kobe Brown,24,Guard,"6' 7""",250 lbs,27,4,Missouri,11,Indiana Pacers
 5157066,Johnny Furphy,12,Guard,"6' 8""",200 lbs,22,3,Kansas,11,Indiana Pacers
 4396993,Tyrese Haliburton,0,Guard,"6' 5""",185 lbs,26,7,Iowa State,11,Indiana Pacers
 4065731,Jay Huff,32,Center,"7' 1""",240 lbs,29,6,Virginia,11,Indiana Pacers
@@ -514,11 +514,11 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5142718,AJ Dybantsa,4,Forward,"6' 9""",217 lbs,19,0,BYU,27,Washington Wizards
 5174563,Kyshawn George,18,Forward,"6' 8""",200 lbs,23,3,Miami,27,Washington Wizards
 2581184,Anthony Gill,16,Forward,"6' 7""",230 lbs,34,7,Virginia,27,Washington Wizards
-6589,Draymond Green,23,Power Forward,"6' 6""",230 lbs,36,15,Michigan State,27,Washington Wizards
+6589,Draymond Green,,Power Forward,"6' 6""",230 lbs,36,15,Michigan State,27,Washington Wizards
 5238230,Tre Johnson,12,Guard,"6' 5""",190 lbs,20,2,Texas,27,Washington Wizards
 4432819,Tre Mann,1,Guard,"6' 4""",178 lbs,25,6,Florida,27,Washington Wizards
 6609,Khris Middleton,22,Forward,"6' 7""",222 lbs,35,15,Texas A&M,27,Washington Wizards
-4432171,Moses Moody,4,Guard,"6' 5""",211 lbs,24,6,Arkansas,27,Washington Wizards
+4432171,Moses Moody,,Guard,"6' 5""",211 lbs,24,6,Arkansas,27,Washington Wizards
 5105841,Felix Okpara,34,Forward,"6' 11""",237 lbs,22,0,Tennessee,27,Washington Wizards
 3102531,Kristaps Porzingis,,Center,"7' 2""",240 lbs,31,12,,27,Washington Wizards
 5144126,Will Riley,27,Guard,"6' 9""",180 lbs,20,2,Illinois,27,Washington Wizards
