@@ -13098,3 +13098,56 @@ game_id,game_date,team_id,team_name,team_abbr,athlete_id,player_name,did_not_pla
 401910231,2026-12-31T23:00Z,23,Sacramento Kings,SAC,5106058,Emanuel Sharp,False,False,True,False,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0,0.0,0.0,0.0,1.0,2.0,-4.0
 401910231,2026-12-31T23:00Z,23,Sacramento Kings,SAC,5107897,Jonathan Mogbo,False,False,True,False,4.0,2.0,1.0,2.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,-3.0
 401910231,2026-12-31T23:00Z,23,Sacramento Kings,SAC,5142620,Darius Acuff Jr.,False,False,False,True,34.0,25.0,10.0,23.0,1.0,7.0,4.0,6.0,2.0,5.0,4.0,0.0,0.0,0.0,2.0,1.0,-20.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,3155535,Kevon Looney,False,False,False,False,11.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,1.0,-1.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,3907498,Matisse Thybulle,False,False,True,True,22.0,3.0,1.0,4.0,1.0,4.0,0.0,0.0,1.0,1.0,0.0,5.0,0.0,0.0,1.0,3.0,9.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,3945274,Luka Doncic,False,False,True,True,37.0,36.0,13.0,27.0,5.0,13.0,5.0,9.0,8.0,11.0,4.0,1.0,0.0,2.0,6.0,3.0,1.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4066457,Austin Reaves,False,False,True,True,37.0,33.0,8.0,15.0,4.0,8.0,13.0,13.0,3.0,7.0,5.0,2.0,0.0,2.0,1.0,0.0,14.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4277811,Collin Sexton,False,False,False,False,9.0,4.0,2.0,4.0,0.0,2.0,0.0,0.0,4.0,0.0,2.0,1.0,0.0,2.0,2.0,5.0,-3.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4278077,Jarred Vanderbilt,False,False,False,False,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-2.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4278580,Sandro Mamukelashvili,False,False,False,False,15.0,2.0,1.0,3.0,0.0,1.0,0.0,0.0,2.0,2.0,0.0,1.0,1.0,0.0,2.0,0.0,2.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4397014,Quentin Grimes,False,False,True,False,31.0,12.0,4.0,9.0,1.0,4.0,3.0,3.0,0.0,3.0,1.0,1.0,1.0,0.0,0.0,4.0,-14.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4433137,Ziaire Williams,False,False,True,False,12.0,0.0,0.0,2.0,0.0,2.0,0.0,0.0,3.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,-19.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4592691,Jake LaRavia,False,False,False,True,28.0,16.0,6.0,11.0,2.0,5.0,2.0,2.0,4.0,1.0,1.0,0.0,2.0,0.0,4.0,2.0,21.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4683774,Bronny James,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,4868423,Jaden Hardy,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,5060631,Adou Thiero,False,False,False,False,9.0,4.0,2.0,2.0,0.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,2.0,0.0,-4.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,5105817,Carson Cooper,False,False,False,True,27.0,6.0,3.0,5.0,0.0,0.0,0.0,2.0,7.0,1.0,0.0,1.0,1.0,4.0,3.0,5.0,21.0
+401910232,2027-01-01T01:00Z,13,Los Angeles Lakers,LAL,5113969,Cameron Carr,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,3442,DeAndre Jordan,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,3907823,Terance Mann,False,False,False,False,12.0,2.0,0.0,2.0,0.0,1.0,2.0,2.0,2.0,2.0,0.0,0.0,0.0,1.0,1.0,2.0,-7.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4397136,Saddiq Bey,False,False,True,False,31.0,13.0,5.0,11.0,0.0,4.0,3.0,3.0,6.0,0.0,0.0,1.0,0.0,3.0,3.0,4.0,13.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4431675,Trendon Watford,False,False,False,True,17.0,2.0,1.0,5.0,0.0,1.0,0.0,0.0,4.0,0.0,0.0,1.0,1.0,0.0,4.0,2.0,-18.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4437244,Jalen Green,False,False,True,True,39.0,24.0,8.0,12.0,3.0,5.0,5.0,6.0,2.0,0.0,7.0,0.0,1.0,0.0,2.0,1.0,-17.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4576086,Bryce McGowens,False,False,False,True,28.0,1.0,0.0,5.0,0.0,3.0,1.0,2.0,6.0,5.0,1.0,1.0,0.0,3.0,3.0,2.0,-13.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4683634,Bennedict Mathurin,False,False,True,False,27.0,20.0,6.0,13.0,2.0,6.0,6.0,6.0,5.0,4.0,2.0,2.0,0.0,2.0,3.0,3.0,16.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4703115,Jaron Pierre Jr.,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4869780,Derik Queen,False,False,True,True,34.0,20.0,9.0,14.0,0.0,0.0,2.0,4.0,10.0,2.0,3.0,2.0,1.0,3.0,7.0,3.0,-1.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,4997538,Karlo Matkovic,False,False,False,False,4.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0,1.0,0.0,1.0,1.0,-2.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,5061589,Yves Missi,False,False,False,False,10.0,2.0,1.0,3.0,0.0,0.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,-2.0
+401910232,2027-01-01T01:00Z,3,New Orleans Pelicans,NO,5144091,Jeremiah Fears,False,False,True,True,39.0,27.0,12.0,22.0,0.0,4.0,3.0,5.0,6.0,4.0,1.0,5.0,0.0,2.0,4.0,4.0,6.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,2528210,Tim Hardaway Jr.,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,3032977,Giannis Antetokounmpo,False,False,True,True,33.0,27.0,8.0,18.0,1.0,2.0,10.0,16.0,13.0,8.0,5.0,0.0,1.0,3.0,10.0,3.0,-10.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,3059319,Andrew Wiggins,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,3064482,Bobby Portis,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,3899664,Simone Fontecchio,False,False,False,False,17.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,2.0,0.0,0.0,1.0,0.0,0.0,2.0,2.0,12.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,4066261,Bam Adebayo,False,False,True,True,37.0,18.0,7.0,17.0,2.0,5.0,2.0,2.0,6.0,3.0,1.0,0.0,0.0,0.0,6.0,3.0,3.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,4066993,Dru Smith,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,4278053,Davion Mitchell,False,False,True,True,33.0,12.0,4.0,6.0,1.0,2.0,3.0,4.0,3.0,7.0,0.0,1.0,2.0,0.0,3.0,3.0,-15.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,4278076,Nick Richards,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,4431772,Myron Gardner,False,False,False,True,26.0,11.0,4.0,8.0,3.0,6.0,0.0,0.0,7.0,0.0,3.0,0.0,1.0,4.0,3.0,5.0,-12.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,4601025,Pelle Larsson,False,False,False,False,26.0,11.0,4.0,8.0,1.0,4.0,2.0,4.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,5.0,6.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,4997528,Nikola Jovic,False,False,True,False,21.0,4.0,1.0,3.0,0.0,1.0,2.0,2.0,5.0,4.0,1.0,0.0,2.0,0.0,5.0,0.0,-2.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,5107157,Ryan Conwell,False,False,False,False,20.0,17.0,6.0,8.0,4.0,6.0,1.0,1.0,2.0,1.0,3.0,1.0,0.0,0.0,2.0,4.0,-2.0
+401910233,2027-01-01T01:00Z,14,Miami Heat,MIA,6475,Klay Thompson,False,False,True,True,26.0,9.0,3.0,6.0,3.0,6.0,0.0,1.0,1.0,1.0,1.0,0.0,1.0,0.0,1.0,2.0,-5.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,2991350,Alex Caruso,False,False,True,True,28.0,11.0,3.0,8.0,3.0,8.0,2.0,4.0,2.0,1.0,0.0,1.0,0.0,1.0,1.0,2.0,7.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,3133626,Kenrich Williams,False,False,True,False,27.0,14.0,5.0,6.0,4.0,4.0,0.0,2.0,8.0,1.0,0.0,0.0,0.0,0.0,8.0,1.0,3.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,4222252,Isaiah Hartenstein,False,False,True,True,26.0,0.0,0.0,2.0,0.0,1.0,0.0,0.0,5.0,5.0,0.0,1.0,1.0,1.0,4.0,5.0,-1.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,4278073,Shai Gilgeous-Alexander,False,False,True,True,37.0,40.0,12.0,30.0,2.0,7.0,14.0,16.0,2.0,7.0,3.0,1.0,0.0,0.0,2.0,4.0,9.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,4432185,Micah Peavy,False,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,4432823,Jaylin Williams,False,False,False,False,16.0,3.0,1.0,2.0,1.0,2.0,0.0,0.0,3.0,0.0,1.0,1.0,0.0,1.0,2.0,2.0,5.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,4683692,Cason Wallace,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,4683778,Jared McCain,False,False,True,True,35.0,24.0,8.0,16.0,6.0,11.0,2.0,2.0,6.0,3.0,0.0,0.0,0.0,0.0,6.0,1.0,9.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,4702384,Nique Clifford,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,5159925,Nikola Topic,False,False,False,False,19.0,4.0,2.0,7.0,0.0,2.0,0.0,0.0,3.0,4.0,1.0,0.0,0.0,1.0,2.0,1.0,1.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,5174983,Aday Mara,False,False,False,True,26.0,6.0,1.0,5.0,0.0,0.0,4.0,4.0,7.0,1.0,1.0,0.0,0.0,3.0,4.0,3.0,-3.0
+401910233,2027-01-01T01:00Z,25,Oklahoma City Thunder,OKC,5241364,Bennett Stirtz,False,False,False,False,25.0,12.0,5.0,8.0,2.0,4.0,0.0,0.0,1.0,2.0,1.0,1.0,0.0,0.0,1.0,2.0,-5.0

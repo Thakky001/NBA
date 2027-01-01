@@ -308,6 +308,37 @@ class TestESPNBoxscoreCollector(unittest.TestCase):
             os.path.join(self.tmp, 'espn_team_box.csv')
         ))
 
+    def test_only_final_payloads_are_cached(self):
+        collector = ESPNBoxscoreCollector(
+            raw_dir=self.tmp, max_workers=1, max_retries=1, retry_delay=0
+        )
+        progress_payload = _make_payload()
+        progress_payload['header']['competitions'][0]['status']['type'] = {
+            'name': 'STATUS_IN_PROGRESS', 'state': 'in', 'completed': False,
+        }
+        schedule = _schedule([
+            {'game_id': 'still-live', 'date': '2027-01-01T00:00Z',
+             'status': 'STATUS_FINAL', 'season_type': 2},
+            {'game_id': 'lagging-schedule', 'date': '2027-01-01T00:00Z',
+             'status': 'STATUS_IN_PROGRESS', 'season_type': 2},
+        ])
+        payloads = {
+            'still-live': progress_payload,
+            'lagging-schedule': _make_payload(),
+        }
+        with patch.object(
+            collector, '_request_summary',
+            side_effect=lambda gid: payloads[gid],
+        ):
+            result = collector.update(schedule)
+        self.assertTrue(result['updated'])
+        self.assertEqual(result['fetched_games'], 1)
+        self.assertEqual(result['not_final_games'], 1)
+        team_df = pd.read_csv(
+            os.path.join(self.tmp, 'espn_team_box.csv'), dtype={'game_id': str}
+        )
+        self.assertEqual(set(team_df['game_id']), {'lagging-schedule'})
+
     def test_traded_player_keeps_one_row_per_team(self):
         collector = ESPNBoxscoreCollector(
             raw_dir=self.tmp, max_workers=1, max_retries=1, retry_delay=0

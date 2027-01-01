@@ -107,6 +107,23 @@ class ESPNBoxscoreCollector:
         return 'cup championship' in game_note.lower()
 
     @staticmethod
+    def _is_final(payload: Dict[str, Any]) -> bool:
+        header = payload.get('header') or {}
+        competitions = header.get('competitions') or []
+        comp = competitions[0] if competitions else {}
+        status = comp.get('status') or {}
+        status_type = status.get('type') or {}
+        if isinstance(status_type, str):
+            status_type = {'name': status_type}
+        name = str(status_type.get('name') or '').upper()
+        state = str(status_type.get('state') or '').lower()
+        return bool(
+            status_type.get('completed')
+            or state == 'post'
+            or name == 'STATUS_FINAL'
+        )
+
+    @staticmethod
     def _period_from_payload(payload: Dict[str, Any]) -> int:
         header = payload.get('header') or {}
         competitions = header.get('competitions') or []
@@ -316,6 +333,8 @@ class ESPNBoxscoreCollector:
             return 'failed', game_id, None
         if self._is_cup_championship(payload):
             return 'excluded', game_id, None
+        if not self._is_final(payload):
+            return 'not_final', game_id, None
         parsed = self.parse_summary(game_id, payload, game_date)
         if parsed is None:
             return 'failed', game_id, None
@@ -339,7 +358,9 @@ class ESPNBoxscoreCollector:
         if 'game_id' not in df.columns or 'status' not in df.columns:
             return []
         status = df['status'].astype(str).str.upper()
-        mask = status.str.contains('FINAL')
+        # Include live rows too: the schedule snapshot can lag behind the
+        # summary status. _is_final() rejects anything not actually final.
+        mask = status.str.contains('FINAL|IN_PROGRESS|HALFTIME|END_PERIOD')
         if 'season_type' in df.columns:
             season_type = pd.to_numeric(df['season_type'], errors='coerce')
             mask &= (season_type == 2)
@@ -395,6 +416,7 @@ class ESPNBoxscoreCollector:
             'pending_games': len(pending),
             'fetched_games': 0,
             'failed_games': 0,
+            'not_final_games': 0,
             'excluded_games': 0,
             'updated': False,
         }
@@ -428,6 +450,8 @@ class ESPNBoxscoreCollector:
                 summary['fetched_games'] += 1
             elif status == 'excluded':
                 summary['excluded_games'] += 1
+            elif status == 'not_final':
+                summary['not_final_games'] += 1
             else:
                 summary['failed_games'] += 1
 
