@@ -29,8 +29,11 @@ def _resolve_raw_dir(raw_dir: Optional[str] = None) -> str:
         return os.path.join(base, 'data', 'raw')
 
 
-def metadata_path(raw_dir: Optional[str] = None) -> str:
-    return os.path.join(_resolve_raw_dir(raw_dir), METADATA_FILENAME)
+def metadata_path(
+    raw_dir: Optional[str] = None,
+    metadata_filename: str = METADATA_FILENAME,
+) -> str:
+    return os.path.join(_resolve_raw_dir(raw_dir), metadata_filename)
 
 
 def _parse_timestamp(value) -> Optional[pd.Timestamp]:
@@ -49,8 +52,11 @@ def _parse_timestamp(value) -> Optional[pd.Timestamp]:
     return ts
 
 
-def load_metadata(raw_dir: Optional[str] = None) -> Dict[str, str]:
-    path = metadata_path(raw_dir)
+def load_metadata(
+    raw_dir: Optional[str] = None,
+    metadata_filename: str = METADATA_FILENAME,
+) -> Dict[str, str]:
+    path = metadata_path(raw_dir, metadata_filename)
     if not os.path.exists(path):
         return {}
     try:
@@ -118,12 +124,13 @@ def record_snapshots(
     filenames: Iterable[str],
     snapshot_at=None,
     raw_dir: Optional[str] = None,
+    metadata_filename: str = METADATA_FILENAME,
 ) -> Dict[str, str]:
     """Atomically record successful live-refresh timestamps for datasets."""
     raw_dir = _resolve_raw_dir(raw_dir)
     os.makedirs(raw_dir, exist_ok=True)
 
-    entries = load_metadata(raw_dir)
+    entries = load_metadata(raw_dir, metadata_filename)
     ts = _parse_timestamp(snapshot_at) or pd.Timestamp.now(tz='UTC')
     iso = ts.isoformat().replace('+00:00', 'Z')
     for filename in filenames:
@@ -136,7 +143,7 @@ def record_snapshots(
         'updated_at': iso,
         'datasets': dict(sorted(entries.items())),
     }
-    target = metadata_path(raw_dir)
+    target = metadata_path(raw_dir, metadata_filename)
     tmp_path = target + '.tmp'
     with open(tmp_path, 'w', encoding='utf-8') as fh:
         json.dump(payload, fh, indent=2, sort_keys=True)
@@ -148,10 +155,11 @@ def record_snapshots(
 def get_snapshot_timestamp(
     filename_or_path: str,
     raw_dir: Optional[str] = None,
+    metadata_filename: str = METADATA_FILENAME,
 ) -> Optional[pd.Timestamp]:
     """Return the recorded UTC snapshot timestamp, or None when absent."""
     name = os.path.basename(str(filename_or_path))
-    entries = load_metadata(raw_dir)
+    entries = load_metadata(raw_dir, metadata_filename)
     return _parse_timestamp(entries.get(name))
 
 

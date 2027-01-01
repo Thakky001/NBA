@@ -372,6 +372,19 @@ def cmd_refresh(args):
             failed_sources.append('espn_recent_games')
             logger.warning("HEALTH refresh: espn_recent_games returned empty; cache left untouched")
 
+        # Incremental ESPN box-score backup (separate files + separate metadata;
+        # never read by v4 freshness/alert/model paths).
+        try:
+            from collectors.espn_boxscore_collector import ESPNBoxscoreCollector
+            boxscore = ESPNBoxscoreCollector()
+            box_stats = boxscore.update()
+            logger.info("ESPN boxscore backup refresh: %s", box_stats)
+        except Exception as e:
+            failed_sources.append('espn_boxscore')
+            logger.warning(
+                "ESPN boxscore backup refresh failed (primary data untouched): %s", e
+            )
+
         # SDV historical data
         logger.info("=== SportsDataverse Historical Data ===")
         try:

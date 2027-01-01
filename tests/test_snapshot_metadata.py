@@ -334,6 +334,10 @@ class TestRefreshCliAndWorkflow(unittest.TestCase):
             'data/raw/cache_snapshot_meta.json merge=snapshot-meta',
             attributes_content,
         )
+        self.assertIn(
+            'data/raw/espn_boxscore_meta.json merge=snapshot-meta',
+            attributes_content,
+        )
 
         script = os.path.join(repo_root, 'scripts', 'local_nba_refresh.ps1')
         with open(script, 'r', encoding='utf-8') as fh:
