@@ -6,6 +6,7 @@ import pandas as pd
 
 from app_helpers import (
     render_season_team_card,
+    select_derived_team_profile,
     select_season_team_profile,
 )
 from processing.feature_engineering import FeatureEngineer
@@ -208,6 +209,60 @@ class TestSeasonTeamCardRendering(unittest.TestCase):
         )
         self.assertNotIn('<script>', html)
         self.assertIn('&lt;script&gt;Away&lt;/script&gt;', html)
+
+    def test_renders_derived_espn_source_label(self):
+        derived = {
+            'off_rating': 115.2,
+            'def_rating': 108.4,
+            'net_rating': 6.8,
+            'pace': 100.3,
+            'games_played': 33,
+            'source': 'ESPN box score (derived)',
+        }
+        html = render_season_team_card(
+            'Chicago Bulls', 'Atlanta Hawks', None, None,
+            home_advanced=derived, away_advanced=derived,
+        )
+        self.assertIn('ESPN box score (derived)', html)
+        self.assertEqual(html.count('class="derived-source-tag"'), 2)
+        self.assertIn('OFF 115.2', html)
+        self.assertIn('NET +6.8', html)
+        self.assertIn('PACE 100.3', html)
+
+
+class TestDerivedTeamProfileSelection(unittest.TestCase):
+
+    def setUp(self):
+        self.df = pd.DataFrame({
+            'team': ['Chicago Bulls', 'Los Angeles Clippers'],
+            'games_played': [33, 32],
+            'off_rating': [115.2, 112.1],
+            'def_rating': [108.4, 110.3],
+            'net_rating': [6.8, 1.8],
+            'pace': [100.3, 97.4],
+            'source': ['ESPN box score (derived)', 'ESPN box score (derived)'],
+        })
+
+    def test_selects_matching_team_with_source(self):
+        profile = select_derived_team_profile('Chicago Bulls', self.df)
+        self.assertEqual(profile['source'], 'ESPN box score (derived)')
+        self.assertEqual(profile['games_played'], 33)
+        self.assertAlmostEqual(profile['net_rating'], 6.8)
+
+    def test_aliases_resolve(self):
+        profile = select_derived_team_profile('LA Clippers', self.df)
+        self.assertIsNotNone(profile)
+        self.assertAlmostEqual(profile['off_rating'], 112.1)
+
+    def test_missing_or_invalid_data_returns_none(self):
+        self.assertIsNone(select_derived_team_profile('Orlando Magic', self.df))
+        self.assertIsNone(select_derived_team_profile('Chicago Bulls', None))
+        self.assertIsNone(select_derived_team_profile('Chicago Bulls', pd.DataFrame()))
+        invalid = self.df.copy()
+        invalid.loc[0, 'pace'] = None
+        self.assertIsNone(select_derived_team_profile('Chicago Bulls', invalid))
+        invalid.loc[0, 'pace'] = 0
+        self.assertIsNone(select_derived_team_profile('Chicago Bulls', invalid))
 
 
 if __name__ == '__main__':

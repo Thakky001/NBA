@@ -385,6 +385,26 @@ def cmd_refresh(args):
                 "ESPN boxscore backup refresh failed (primary data untouched): %s", e
             )
 
+        # Derived display/backup tables + separate health check. These outputs
+        # are never read by the v4 freshness gate, kill switch or alert path.
+        try:
+            from processing.espn_derived import build_and_write
+            derived_stats = build_and_write()
+            logger.info("ESPN derived stats refresh: %s", derived_stats)
+        except Exception as e:
+            failed_sources.append('espn_derived')
+            logger.warning(
+                "ESPN derived stats refresh failed (primary data untouched): %s", e
+            )
+        try:
+            from processing.espn_derived import log_backup_health
+            log_backup_health(log=logger)
+        except Exception as e:
+            failed_sources.append('espn_derived_health')
+            logger.warning(
+                "ESPN derived health check failed (primary data untouched): %s", e
+            )
+
         # SDV historical data
         logger.info("=== SportsDataverse Historical Data ===")
         try:

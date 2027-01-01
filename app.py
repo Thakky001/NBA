@@ -122,6 +122,7 @@ from app_helpers import (
     format_and_sort_starters,
     get_player_stats_and_injuries_map as _load_player_stats_and_injuries_map,
     render_season_team_card,
+    select_derived_team_profile,
     select_season_team_profile,
 )
 
@@ -1335,6 +1336,36 @@ st.markdown("""
         background: rgba(148, 163, 184, 0.1);
         color: #CBD5E1;
         border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .team-source-label {
+        font-size: 0.66rem;
+        color: #94A3B8;
+        line-height: 1.2;
+    }
+    .team-source-label.muted {
+        color: #64748B;
+    }
+    .team-derived-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        align-items: center;
+        font-size: 0.68rem;
+        font-family: var(--quant-font-mono);
+        color: #CBD5E1;
+    }
+    .team-form-card.home .team-derived-stats {
+        justify-content: flex-end;
+    }
+    .derived-source-tag {
+        font-family: inherit;
+        font-size: 0.62rem;
+        color: #94A3B8;
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 4px;
+        padding: 1px 4px;
+        white-space: nowrap;
     }
     .team-form-vs-badge {
         font-size: 0.7rem;
@@ -2811,6 +2842,18 @@ def get_cached_standings():
         logger.warning(f"Could not load ESPN standings for team card: {exc}")
         return pd.DataFrame()
 
+@st.cache_data(ttl=300)
+def get_cached_derived_team_stats():
+    """Load display-only derived ESPN box-score team stats (5-minute cache)."""
+    path = os.path.join('data', 'derived', 'espn_team_season.csv')
+    try:
+        if not os.path.exists(path):
+            return pd.DataFrame()
+        return pd.read_csv(path)
+    except Exception as exc:
+        logger.warning(f"Could not load derived ESPN team stats: {exc}")
+        return pd.DataFrame()
+
 @st.cache_data(ttl=10)
 def get_cached_line_movement(game_id: str):
     """Fetch line movement with 10-second caching for real-time live odds."""
@@ -2903,6 +2946,7 @@ def render_game_slate(selected_date, is_live_refresh):
                 return abbr.strip().lower() == full_name.strip().lower()
 
             standings_df = get_cached_standings()
+            derived_team_df = get_cached_derived_team_stats()
             for _, game in scoreboard.iterrows():
                 raw_home = game.get('home_team', 'Unknown')
                 raw_away = game.get('away_team', 'Unknown')
@@ -2976,6 +3020,12 @@ def render_game_slate(selected_date, is_live_refresh):
                 )
                 away_season_profile = select_season_team_profile(
                     away, away_logs_season, standings_df
+                )
+                home_derived_profile = select_derived_team_profile(
+                    home, derived_team_df
+                )
+                away_derived_profile = select_derived_team_profile(
+                    away, derived_team_df
                 )
             
                 sp_feat = (analysis.get('spread') or {}).get('features') or {}
@@ -3054,6 +3104,8 @@ def render_game_slate(selected_date, is_live_refresh):
                         away_team=away,
                         home_profile=home_season_profile,
                         away_profile=away_season_profile,
+                        home_advanced=home_derived_profile,
+                        away_advanced=away_derived_profile,
                     ))
 
                     # --- INJURY REPORT CARD ---

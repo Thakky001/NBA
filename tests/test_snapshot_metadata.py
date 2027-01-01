@@ -315,6 +315,7 @@ class TestRefreshCliAndWorkflow(unittest.TestCase):
         with open(workflow, 'r', encoding='utf-8') as fh:
             content = fh.read()
         self.assertIn('python main.py refresh --skip-advanced-stats', content)
+        self.assertIn('git add data/raw/ data/derived/', content)
         self.assertIn('pushed=0', content)
         self.assertIn('git pull --rebase --autostash origin main', content)
 

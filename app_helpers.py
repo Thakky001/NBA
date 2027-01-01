@@ -257,11 +257,85 @@ def _season_profile_chips(profile: Optional[dict]) -> str:
     )
 
 
+def _season_source_label(profile: Optional[dict]) -> str:
+    if profile and profile.get('source'):
+        return (
+            '<div class="team-source-label">ที่มา: '
+            f'{html.escape(str(profile["source"]))}</div>'
+        )
+    return '<div class="team-source-label muted">ที่มา: —</div>'
+
+
+def select_derived_team_profile(
+    team: str,
+    derived_team_df: Optional[pd.DataFrame],
+) -> Optional[dict]:
+    """Build a display-only advanced-profile row from derived ESPN box stats."""
+    if derived_team_df is None or derived_team_df.empty:
+        return None
+    if 'team' not in derived_team_df.columns:
+        return None
+    norm_team = normalize_team_name(team) or str(team).strip()
+    match = derived_team_df[
+        derived_team_df['team'].apply(
+            lambda name: (normalize_team_name(name) or str(name).strip()) == norm_team
+            if pd.notna(name) else False
+        )
+    ]
+    if match.empty:
+        return None
+    row = match.iloc[0]
+
+    def _num(key: str, positive: bool = False) -> Optional[float]:
+        try:
+            value = float(row.get(key))
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(value):
+            return None
+        if positive and value <= 0:
+            return None
+        return value
+
+    off_rating = _num('off_rating', positive=True)
+    def_rating = _num('def_rating', positive=True)
+    net_rating = _num('net_rating')
+    pace = _num('pace', positive=True)
+    if None in (off_rating, def_rating, net_rating, pace):
+        return None
+    games_played = int(round(_num('games_played') or 0))
+    return {
+        'off_rating': off_rating,
+        'def_rating': def_rating,
+        'net_rating': net_rating,
+        'pace': pace,
+        'games_played': games_played,
+        'source': str(row.get('source') or 'ESPN box score (derived)'),
+    }
+
+
+def _derived_advanced_line(profile: Optional[dict]) -> str:
+    if not profile:
+        return ''
+    source = html.escape(str(profile.get('source') or 'ESPN box score (derived)'))
+    return (
+        f'<div class="team-derived-stats" title="ที่มา: {source}">'
+        f'<span>OFF {float(profile["off_rating"]):.1f}</span>'
+        f'<span>DEF {float(profile["def_rating"]):.1f}</span>'
+        f'<span>NET {float(profile["net_rating"]):+.1f}</span>'
+        f'<span>PACE {float(profile["pace"]):.1f}</span>'
+        f'<span class="derived-source-tag">ที่มา: {source}</span>'
+        '</div>'
+    )
+
+
 def render_season_team_card(
     home_team: str,
     away_team: str,
     home_profile: Optional[dict],
     away_profile: Optional[dict],
+    home_advanced: Optional[dict] = None,
+    away_advanced: Optional[dict] = None,
 ) -> str:
     """Render the head-to-head full-season team summary card."""
     def _title(profile: Optional[dict]) -> str:
@@ -277,6 +351,8 @@ def render_season_team_card(
                 <span class="team-name-label">{html.escape(str(away_team))}</span>
             </div>
             <div class="team-stat-badges">{_season_profile_chips(away_profile)}</div>
+            {_season_source_label(away_profile)}
+            {_derived_advanced_line(away_advanced)}
         </div>
         <div class="team-form-vs-badge">VS</div>
         <div class="team-form-card home"{_title(home_profile)}>
@@ -285,6 +361,8 @@ def render_season_team_card(
                 <span class="team-role-tag home">เหย้า</span>
             </div>
             <div class="team-stat-badges">{_season_profile_chips(home_profile)}</div>
+            {_season_source_label(home_profile)}
+            {_derived_advanced_line(home_advanced)}
         </div>
     </div>
     """
