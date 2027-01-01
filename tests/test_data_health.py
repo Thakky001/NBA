@@ -146,6 +146,37 @@ class TestCacheHealth(unittest.TestCase):
         self.assertTrue(info['timestamp_missing'])
         self.assertIsNone(info['age_hours'])
 
+    def test_default_stat_snapshot_threshold_is_72h(self):
+        for name in (
+            'espn_recent_games.csv',
+            'nba_api_advanced.csv',
+            'nba_api_players.csv',
+            'nba_api_game_logs.csv',
+            'nba_api_four_factors.csv',
+        ):
+            self.assertEqual(CACHE_MAX_AGE_HOURS[name], 72.0)
+
+        name = 'nba_api_advanced.csv'
+        path = os.path.join(self.tmp, name)
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write('x')
+        now = datetime.now(timezone.utc)
+        record_snapshots(
+            [name],
+            snapshot_at=now - timedelta(hours=48),
+            raw_dir=self.tmp,
+        )
+        report = measure_cache_health(raw_dir=self.tmp, now=now)
+        self.assertFalse(report[name]['stale'])
+
+        record_snapshots(
+            [name],
+            snapshot_at=now - timedelta(hours=73),
+            raw_dir=self.tmp,
+        )
+        report = measure_cache_health(raw_dir=self.tmp, now=now)
+        self.assertTrue(report[name]['stale'])
+
     def test_log_cache_health_warns_on_stale_and_missing(self):
         stale_name = next(iter(CACHE_MAX_AGE_HOURS))
         stale_path = os.path.join(self.tmp, stale_name)

@@ -909,7 +909,7 @@ class FeatureEngineer:
 
         return issues
 
-    def is_data_fresh(self, as_of: Optional[str] = None, max_stale_hours: float = 36.0) -> Tuple[bool, str]:
+    def is_data_fresh(self, as_of: Optional[str] = None, max_stale_hours: float = 72.0) -> Tuple[bool, str]:
         """Check if game logs, advanced stats and player stats are fresh.
 
         In the regular season, NBA games are played almost daily. If data has

@@ -373,7 +373,9 @@ class TestScheduleAwareFreshness(unittest.TestCase):
             '2026-12-10', '2026-12-11',
         }
         fe = FeatureEngineer(self._logs(), scheduled_dates=scheduled)
-        fresh, reason = fe.is_data_fresh(as_of='2026-12-11T02:45:00Z')
+        fresh, reason = fe.is_data_fresh(
+            as_of='2026-12-11T02:45:00Z', max_stale_hours=36.0
+        )
         self.assertTrue(fresh, reason)
         self.assertIn('no scheduled games', reason)
 
@@ -381,13 +383,17 @@ class TestScheduleAwareFreshness(unittest.TestCase):
         # Dec 9 US did have games but the log stops at the Dec 8 slate.
         scheduled = {'2026-12-08', '2026-12-09', '2026-12-10'}
         fe = FeatureEngineer(self._logs('2026-12-09T02:30Z'), scheduled_dates=scheduled)
-        fresh, reason = fe.is_data_fresh(as_of='2026-12-11T02:45:00Z')
+        fresh, reason = fe.is_data_fresh(
+            as_of='2026-12-11T02:45:00Z', max_stale_hours=36.0
+        )
         self.assertFalse(fresh)
         self.assertIn('scheduled game day', reason)
 
     def test_without_calendar_keeps_wall_clock_threshold(self):
         fe = FeatureEngineer(self._logs())
-        fresh, reason = fe.is_data_fresh(as_of='2026-12-11T02:45:00Z')
+        fresh, reason = fe.is_data_fresh(
+            as_of='2026-12-11T02:45:00Z', max_stale_hours=36.0
+        )
         self.assertFalse(fresh)
         self.assertIn('threshold', reason)
 
@@ -401,12 +407,16 @@ class TestScheduleAwareFreshness(unittest.TestCase):
         )
         # 37h after the slate evening, but still US Dec 25 and no game day
         # between Dec 23 and Dec 25 is missing.
-        fresh, reason = fe.is_data_fresh(as_of='2026-12-25T13:00:00Z')
+        fresh, reason = fe.is_data_fresh(
+            as_of='2026-12-25T13:00:00Z', max_stale_hours=36.0
+        )
         self.assertTrue(fresh, reason)
         self.assertIn('no scheduled games', reason)
 
         # Once the US slate rolls to Dec 26, the missing Dec 25 slate is stale.
-        fresh_late, reason_late = fe.is_data_fresh(as_of='2026-12-26T13:00:00Z')
+        fresh_late, reason_late = fe.is_data_fresh(
+            as_of='2026-12-26T13:00:00Z', max_stale_hours=36.0
+        )
         self.assertFalse(fresh_late)
         self.assertIn('2026-12-25', reason_late)
 
@@ -550,6 +560,24 @@ class TestAuxiliaryDataFreshness(unittest.TestCase):
         fe = FeatureEngineer(self._logs(), team_advanced=advanced)
         fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
         self.assertTrue(fresh, reason)
+
+    def test_default_freshness_threshold_is_72h(self):
+        advanced = pd.DataFrame({
+            'team': ['Boston Celtics', 'Miami Heat'],
+            'GP': [1, 1],
+            'pace': [99.0, 100.0],
+            'net_rating': [1.0, -1.0],
+            'snapshot_at': [pd.Timestamp('2026-12-21T12:00:00Z')] * 2,
+        })
+        fe = FeatureEngineer(self._logs(), team_advanced=advanced)
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
+        self.assertTrue(fresh, reason)
+
+        advanced['snapshot_at'] = pd.Timestamp('2026-12-20T11:00:00Z')
+        fe = FeatureEngineer(self._logs(), team_advanced=advanced)
+        fresh, reason = fe.is_data_fresh(as_of='2026-12-23T12:00:00Z')
+        self.assertFalse(fresh)
+        self.assertIn('threshold: 72.0h', reason)
 
     def test_stale_player_snapshot_and_gp_lag_are_not_fresh(self):
         from types import SimpleNamespace

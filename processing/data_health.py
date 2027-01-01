@@ -14,14 +14,14 @@ from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
-# Cache age warnings (hours). The statistical snapshots mirror the 36h
-# freshness gate in FeatureEngineer; lineups/odds change faster.
+# Cache age warnings (hours). The statistical snapshots mirror the 72h
+# freshness gate in FeatureEngineer; injuries/lineups/odds change faster.
 CACHE_MAX_AGE_HOURS = {
-    'espn_recent_games.csv': 36.0,
-    'nba_api_advanced.csv': 36.0,
-    'nba_api_players.csv': 36.0,
-    'nba_api_game_logs.csv': 36.0,
-    'nba_api_four_factors.csv': 36.0,
+    'espn_recent_games.csv': 72.0,
+    'nba_api_advanced.csv': 72.0,
+    'nba_api_players.csv': 72.0,
+    'nba_api_game_logs.csv': 72.0,
+    'nba_api_four_factors.csv': 72.0,
     'espn_injuries.csv': 36.0,
     'rotowire_lineups.json': 24.0,
     'espn_closing_lines.csv': 168.0,
