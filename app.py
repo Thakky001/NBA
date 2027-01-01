@@ -116,15 +116,30 @@ from collectors.odds_collector import OddsCollector
 from processing.feature_engineering import FeatureEngineer
 from analysis.trend_analyzer import TrendAnalyzer
 from processing.player_rating import normalize_name
-from app_helpers import (
-    POS_ORDER,
-    fetch_game_odds_compat,
-    format_and_sort_starters,
-    get_player_stats_and_injuries_map as _load_player_stats_and_injuries_map,
-    render_season_team_card,
-    select_derived_team_profile,
-    select_season_team_profile,
-)
+try:
+    from app_helpers import (
+        POS_ORDER,
+        fetch_game_odds_compat,
+        format_and_sort_starters,
+        get_player_stats_and_injuries_map as _load_player_stats_and_injuries_map,
+        render_season_team_card,
+        select_derived_team_profile,
+        select_season_team_profile,
+    )
+except ImportError:
+    # Streamlit Cloud can keep the previous app_helpers module alive after a
+    # push, which raises ImportError for newly added helpers. Reload once from
+    # the new checkout instead of failing the whole app on startup.
+    sys.modules.pop('app_helpers', None)
+    from app_helpers import (
+        POS_ORDER,
+        fetch_game_odds_compat,
+        format_and_sort_starters,
+        get_player_stats_and_injuries_map as _load_player_stats_and_injuries_map,
+        render_season_team_card,
+        select_derived_team_profile,
+        select_season_team_profile,
+    )
 
 # Streamlit Cloud can keep an imported module alive across a code push. The
 # previous OddsCollector.get_game_odds(home, away) had no ``game_id`` kwarg, so

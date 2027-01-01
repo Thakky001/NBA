@@ -70,6 +70,15 @@ class TestAppImportIsolation(unittest.TestCase):
             )
         self.assertEqual(result[0]['status_code'], 'OK')
 
+    def test_app_reloads_stale_app_helpers_after_deploy(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, 'app.py'), 'r', encoding='utf-8') as fh:
+            content = fh.read()
+        self.assertIn("sys.modules.pop('app_helpers', None)", content)
+        self.assertGreaterEqual(
+            content.count('select_derived_team_profile'), 3
+        )
+
     def test_fresh_interpreter_import_of_helpers_leaves_injuries_untouched(self):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         injuries_path = os.path.join(root, 'data', 'raw', 'espn_injuries.csv')
