@@ -573,8 +573,18 @@ game_id,date,status,period,clock,clock_detail,season_type,home_team,home_id,home
 401910233,2027-01-01T01:00Z,STATUS_FINAL,4,0.0,Final,2,Oklahoma City Thunder,25,114,Miami Heat,14,109,,,,,Paycom Center
 401910234,2027-01-01T02:00Z,STATUS_FINAL,4,0.0,Final,2,Phoenix Suns,21,121,New York Knicks,18,102,,,,,Mortgage Matchup Center
 401910235,2027-01-01T22:00Z,STATUS_FINAL,4,12:00,Final,2,Washington Wizards,27,101,San Antonio Spurs,24,120,,,,,Capital One Arena
-401910236,2027-01-02T00:30Z,STATUS_IN_PROGRESS,4,45.6,45.6 - 4th Quarter,2,Detroit Pistons,8,119,Orlando Magic,19,104,,,,,Little Caesars Arena
-401910237,2027-01-02T00:30Z,STATUS_FINAL,4,0.0,Final,2,Toronto Raptors,28,130,LA Clippers,12,95,,,,,Scotiabank Arena
-401910238,2027-01-02T01:00Z,STATUS_IN_PROGRESS,4,8:09,8:09 - 4th Quarter,2,Milwaukee Bucks,15,83,Philadelphia 76ers,20,91,,,,,Fiserv Forum
-401910239,2027-01-02T01:30Z,STATUS_IN_PROGRESS,3,8:03,8:03 - 3rd Quarter,2,Houston Rockets,10,56,Dallas Mavericks,6,74,,,,,Toyota Center (Houston)
-401910240,2027-01-02T02:30Z,STATUS_IN_PROGRESS,1,2:04,2:04 - 1st Quarter,2,Utah Jazz,26,22,Boston Celtics,2,27,,,,,Delta Center
+401910236,2027-01-02T00:30Z,STATUS_FINAL,4,12:00,Final,2,Detroit Pistons,8,119,Orlando Magic,19,104,,,,,Little Caesars Arena
+401910237,2027-01-02T00:30Z,STATUS_FINAL,4,12:00,Final,2,Toronto Raptors,28,130,LA Clippers,12,95,,,,,Scotiabank Arena
+401910238,2027-01-02T01:00Z,STATUS_FINAL,4,12:00,Final,2,Milwaukee Bucks,15,101,Philadelphia 76ers,20,113,,,,,Fiserv Forum
+401910239,2027-01-02T01:30Z,STATUS_FINAL,4,12:00,Final,2,Houston Rockets,10,104,Dallas Mavericks,6,114,,,,,Toyota Center (Houston)
+401910240,2027-01-02T02:30Z,STATUS_FINAL,4,12:00,Final,2,Utah Jazz,26,107,Boston Celtics,2,121,,,,,Delta Center
+401910241,2027-01-02T18:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 1:00 PM EST",2,Charlotte Hornets,30,0,Cleveland Cavaliers,5,0,CLE -2.5,217.5,,,Spectrum Center
+401910242,2027-01-02T22:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 5:00 PM EST",2,Denver Nuggets,7,0,New York Knicks,18,0,DEN -4.5,225.5,,,Ball Arena
+401910243,2027-01-03T00:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 7:00 PM EST",2,Indiana Pacers,11,0,Minnesota Timberwolves,16,0,MIN -2.5,227.5,,,Gainbridge Fieldhouse
+401910244,2027-01-03T00:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 7:00 PM EST",2,New Orleans Pelicans,3,0,Miami Heat,14,0,MIA -7.5,231.5,,,Smoothie King Center
+401910245,2027-01-03T00:30Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 7:30 PM EST",2,Atlanta Hawks,1,0,Dallas Mavericks,6,0,ATL -6.5,224.5,,,State Farm Arena
+401910246,2027-01-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 8:00 PM EST",2,Chicago Bulls,4,0,Los Angeles Lakers,13,0,LAL -7.5,231.5,,,United Center
+401910247,2027-01-03T01:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 8:00 PM EST",2,Oklahoma City Thunder,25,0,Utah Jazz,26,0,OKC -12.5,229.5,,,Paycom Center
+401910248,2027-01-03T01:30Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 8:30 PM EST",2,Golden State Warriors,9,0,Brooklyn Nets,17,0,GS -7.5,225.5,,,Chase Center
+401910249,2027-01-03T02:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 9:00 PM EST",2,Phoenix Suns,21,0,Sacramento Kings,23,0,PHX -13.5,225.5,,,Mortgage Matchup Center
+401910250,2027-01-03T03:00Z,STATUS_SCHEDULED,0,0.0,"Sat, January 2nd at 10:00 PM EST",2,Portland Trail Blazers,22,0,Boston Celtics,2,0,BOS -1.5,222.5,,,Moda Center

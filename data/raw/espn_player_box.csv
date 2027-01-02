@@ -13176,6 +13176,8 @@ game_id,game_date,team_id,team_name,team_abbr,athlete_id,player_name,did_not_pla
 401910234,2027-01-01T02:00Z,21,Phoenix Suns,PHX,4888725,Ryan Dunn,False,False,False,True,17.0,9.0,4.0,6.0,1.0,1.0,0.0,1.0,6.0,0.0,0.0,0.0,0.0,3.0,3.0,4.0,-1.0
 401910234,2027-01-01T02:00Z,21,Phoenix Suns,PHX,5105977,Rasheer Fleming,False,False,True,False,8.0,5.0,2.0,3.0,1.0,2.0,0.0,0.0,3.0,0.0,2.0,0.0,0.0,1.0,2.0,2.0,1.0
 401910234,2027-01-01T02:00Z,21,Phoenix Suns,PHX,5203685,Khaman Maluach,False,False,False,True,14.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,5.0,2.0,2.0,0.0,1.0,2.0,3.0,4.0,-5.0
+401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,6440,Tobias Harris,False,False,False,False,18.0,18.0,7.0,12.0,2.0,5.0,2.0,2.0,2.0,2.0,1.0,1.0,0.0,1.0,1.0,2.0,11.0
+401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,6578,Harrison Barnes,False,False,True,False,20.0,7.0,1.0,6.0,0.0,4.0,5.0,5.0,1.0,1.0,2.0,1.0,0.0,1.0,0.0,0.0,-3.0
 401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,3064560,Luke Kornet,False,False,False,False,13.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0,0.0,2.0,0.0,2.0,1.0,6.0
 401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,3134916,Jordan McLaughlin,False,False,False,False,19.0,4.0,2.0,4.0,0.0,1.0,0.0,0.0,4.0,4.0,2.0,1.0,0.0,1.0,3.0,2.0,4.0
 401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,4395630,Devin Vassell,False,False,False,True,28.0,19.0,7.0,10.0,3.0,5.0,2.0,4.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,20.0
@@ -13186,8 +13188,7 @@ game_id,game_date,team_id,team_name,team_abbr,athlete_id,player_name,did_not_pla
 401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,5105337,Maliq Brown,False,False,True,False,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,-7.0
 401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,5105809,Tarris Reed Jr.,False,False,True,False,7.0,2.0,1.0,4.0,0.0,0.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,2.0,2.0,0.0,-9.0
 401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,5107968,Ja'Kobi Gillespie,False,False,True,True,31.0,10.0,4.0,5.0,2.0,3.0,0.0,0.0,4.0,2.0,0.0,1.0,0.0,1.0,3.0,1.0,16.0
-401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,6440,Tobias Harris,False,False,False,False,18.0,18.0,7.0,12.0,2.0,5.0,2.0,2.0,2.0,2.0,1.0,1.0,0.0,1.0,1.0,2.0,11.0
-401910235,2027-01-01T22:00Z,24,San Antonio Spurs,SA,6578,Harrison Barnes,False,False,True,False,20.0,7.0,1.0,6.0,0.0,4.0,5.0,5.0,1.0,1.0,2.0,1.0,0.0,1.0,0.0,0.0,-3.0
+401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,6609,Khris Middleton,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,4277905,Trae Young,False,False,False,True,33.0,14.0,5.0,15.0,1.0,9.0,3.0,3.0,3.0,8.0,4.0,2.0,0.0,0.0,3.0,4.0,-23.0
 401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,4278129,Deandre Ayton,False,False,False,False,20.0,4.0,2.0,3.0,0.0,0.0,0.0,0.0,8.0,2.0,0.0,0.0,0.0,2.0,6.0,2.0,7.0
 401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,4432819,Tre Mann,False,False,True,False,22.0,0.0,0.0,6.0,0.0,3.0,0.0,0.0,1.0,3.0,0.0,0.0,0.0,0.0,1.0,2.0,0.0
@@ -13199,9 +13200,33 @@ game_id,game_date,team_id,team_name,team_abbr,athlete_id,player_name,did_not_pla
 401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,5160992,Alex Sarr,False,False,False,True,26.0,2.0,1.0,4.0,0.0,1.0,0.0,0.0,4.0,1.0,2.0,2.0,1.0,2.0,2.0,2.0,-29.0
 401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,5174563,Kyshawn George,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,5238230,Tre Johnson,False,False,True,False,29.0,21.0,8.0,13.0,4.0,5.0,1.0,1.0,2.0,2.0,1.0,0.0,0.0,0.0,2.0,1.0,-14.0
-401910235,2027-01-01T22:00Z,27,Washington Wizards,WSH,6609,Khris Middleton,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-401910237,2027-01-02T00:30Z,12,LA Clippers,LAC,3064290,Aaron Gordon,False,False,False,True,20.0,9.0,2.0,4.0,0.0,2.0,5.0,6.0,9.0,2.0,2.0,0.0,0.0,1.0,8.0,1.0,-12.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,3133635,Jevon Carter,False,False,True,False,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,-6.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4066320,Desmond Bane,False,False,False,True,31.0,20.0,6.0,16.0,1.0,9.0,7.0,9.0,7.0,3.0,4.0,0.0,0.0,0.0,7.0,5.0,-10.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4277847,Wendell Carter Jr.,False,False,False,True,35.0,20.0,7.0,12.0,4.0,6.0,2.0,2.0,6.0,3.0,1.0,0.0,2.0,2.0,4.0,5.0,-14.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4278572,Jamal Cain,False,False,True,False,13.0,4.0,2.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,-12.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4397140,Kevin Porter Jr.,False,False,False,False,29.0,20.0,7.0,13.0,4.0,5.0,2.0,6.0,2.0,5.0,2.0,3.0,0.0,1.0,1.0,5.0,10.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4397204,Colin Castleton,False,False,True,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4432165,Jalen Suggs,False,False,False,True,24.0,12.0,3.0,9.0,2.0,4.0,4.0,4.0,4.0,6.0,2.0,0.0,0.0,2.0,2.0,1.0,-13.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4593034,Alex Morales,False,False,True,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4702382,Tristan da Silva,False,False,False,True,34.0,7.0,3.0,8.0,1.0,5.0,0.0,0.0,3.0,2.0,1.0,1.0,1.0,1.0,2.0,1.0,-17.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,4712849,Anthony Black,False,False,False,False,34.0,6.0,2.0,9.0,1.0,5.0,1.0,1.0,6.0,4.0,0.0,0.0,0.0,1.0,5.0,0.0,-1.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,5239561,Jase Richardson,False,False,True,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910236,2027-01-02T00:30Z,19,Orlando Magic,ORL,6478,Nikola Vucevic,False,False,False,True,27.0,15.0,6.0,10.0,1.0,3.0,2.0,2.0,6.0,4.0,0.0,0.0,0.0,0.0,6.0,2.0,-12.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,2596112,Javonte Green,False,False,False,False,7.0,3.0,1.0,1.0,1.0,1.0,0.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,2.0,2.0,3.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,3157465,Duncan Robinson,False,False,False,True,29.0,10.0,4.0,13.0,2.0,7.0,0.0,0.0,4.0,3.0,1.0,0.0,0.0,1.0,3.0,4.0,8.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4066372,Kevin Huerter,False,False,False,False,29.0,14.0,6.0,9.0,1.0,2.0,1.0,1.0,1.0,5.0,0.0,0.0,0.0,0.0,1.0,1.0,21.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4278562,Paul Reed,False,False,False,False,6.0,2.0,1.0,2.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,2.0,6.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4395702,Isaiah Joe,False,False,False,True,28.0,14.0,4.0,9.0,1.0,5.0,5.0,5.0,6.0,6.0,1.0,1.0,0.0,0.0,6.0,3.0,1.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4397882,Tolu Smith,False,False,True,False,23.0,5.0,2.0,5.0,0.0,0.0,1.0,2.0,8.0,0.0,0.0,1.0,0.0,3.0,5.0,2.0,-1.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4433621,Jalen Duren,False,False,False,True,17.0,13.0,6.0,11.0,0.0,0.0,1.0,2.0,7.0,3.0,1.0,0.0,4.0,2.0,5.0,3.0,8.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4683771,Ronald Holland II,False,False,True,False,19.0,11.0,4.0,8.0,2.0,3.0,1.0,2.0,3.0,6.0,1.0,1.0,0.0,0.0,3.0,0.0,11.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4684742,Ausar Thompson,False,False,False,True,31.0,14.0,6.0,8.0,0.0,0.0,2.0,4.0,10.0,6.0,1.0,1.0,1.0,5.0,5.0,1.0,1.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,4700852,Chaz Lanier,False,False,True,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,5107199,Daniss Jenkins,False,False,False,True,34.0,25.0,10.0,16.0,5.0,9.0,0.0,0.0,2.0,3.0,1.0,0.0,0.0,0.0,2.0,1.0,25.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,5107818,Isaac Jones,False,False,True,False,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910236,2027-01-02T00:30Z,8,Detroit Pistons,DET,5258459,Ebuka Okorie,False,False,True,False,15.0,8.0,3.0,8.0,0.0,1.0,2.0,2.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,2.0,-8.0
 401910237,2027-01-02T00:30Z,12,LA Clippers,LAC,3448,Brook Lopez,False,False,False,True,20.0,0.0,0.0,3.0,0.0,3.0,0.0,0.0,1.0,5.0,2.0,0.0,0.0,0.0,1.0,0.0,-12.0
+401910237,2027-01-02T00:30Z,12,LA Clippers,LAC,3064290,Aaron Gordon,False,False,False,True,20.0,9.0,2.0,4.0,0.0,2.0,5.0,6.0,9.0,2.0,2.0,0.0,0.0,1.0,8.0,1.0,-12.0
 401910237,2027-01-02T00:30Z,12,LA Clippers,LAC,3913176,Brandon Ingram,False,False,False,True,21.0,8.0,4.0,8.0,0.0,1.0,0.0,1.0,2.0,0.0,3.0,1.0,0.0,0.0,2.0,0.0,-21.0
 401910237,2027-01-02T00:30Z,12,LA Clippers,LAC,4065778,Max Strus,False,False,False,False,27.0,9.0,4.0,12.0,1.0,6.0,0.0,0.0,7.0,4.0,3.0,0.0,0.0,1.0,6.0,1.0,-11.0
 401910237,2027-01-02T00:30Z,12,LA Clippers,LAC,4398390,Jalen Pickett,False,False,False,False,12.0,11.0,4.0,6.0,3.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,-17.0
@@ -13224,3 +13249,80 @@ game_id,game_date,team_id,team_name,team_abbr,athlete_id,player_name,did_not_pla
 401910237,2027-01-02T00:30Z,28,Toronto Raptors,TOR,4702656,Alijah Martin,False,False,True,False,20.0,9.0,3.0,3.0,2.0,2.0,1.0,1.0,3.0,2.0,0.0,1.0,1.0,1.0,2.0,1.0,23.0
 401910237,2027-01-02T00:30Z,28,Toronto Raptors,TOR,5093267,Collin Murray-Boyles,False,False,False,True,29.0,28.0,11.0,15.0,2.0,2.0,4.0,4.0,5.0,2.0,0.0,8.0,0.0,1.0,4.0,3.0,30.0
 401910237,2027-01-02T00:30Z,28,Toronto Raptors,TOR,5149115,Allen Graves,False,False,False,True,31.0,8.0,3.0,15.0,1.0,8.0,1.0,1.0,14.0,4.0,0.0,1.0,0.0,4.0,10.0,1.0,20.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,2991043,Caris LeVert,False,False,False,False,7.0,0.0,0.0,4.0,0.0,1.0,0.0,0.0,2.0,1.0,1.0,0.0,0.0,1.0,1.0,0.0,-9.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,4277922,Jericho Sims,False,False,False,False,15.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,2.0,0.0,1.0,0.0,2.0,2.0,4.0,-10.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,4395725,Tyler Herro,False,False,True,True,37.0,35.0,13.0,19.0,6.0,9.0,3.0,4.0,4.0,1.0,3.0,0.0,0.0,0.0,4.0,1.0,-6.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,4397114,Cormac Ryan,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,4397233,Pete Nance,False,False,False,False,9.0,2.0,1.0,3.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,-10.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,4397475,AJ Green,False,False,True,True,36.0,12.0,4.0,12.0,3.0,11.0,1.0,1.0,2.0,4.0,1.0,1.0,0.0,0.0,2.0,3.0,-7.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,4997526,Ousmane Dieng,False,False,False,False,24.0,7.0,3.0,7.0,1.0,4.0,0.0,0.0,4.0,3.0,2.0,0.0,1.0,2.0,2.0,1.0,-4.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,5082206,Brayden Burries,False,False,True,True,36.0,8.0,2.0,10.0,0.0,5.0,4.0,7.0,9.0,2.0,1.0,2.0,0.0,3.0,6.0,1.0,-17.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,5105623,Kel'el Ware,False,False,True,True,29.0,17.0,7.0,14.0,1.0,4.0,2.0,2.0,11.0,1.0,0.0,1.0,1.0,4.0,7.0,4.0,0.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,5164559,Nate Ament,False,False,True,True,28.0,11.0,5.0,10.0,0.0,5.0,1.0,2.0,3.0,1.0,1.0,0.0,0.0,1.0,2.0,2.0,-3.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,5214640,Kasparas Jakucionis,False,False,False,False,19.0,9.0,1.0,6.0,1.0,4.0,6.0,6.0,3.0,2.0,2.0,0.0,0.0,1.0,2.0,5.0,6.0
+401910238,2027-01-02T01:00Z,15,Milwaukee Bucks,MIL,5214989,Bogoljub Markovic,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,1966,LeBron James,False,False,False,True,37.0,17.0,6.0,16.0,1.0,5.0,4.0,4.0,11.0,11.0,5.0,0.0,0.0,1.0,10.0,1.0,8.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,3059318,Joel Embiid,False,False,True,True,34.0,26.0,9.0,14.0,0.0,2.0,8.0,10.0,8.0,1.0,0.0,0.0,0.0,3.0,5.0,1.0,2.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,3912848,Dean Wade,False,False,True,True,30.0,0.0,0.0,2.0,0.0,2.0,0.0,0.0,3.0,1.0,0.0,0.0,0.0,1.0,2.0,0.0,9.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,3917376,Jaylen Brown,False,False,False,True,39.0,30.0,13.0,22.0,4.0,6.0,0.0,1.0,4.0,3.0,2.0,1.0,0.0,2.0,2.0,2.0,12.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,4351851,Anfernee Simons,False,False,False,False,23.0,0.0,0.0,2.0,0.0,2.0,0.0,0.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,0.0,15.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,4431678,Tyrese Maxey,False,False,True,True,35.0,28.0,8.0,14.0,3.0,9.0,9.0,9.0,4.0,5.0,0.0,2.0,1.0,0.0,4.0,4.0,10.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,4432446,Jabari Walker,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,4433144,Caleb Love,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,4711297,Justin Edwards,False,False,True,False,9.0,2.0,1.0,2.0,0.0,1.0,0.0,0.0,2.0,1.0,1.0,0.0,0.0,1.0,1.0,1.0,0.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,4870562,Dominick Barlow,False,False,True,False,19.0,10.0,3.0,4.0,0.0,1.0,4.0,5.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,5.0,3.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,4873090,Labaron Philon Jr.,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,5099752,Rayan Rupert,False,False,False,False,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,-10.0
+401910238,2027-01-02T01:00Z,20,Philadelphia 76ers,PHI,5105637,Adem Bona,False,False,False,False,12.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.0,1.0,1.0,0.0,0.0,0.0,4.0,1.0,11.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,2991230,Fred VanVleet,False,False,False,True,34.0,2.0,1.0,7.0,0.0,4.0,0.0,0.0,1.0,5.0,0.0,1.0,0.0,0.0,1.0,3.0,-19.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,2991235,Steven Adams,False,False,False,False,10.0,4.0,2.0,4.0,0.0,0.0,0.0,0.0,6.0,0.0,0.0,1.0,0.0,4.0,2.0,3.0,-3.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,3037789,Bogdan Bogdanovic,False,False,False,False,11.0,5.0,2.0,3.0,1.0,2.0,0.0,1.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,-5.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,3102529,Clint Capela,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,3136777,Jae'Sean Tate,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,3202,Kevin Durant,False,False,True,True,35.0,18.0,5.0,13.0,3.0,10.0,5.0,5.0,4.0,6.0,7.0,0.0,1.0,1.0,3.0,3.0,-7.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,4432639,Jabari Smith Jr.,False,False,True,True,37.0,18.0,6.0,11.0,3.0,8.0,3.0,3.0,4.0,4.0,1.0,1.0,0.0,0.0,4.0,2.0,0.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,4433192,Tari Eason,False,False,True,False,27.0,15.0,5.0,9.0,3.0,6.0,2.0,3.0,6.0,2.0,1.0,0.0,0.0,0.0,6.0,3.0,0.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,4592857,Isaiah Crawford,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,4684740,Amen Thompson,False,False,True,True,39.0,16.0,8.0,10.0,0.0,1.0,0.0,1.0,8.0,7.0,3.0,1.0,1.0,2.0,6.0,2.0,-3.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,4711272,Reed Sheppard,False,False,False,False,12.0,5.0,2.0,6.0,1.0,5.0,0.0,0.0,0.0,1.0,2.0,0.0,1.0,0.0,0.0,1.0,-1.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,4871144,Alperen Sengun,False,False,True,True,34.0,21.0,9.0,18.0,0.0,1.0,3.0,4.0,7.0,3.0,4.0,0.0,1.0,3.0,4.0,4.0,-12.0
+401910239,2027-01-02T01:30Z,10,Houston Rockets,HOU,5105837,Bruce Thornton,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,3138160,Caleb Martin,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4278049,Daniel Gafford,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4278594,Naji Marshall,False,False,True,True,27.0,14.0,5.0,11.0,0.0,3.0,4.0,5.0,3.0,2.0,3.0,0.0,0.0,1.0,2.0,0.0,-1.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4432107,Marcus Sasser,False,False,True,False,28.0,20.0,7.0,13.0,1.0,5.0,5.0,6.0,1.0,0.0,1.0,5.0,0.0,0.0,1.0,2.0,6.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4432582,Max Christie,False,False,False,False,14.0,5.0,2.0,7.0,1.0,5.0,0.0,0.0,2.0,0.0,1.0,0.0,0.0,0.0,2.0,1.0,-5.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4593125,Santi Aldama,False,False,True,False,34.0,23.0,9.0,13.0,2.0,4.0,3.0,3.0,7.0,5.0,1.0,1.0,0.0,3.0,4.0,0.0,16.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4701208,Moussa Cisse,False,False,False,True,27.0,8.0,3.0,6.0,0.0,0.0,2.0,2.0,12.0,1.0,1.0,3.0,1.0,4.0,8.0,4.0,4.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4873153,Morez Johnson Jr.,False,False,True,True,28.0,8.0,3.0,8.0,0.0,1.0,2.0,2.0,8.0,4.0,0.0,3.0,1.0,6.0,2.0,4.0,7.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,4896372,Walter Clayton Jr.,False,False,False,True,23.0,9.0,2.0,8.0,2.0,5.0,3.0,4.0,2.0,8.0,2.0,1.0,0.0,0.0,2.0,3.0,-2.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,5148538,Tarik Biberovic,False,False,False,False,3.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,-1.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,5211175,Zaccharie Risacher,False,False,True,True,34.0,15.0,7.0,9.0,0.0,1.0,1.0,2.0,7.0,2.0,0.0,2.0,0.0,0.0,7.0,4.0,10.0
+401910239,2027-01-02T01:30Z,6,Dallas Mavericks,DAL,5279129,Sergio de Larrea,False,False,False,False,22.0,12.0,4.0,10.0,1.0,4.0,3.0,5.0,2.0,3.0,2.0,1.0,1.0,1.0,1.0,3.0,16.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,3078576,Derrick White,False,False,False,True,37.0,28.0,9.0,20.0,3.0,9.0,7.0,7.0,9.0,7.0,4.0,1.0,1.0,3.0,6.0,2.0,16.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,3195,Mike Conley,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4065804,Sam Hauser,False,False,False,False,24.0,0.0,0.0,6.0,0.0,5.0,0.0,0.0,1.0,3.0,0.0,0.0,0.0,0.0,1.0,0.0,12.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4066354,Payton Pritchard,False,False,True,False,31.0,10.0,4.0,11.0,2.0,7.0,0.0,0.0,4.0,6.0,2.0,0.0,1.0,1.0,3.0,0.0,-2.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4251,Paul George,False,False,False,True,35.0,33.0,10.0,16.0,4.0,9.0,9.0,10.0,8.0,4.0,2.0,1.0,0.0,0.0,8.0,2.0,21.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4277951,Luka Garza,False,False,False,False,14.0,11.0,4.0,6.0,2.0,4.0,1.0,2.0,4.0,2.0,0.0,0.0,0.0,1.0,3.0,3.0,1.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4397251,Ron Harper Jr.,False,False,True,False,5.0,5.0,2.0,2.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-9.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4397424,Neemias Queta,False,False,False,True,19.0,4.0,1.0,5.0,0.0,3.0,2.0,2.0,5.0,1.0,1.0,1.0,2.0,1.0,4.0,4.0,9.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4593841,Baylor Scheierman,False,False,True,True,31.0,4.0,1.0,4.0,0.0,2.0,2.0,2.0,5.0,3.0,2.0,0.0,0.0,2.0,3.0,2.0,9.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4683689,Jordan Walsh,False,False,True,True,17.0,12.0,5.0,9.0,2.0,4.0,0.0,0.0,3.0,0.0,0.0,0.0,0.0,1.0,2.0,4.0,14.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,4702745,Amari Williams,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,5106283,Dillon Mitchell,True,True,False,False,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,5142621,Chris Cenac Jr.,False,False,True,False,15.0,7.0,3.0,3.0,1.0,1.0,0.0,0.0,4.0,2.0,0.0,2.0,1.0,1.0,3.0,5.0,4.0
+401910240,2027-01-02T02:30Z,2,Boston Celtics,BOS,5175647,Hugo Gonzalez,False,False,False,False,12.0,7.0,3.0,5.0,1.0,3.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,3.0,0.0,-5.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,3133602,Svi Mykhailiuk,False,False,False,True,29.0,14.0,4.0,12.0,4.0,10.0,2.0,2.0,4.0,4.0,2.0,1.0,0.0,1.0,3.0,2.0,-15.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4065663,Josh Okogie,False,False,False,True,21.0,8.0,2.0,5.0,2.0,3.0,2.0,2.0,4.0,3.0,1.0,2.0,0.0,2.0,2.0,4.0,-10.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4066336,Lauri Markkanen,False,False,False,True,34.0,12.0,4.0,13.0,3.0,11.0,1.0,1.0,2.0,2.0,1.0,1.0,0.0,0.0,2.0,4.0,-13.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4277919,Mo Bamba,False,False,False,False,25.0,10.0,4.0,7.0,0.0,1.0,2.0,2.0,9.0,1.0,1.0,0.0,1.0,0.0,9.0,2.0,-12.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4277961,Jaren Jackson Jr.,False,False,False,True,20.0,10.0,2.0,7.0,0.0,1.0,6.0,7.0,1.0,2.0,1.0,1.0,1.0,1.0,0.0,4.0,-9.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4432174,Cam Thomas,False,False,True,False,23.0,17.0,7.0,13.0,1.0,3.0,2.0,2.0,5.0,3.0,1.0,1.0,1.0,1.0,4.0,0.0,0.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4433618,Harrison Ingram,False,False,True,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4433627,Keyonte George,False,False,False,True,28.0,14.0,4.0,12.0,3.0,9.0,3.0,3.0,3.0,5.0,1.0,0.0,0.0,0.0,3.0,3.0,-23.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4590360,Chucky Hepburn,False,False,True,False,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4683766,Isaiah Collier,False,False,False,False,18.0,6.0,2.0,5.0,1.0,2.0,1.0,2.0,1.0,6.0,1.0,2.0,0.0,0.0,1.0,2.0,7.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4684682,Jonas Aidoo,False,False,True,False,2.0,2.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,4684793,Kyle Filipowski,False,False,True,False,10.0,5.0,2.0,2.0,1.0,1.0,0.0,0.0,3.0,0.0,1.0,0.0,0.0,2.0,1.0,1.0,2.0
+401910240,2027-01-02T02:30Z,26,Utah Jazz,UTAH,5105839,Brice Sensabaugh,False,False,False,False,27.0,9.0,4.0,9.0,1.0,4.0,0.0,0.0,6.0,3.0,1.0,1.0,0.0,1.0,5.0,1.0,-3.0

@@ -15,7 +15,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4873201,Asa Newell,14,Forward,"6' 11""",224 lbs,21,2,Georgia,1,Atlanta Hawks
 4431680,Onyeka Okongwu,17,Forward,"6' 10""",240 lbs,26,7,USC,1,Atlanta Hawks
 5105571,Henri Veesaar,13,Center,"7' 0""",227 lbs,22,0,North Carolina,1,Atlanta Hawks
-4397183,Aaron Wiggins,2,Guard,"6' 5""",190 lbs,27,6,Maryland,1,Atlanta Hawks
+4397183,Aaron Wiggins,2,Guard,"6' 5""",190 lbs,28,6,Maryland,1,Atlanta Hawks
 4431714,Jalen Wilson,22,Forward,"6' 6""",220 lbs,26,4,Kansas,1,Atlanta Hawks
 4433188,Devin Carter,99,Guard,"6' 2""",188 lbs,24,3,Providence,2,Boston Celtics
 5142621,Chris Cenac Jr.,12,Forward,"6' 11""",240 lbs,19,0,Houston,2,Boston Celtics
@@ -196,7 +196,7 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 4065731,Jay Huff,32,Center,"7' 1""",240 lbs,29,6,Virginia,11,Indiana Pacers
 4592829,Quenton Jackson,29,Guard,"6' 4""",173 lbs,28,5,Texas A&M,11,Indiana Pacers
 2530530,T.J. McConnell,9,Guard,"6' 1""",190 lbs,34,12,Arizona,11,Indiana Pacers
-2580365,Larry Nance Jr.,22,Forward,"6' 6""",245 lbs,33,12,Wyoming,11,Indiana Pacers
+2580365,Larry Nance Jr.,22,Forward,"6' 6""",245 lbs,34,12,Wyoming,11,Indiana Pacers
 4395712,Andrew Nembhard,2,Guard,"6' 4""",191 lbs,26,5,Gonzaga,11,Indiana Pacers
 4396909,Aaron Nesmith,23,Guard,"6' 5""",215 lbs,27,7,Vanderbilt,11,Indiana Pacers
 3133603,Kelly Oubre Jr.,10,Guard,"6' 8""",203 lbs,31,12,Kansas,11,Indiana Pacers
@@ -513,7 +513,6 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5104155,Bilal Coulibaly,0,Guard,"6' 7""",195 lbs,22,4,,27,Washington Wizards
 5142718,AJ Dybantsa,4,Forward,"6' 9""",217 lbs,19,0,BYU,27,Washington Wizards
 5174563,Kyshawn George,18,Forward,"6' 8""",200 lbs,23,3,Miami,27,Washington Wizards
-2581184,Anthony Gill,16,Forward,"6' 7""",230 lbs,34,7,Virginia,27,Washington Wizards
 6589,Draymond Green,,Power Forward,"6' 6""",230 lbs,36,15,Michigan State,27,Washington Wizards
 5238230,Tre Johnson,12,Guard,"6' 5""",190 lbs,20,2,Texas,27,Washington Wizards
 4432819,Tre Mann,1,Guard,"6' 4""",178 lbs,25,6,Florida,27,Washington Wizards
@@ -524,6 +523,5 @@ player_id,name,jersey,position,height,weight,age,experience,college,team_id,team
 5144126,Will Riley,27,Guard,"6' 9""",180 lbs,20,2,Illinois,27,Washington Wizards
 5160992,Alex Sarr,20,Center,"7' 0""",205 lbs,21,3,,27,Washington Wizards
 5106708,John Ukomadu,14,Forward,"6' 7""",195 lbs,25,2,Eastern Kentucky,27,Washington Wizards
-4997537,Tristan Vukcevic,00,Forward,"7' 0""",220 lbs,23,4,,27,Washington Wizards
 4606840,Jamir Watkins,5,Guard,"6' 6""",210 lbs,25,2,Florida State,27,Washington Wizards
 4277905,Trae Young,3,Guard,"6' 2""",164 lbs,28,9,Oklahoma,27,Washington Wizards
