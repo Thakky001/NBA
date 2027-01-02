@@ -61,7 +61,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -125,7 +125,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -199,7 +199,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -273,7 +273,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -281,8 +281,8 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jalen Suggs",
@@ -342,7 +342,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -350,8 +350,8 @@
     "opponent": "Detroit Pistons",
     "opponent_abbr": "DET",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Jalen Suggs",
@@ -411,7 +411,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -419,8 +419,8 @@
     "opponent": "Orlando Magic",
     "opponent_abbr": "ORL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -465,7 +465,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -473,8 +473,8 @@
     "opponent": "Orlando Magic",
     "opponent_abbr": "ORL",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Daniss Jenkins",
@@ -519,7 +519,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -578,7 +578,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -637,7 +637,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -645,8 +645,8 @@
     "opponent": "Los Angeles Clippers",
     "opponent_abbr": "LAC",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Immanuel Quickley",
@@ -696,7 +696,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -704,8 +704,8 @@
     "opponent": "Los Angeles Clippers",
     "opponent_abbr": "LAC",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Immanuel Quickley",
@@ -755,7 +755,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -763,8 +763,8 @@
     "opponent": "Milwaukee Bucks",
     "opponent_abbr": "MIL",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Tyrese Maxey",
@@ -782,7 +782,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Dominick Barlow",
+        "name": "Dean Wade",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -809,7 +809,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -817,8 +817,8 @@
     "opponent": "Milwaukee Bucks",
     "opponent_abbr": "MIL",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Tyrese Maxey",
@@ -836,7 +836,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Dominick Barlow",
+        "name": "Dean Wade",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -863,7 +863,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Milwaukee Bucks": {
     "team": "Milwaukee Bucks",
@@ -871,8 +871,8 @@
     "opponent": "Philadelphia 76ers",
     "opponent_abbr": "PHI",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Brayden Burries",
@@ -890,7 +890,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Pete Nance",
+        "name": "Nate Ament",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -922,7 +922,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "MIL": {
     "team": "Milwaukee Bucks",
@@ -930,8 +930,8 @@
     "opponent": "Philadelphia 76ers",
     "opponent_abbr": "PHI",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Brayden Burries",
@@ -949,7 +949,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Pete Nance",
+        "name": "Nate Ament",
         "position": "PF",
         "status": "Very Likely To Play"
       },
@@ -981,7 +981,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -1060,7 +1060,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -1139,7 +1139,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -1183,7 +1183,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -1227,7 +1227,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Boston Celtics": {
     "team": "Boston Celtics",
@@ -1281,7 +1281,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -1335,7 +1335,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -1399,7 +1399,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -1463,6 +1463,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 00:16:15"
+    "scraped_at": "2027-01-02 00:46:10"
   }
 }
