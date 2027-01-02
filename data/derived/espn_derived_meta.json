@@ -1,6 +1,6 @@
 {
-  "built_at": "2027-01-01T15:16:44.927761Z",
-  "games": 505,
+  "built_at": "2027-01-02T03:01:34.334486Z",
+  "games": 507,
   "player_rows": 507,
   "possession_scale": 0.979414,
   "source_files": [
@@ -8,6 +8,6 @@
     "espn_player_box.csv"
   ],
   "source_label": "ESPN box score (derived)",
-  "source_snapshot_at": "2027-01-01T15:16:44.705465Z",
+  "source_snapshot_at": "2027-01-02T03:01:34.071147Z",
   "team_rows": 30
 }
