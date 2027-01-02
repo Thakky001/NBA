@@ -9,7 +9,6 @@ Boston Celtics,Devin Carter,Out,Sprain,Right,Wrist,2027-01-02
 Boston Celtics,Mitchell Robinson,Out,,,Rest,2027-01-02
 Boston Celtics,Jayson Tatum,Out,,,Rest,2027-01-02
 Brooklyn Nets,Nolan Traore,Out,Strain,Right,Hamstring,2027-01-27
-Charlotte Hornets,Grant Williams,Day-To-Day,,,Personal,2027-01-02
 Charlotte Hornets,Kon Knueppel,Out,Strain,Left,Hamstring,2027-01-07
 Charlotte Hornets,Coby White,Out,Strain,Left,Groin,2027-01-07
 Chicago Bulls,Josh Giddey,Day-To-Day,,,Back,2027-01-02
@@ -27,17 +26,19 @@ Dallas Mavericks,Kyrie Irving,Out,Not Specified,Left,Knee,2027-01-02
 Dallas Mavericks,Dereck Lively II,Out,Surgery,Right,Foot,2027-01-04
 Dallas Mavericks,P.J. Washington,Out,Sprain,Left,Finger,2027-01-04
 Dallas Mavericks,Jett Howard,Out,Sprain,Right,Knee,2027-01-04
+Denver Nuggets,Kris Dunn,Suspension,,,Suspension,2027-01-03
 Denver Nuggets,Derrick Jones Jr.,Out,Strain,Right,Groin,2027-01-03
 Denver Nuggets,Rui Hachimura,Out,,,Illness,2027-01-03
 Denver Nuggets,Spencer Jones,Out,Sprain,Left,Thumb,2027-01-05
+Detroit Pistons,Paul Reed,Day-To-Day,,Not Specified,Head,2027-01-01
 Detroit Pistons,Ugonna Onyenso,Day-To-Day,,,Knee,2027-01-02
 Detroit Pistons,John Collins,Out,Sprain,Left,Ankle,2027-01-05
 Detroit Pistons,Taurean Prince,Out,Surgery,Right,Knee,2027-01-05
 Detroit Pistons,Cade Cunningham,Out,,Right,Knee,2027-01-10
-Golden State Warriors,Brandin Podziemski,Out,Strain,,Oblique,2027-01-15
-Golden State Warriors,Gary Payton II,Day-To-Day,,,Knee,2027-01-02
+Golden State Warriors,De'Anthony Melton,Out,,Left,Knee,2027-01-06
+Golden State Warriors,Gary Payton II,Out,,Left,Knee,2027-01-06
 Golden State Warriors,Stephen Curry,Day-To-Day,Bruise,Right,Knee,2027-01-02
-Golden State Warriors,De'Anthony Melton,Out,Soreness,Left,Knee,2027-01-02
+Golden State Warriors,Brandin Podziemski,Out,Strain,,Oblique,2027-01-15
 Golden State Warriors,Jimmy Butler III,Out,Surgery,Right,Knee,2027-01-15
 Houston Rockets,Marcus Smart,Out,,,Illness,2027-01-03
 Houston Rockets,Julian Phillips,Day-To-Day,Strain,,Hamstring,2027-01-02
@@ -96,6 +97,7 @@ Philadelphia 76ers,Ariel Hukporti,Out,Surgery,Right,Achilles,2027-10-01
 Phoenix Suns,Koa Peat,Out,,Left,Ankle,2027-01-07
 Phoenix Suns,Dillon Brooks,Out,Strain,Left,Knee,2027-01-08
 Phoenix Suns,Mark Williams,Out,Surgery,Left,Shoulder,2027-02-03
+Portland Trail Blazers,Ja Morant,Day-To-Day,,,Illness,2027-01-02
 Portland Trail Blazers,Chris Youngblood,Day-To-Day,,Right,Ankle,2027-01-06
 Portland Trail Blazers,Vit Krejci,Out,,Left,Ankle,2027-01-12
 Portland Trail Blazers,Shaedon Sharpe,Out,Surgery,Right,Knee,2027-03-02

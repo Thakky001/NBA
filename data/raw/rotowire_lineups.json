@@ -61,7 +61,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "SAS": {
     "team": "San Antonio Spurs",
@@ -125,7 +125,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Washington Wizards": {
     "team": "Washington Wizards",
@@ -199,7 +199,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "WAS": {
     "team": "Washington Wizards",
@@ -273,7 +273,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Orlando Magic": {
     "team": "Orlando Magic",
@@ -342,7 +342,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "ORL": {
     "team": "Orlando Magic",
@@ -411,7 +411,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Detroit Pistons": {
     "team": "Detroit Pistons",
@@ -450,6 +450,11 @@
     ],
     "injuries": [
       {
+        "name": "Paul Reed",
+        "position": "C",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "John Collins",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -465,7 +470,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "DET": {
     "team": "Detroit Pistons",
@@ -504,6 +509,11 @@
     ],
     "injuries": [
       {
+        "name": "Paul Reed",
+        "position": "C",
+        "status": "Very Likely To Play"
+      },
+      {
         "name": "John Collins",
         "position": "F",
         "status": "Very Unlikely To Play"
@@ -519,7 +529,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Los Angeles Clippers": {
     "team": "Los Angeles Clippers",
@@ -578,7 +588,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "LAC": {
     "team": "Los Angeles Clippers",
@@ -637,7 +647,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Toronto Raptors": {
     "team": "Toronto Raptors",
@@ -696,7 +706,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "TOR": {
     "team": "Toronto Raptors",
@@ -755,7 +765,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Philadelphia 76ers": {
     "team": "Philadelphia 76ers",
@@ -809,7 +819,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "PHI": {
     "team": "Philadelphia 76ers",
@@ -863,7 +873,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Milwaukee Bucks": {
     "team": "Milwaukee Bucks",
@@ -922,7 +932,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "MIL": {
     "team": "Milwaukee Bucks",
@@ -981,7 +991,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Dallas Mavericks": {
     "team": "Dallas Mavericks",
@@ -1060,7 +1070,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "DAL": {
     "team": "Dallas Mavericks",
@@ -1139,7 +1149,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Houston Rockets": {
     "team": "Houston Rockets",
@@ -1183,7 +1193,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "HOU": {
     "team": "Houston Rockets",
@@ -1227,7 +1237,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Boston Celtics": {
     "team": "Boston Celtics",
@@ -1235,8 +1245,8 @@
     "opponent": "Utah Jazz",
     "opponent_abbr": "UTA",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -1249,7 +1259,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Sam Hauser",
+        "name": "Baylor Scheierman",
         "position": "SF",
         "status": "Very Likely To Play"
       },
@@ -1281,7 +1291,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "BOS": {
     "team": "Boston Celtics",
@@ -1289,8 +1299,8 @@
     "opponent": "Utah Jazz",
     "opponent_abbr": "UTA",
     "is_home": false,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Derrick White",
@@ -1303,7 +1313,7 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Sam Hauser",
+        "name": "Baylor Scheierman",
         "position": "SF",
         "status": "Very Likely To Play"
       },
@@ -1335,7 +1345,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "Utah Jazz": {
     "team": "Utah Jazz",
@@ -1343,8 +1353,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Keyonte George",
@@ -1357,17 +1367,17 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Lauri Markkanen",
+        "name": "Josh Okogie",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaren Jackson",
+        "name": "Lauri Markkanen",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Mo Bamba",
+        "name": "Jaren Jackson",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -1399,7 +1409,7 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   },
   "UTA": {
     "team": "Utah Jazz",
@@ -1407,8 +1417,8 @@
     "opponent": "Boston Celtics",
     "opponent_abbr": "BOS",
     "is_home": true,
-    "lineup_status": "Expected",
-    "is_confirmed": false,
+    "lineup_status": "Confirmed",
+    "is_confirmed": true,
     "starters": [
       {
         "name": "Keyonte George",
@@ -1421,17 +1431,17 @@
         "status": "Very Likely To Play"
       },
       {
-        "name": "Lauri Markkanen",
+        "name": "Josh Okogie",
         "position": "SF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Jaren Jackson",
+        "name": "Lauri Markkanen",
         "position": "PF",
         "status": "Very Likely To Play"
       },
       {
-        "name": "Mo Bamba",
+        "name": "Jaren Jackson",
         "position": "C",
         "status": "Very Likely To Play"
       }
@@ -1463,6 +1473,6 @@
         "status": "Very Unlikely To Play"
       }
     ],
-    "scraped_at": "2027-01-02 01:16:39"
+    "scraped_at": "2027-01-02 02:16:13"
   }
 }
